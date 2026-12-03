@@ -1,0 +1,4 @@
+# The private demo files are hashed byte for byte. Never convert their line endings.
+demo/private/* -text
+demo/*.ps1 text eol=crlf
+demo/demo-plan.txt text eol=crlf

@@ -1,0 +1,20 @@
+{
+  "field": "Field B (synthetic)",
+  "state": "IL",
+  "county": "McLean",
+  "crop": "corn",
+  "cropYear": 2026,
+  "acres": 80,
+  "practices": {
+    "coverCrop": false,
+    "noTill": false,
+    "reducedTill": false,
+    "nitrificationInhibitorShare": 0,
+    "manure": false
+  },
+  "syntheticNitrogenLbPerAcre": 200,
+  "actualYieldBuPerAcre": 215,
+  "expectedYieldBuPerAcre": 215,
+  "nonce": "e3b70c5a1d9f42e6b8a4d6f1c2057e9b",
+  "note": "Synthetic test inputs. Not a real farm record."
+}

@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Field C (synthetic, overlaps Field A)",
+    "nonce": "0b8e6d3a4f1c4927b5d2e8a7c916f3d0",
+    "note": "Synthetic test boundary. Not a real field."
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -88.351176,
+          40.196407
+        ],
+        [
+          -88.341767,
+          40.196407
+        ],
+        [
+          -88.341767,
+          40.203593
+        ],
+        [
+          -88.351176,
+          40.203593
+        ],
+        [
+          -88.351176,
+          40.196407
+        ]
+      ]
+    ]
+  }
+}

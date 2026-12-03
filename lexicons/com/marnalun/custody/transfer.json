@@ -1,0 +1,102 @@
+{
+  "lexicon": 1,
+  "id": "com.marnalun.custody.transfer",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The sender's statement that goods left its custody for a named receiver, and which attribute allocations travel with them. Published in the sender's repository. The receiver confirms or rejects it with an org.hypercerts.context.acknowledgement whose subject is this record. Modelled on a GS1 EPCIS shipping event.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "to",
+          "commodity",
+          "quantity",
+          "eventTime",
+          "custodyModel",
+          "createdAt"
+        ],
+        "properties": {
+          "to": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the party receiving custody.",
+            "maxLength": 256
+          },
+          "commodity": {
+            "type": "string",
+            "description": "What was shipped (e.g. 'corn', 'corn starch').",
+            "maxLength": 200,
+            "maxGraphemes": 100
+          },
+          "quantity": {
+            "type": "ref",
+            "ref": "com.marnalun.custody.defs#quantity",
+            "description": "Physical quantity shipped. May be larger than the sum of the allocations when attribute-bearing goods are mixed with others."
+          },
+          "eventTime": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When custody changed hands."
+          },
+          "custodyModel": {
+            "type": "string",
+            "description": "Chain-of-custody model that governs how the allocations relate to the physical goods, using the ISO 22095 terms. Values beyond the known set are permitted.",
+            "knownValues": [
+              "identityPreserved",
+              "segregated",
+              "massBalance",
+              "bookAndClaim"
+            ],
+            "maxLength": 64
+          },
+          "allocations": {
+            "type": "array",
+            "description": "Attribute allocations that travel with this shipment, one entry per origin. Omit when the shipment carries no attribute.",
+            "maxLength": 1000,
+            "items": {
+              "type": "ref",
+              "ref": "com.marnalun.custody.defs#allocation"
+            }
+          },
+          "shipFrom": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Optional app.certified.location record for where the goods left."
+          },
+          "shipTo": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Optional app.certified.location record for where the goods were delivered."
+          },
+          "documents": {
+            "type": "array",
+            "description": "URIs of supporting documents such as scale tickets or bills of lading. Use hash-based URIs (for example ni://) to commit to a private document without publishing it.",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2000
+            }
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional plain-text note.",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was originally created. This is when the statement was written, not when it applies."
+          },
+          "signatures": {
+            "type": "ref",
+            "ref": "app.certified.signature.defs#list",
+            "description": "Optional cryptographic signatures attesting to this record's content."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Field B (synthetic)",
+    "nonce": "c41d7e0a92b6483f8e5a1c3d7f209b64",
+    "note": "Synthetic test boundary. Not a real field."
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -88.903367,
+          40.49744
+        ],
+        [
+          -88.896633,
+          40.49744
+        ],
+        [
+          -88.896633,
+          40.50256
+        ],
+        [
+          -88.903367,
+          40.50256
+        ],
+        [
+          -88.903367,
+          40.49744
+        ]
+      ]
+    ]
+  }
+}

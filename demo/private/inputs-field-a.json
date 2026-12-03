@@ -1,0 +1,20 @@
+{
+  "field": "Field A (synthetic)",
+  "state": "IL",
+  "county": "Champaign",
+  "crop": "corn",
+  "cropYear": 2026,
+  "acres": 160,
+  "practices": {
+    "coverCrop": true,
+    "noTill": false,
+    "reducedTill": false,
+    "nitrificationInhibitorShare": 0,
+    "manure": false
+  },
+  "syntheticNitrogenLbPerAcre": 200,
+  "actualYieldBuPerAcre": 220,
+  "expectedYieldBuPerAcre": 220,
+  "nonce": "7a1e4c9d2b6f4083a5d1e7c3b9f20d46",
+  "note": "Synthetic test inputs. Not a real farm record."
+}
