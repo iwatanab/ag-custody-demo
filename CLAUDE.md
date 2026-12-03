@@ -24,7 +24,8 @@ attribute from field to claim, using Hypercerts record types plus five custom
 ## Stack
 
 SvelteKit 3 with Svelte 5 and TypeScript, the Node adapter, deployed as a
-Render Web Service. Colours and type are in `docs/design.md`.
+Render Web Service built from the `Dockerfile`. Colours and type are in
+`docs/design.md`.
 
 SvelteKit 3 differs from older versions: configuration lives in
 `vite.config.ts`, the alias is `#lib/` with the file extension written out, and
@@ -37,6 +38,9 @@ SvelteKit 3 differs from older versions: configuration lives in
   with `PDS_URL`, `PLC_URL`, `DEMO_PASSWORD` and `SIMULATE_DOWNSTREAM=1`.
 - `npm run dev:standins` starts protocol stand-ins for Relay, Jetstream, Tap
   and Hyperindex, to exercise the real adapters.
+- `docker build -t custody-lab .` builds the image Render deploys. The
+  Dockerfile copies only what the build reads; a new top-level folder the build
+  needs must be added to it.
 
 ## Where logic goes
 
