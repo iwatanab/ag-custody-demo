@@ -30,11 +30,13 @@ export const GET: RequestHandler = ({ url, request }) => {
 					stop();
 				}
 			}, 15000);
+			const forget = hub.onShutdown(() => stop());
 			stop = () => {
 				if (closed) return;
 				closed = true;
 				clearInterval(beat);
 				unsubscribe();
+				forget();
 				try {
 					controller.close();
 				} catch {

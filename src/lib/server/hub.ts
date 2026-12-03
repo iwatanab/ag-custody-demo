@@ -81,6 +81,7 @@ export class Hub {
 	private listeners = new Set<Listener>();
 	private presence = new Map<string, number>();
 	private recordHooks = new Set<() => void>();
+	private closers = new Set<() => void>();
 	private stationTimers = new Map<StationId, ReturnType<typeof setTimeout>>();
 	/** Index reports that arrived before this app heard of the commit itself. */
 	private early: { del: boolean; uri: string; cid?: string; at: number; how: How }[] = [];
@@ -102,6 +103,24 @@ export class Hub {
 				this.emit({ t: 'presence', presence: this.presenceMap() });
 			}
 		};
+	}
+
+	/** Register something to close when the server is asked to stop. */
+	onShutdown(fn: () => void): () => void {
+		this.closers.add(fn);
+		return () => this.closers.delete(fn);
+	}
+
+	/** End every open event stream, so the HTTP server can close at once. */
+	shutdown(): void {
+		for (const fn of [...this.closers]) {
+			try {
+				fn();
+			} catch {
+				// Already closed.
+			}
+		}
+		this.closers.clear();
 	}
 
 	snapshot(): Snapshot {

@@ -28,6 +28,15 @@ export function boot(): void {
 		console.warn('ACCESS_CODE is not set: anyone who can reach this app can sign records as the demo accounts.');
 	}
 
+	// Open event streams and the adapters' timers would keep the process alive after
+	// the host asks it to stop. Close the streams, then leave.
+	const leave = () => {
+		hub.shutdown();
+		setTimeout(() => process.exit(0), 500);
+	};
+	process.once('SIGTERM', leave);
+	process.once('SIGINT', leave);
+
 	hub.onRecords(refreshStoryline);
 	onPdsRead(() => {
 		signInExisting().then(refreshStoryline, refreshStoryline);
