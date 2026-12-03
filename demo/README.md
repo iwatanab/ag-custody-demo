@@ -3,6 +3,11 @@
 `demo-plan.txt` lists 11 accounts and 46 signed statements. It is the source of
 truth; the scripts only sign in and post.
 
+The app reads the same file and can do all of this from its Storyline tab:
+create the accounts, publish the statements, reset. The scripts remain for
+working from a terminal, and `ledger.ps1` can also check the private files
+against their published hashes.
+
 Run these from this folder, in Windows PowerShell:
 
 1. In Render, add `com.marnalun.*` to `TAP_COLLECTION_FILTERS` (Tap) and to

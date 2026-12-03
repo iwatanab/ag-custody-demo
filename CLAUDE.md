@@ -23,5 +23,27 @@ attribute from field to claim, using Hypercerts record types plus five custom
 
 ## Stack
 
-SvelteKit with TypeScript and the Node adapter, deployed as a Render Web
-Service. Colours and type are in `docs/design.md`.
+SvelteKit 3 with Svelte 5 and TypeScript, the Node adapter, deployed as a
+Render Web Service. Colours and type are in `docs/design.md`.
+
+SvelteKit 3 differs from older versions: configuration lives in
+`vite.config.ts`, the alias is `#lib/` with the file extension written out, and
+`$app/state` replaces `$app/stores`.
+
+## Commands
+
+- `npm run check` types, `npm test` unit tests, `npm run build` production build.
+- `npm run dev:net` starts a local PDS and PLC directory. Then run `npm run dev`
+  with `PDS_URL`, `PLC_URL`, `DEMO_PASSWORD` and `SIMULATE_DOWNSTREAM=1`.
+- `npm run dev:standins` starts protocol stand-ins for Relay, Jetstream, Tap
+  and Hyperindex, to exercise the real adapters.
+
+## Where logic goes
+
+- Anything derived from records is a pure function in `src/lib/shared/` with a
+  test. The server, the browser and the tests share it.
+- `src/lib/server/writer.ts` is the only code that writes to the network.
+- A new thing a user type can sign is one entry in `ACTIONS`
+  (`src/lib/shared/actions.ts`), plus a prompt in `tasks.ts` if it answers
+  something.
+- Judge changes with `docs/critique-framework.md`.

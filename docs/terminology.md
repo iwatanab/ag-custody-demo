@@ -102,3 +102,16 @@ These are not standard. The interface marks them as custom.
 | `com.marnalun.custody.transformation` | A processor states what went in and what came out |
 | `com.marnalun.custody.retirement` | An end user uses up allocations under one named rulebook |
 | `com.marnalun.custody.defs` | Shared `quantity`, `allocation` and `output` shapes |
+
+## Words this app adds
+
+These are not protocol terms. They name things the interface needs to talk
+about, and the glossary in the app marks them as this project's own.
+
+| Word | Meaning |
+| --- | --- |
+| Seal | A strong reference, seen from the reader's side. Intact: the target still has the CID that was signed. Broken: the target changed afterwards |
+| Origin | One field-season. Quantities are issued for it, allocated to shipments and used up by retirements |
+| Journey | The services one event was seen at, in order |
+| Observed, inferred, implied, simulated | How the app knows a service handled an event: the service said so; deduced from a number it publishes; a later service has it; a local stand-in |
+| Stuck | An event not seen at a configured service within a few seconds |
