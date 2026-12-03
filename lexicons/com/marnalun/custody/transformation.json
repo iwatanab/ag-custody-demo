@@ -1,0 +1,90 @@
+{
+  "lexicon": 1,
+  "id": "com.marnalun.custody.transformation",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A processor's statement that inputs were consumed and products were made over a period. Published in the processor's repository. The attribute allocations listed as inputs stay with the processor and now ride on the products. Modelled on a GS1 EPCIS transformation event.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "process",
+          "inputs",
+          "outputs",
+          "startDate",
+          "endDate",
+          "createdAt"
+        ],
+        "properties": {
+          "process": {
+            "type": "string",
+            "description": "Short name of the process (e.g. 'dry-mill ethanol', 'wet milling').",
+            "maxLength": 200,
+            "maxGraphemes": 100
+          },
+          "inputs": {
+            "type": "array",
+            "description": "Attribute allocations consumed by this run, one entry per origin.",
+            "maxLength": 1000,
+            "items": {
+              "type": "ref",
+              "ref": "com.marnalun.custody.defs#allocation"
+            }
+          },
+          "inputCommodity": {
+            "type": "string",
+            "description": "The commodity consumed (e.g. 'corn').",
+            "maxLength": 200,
+            "maxGraphemes": 100
+          },
+          "inputQuantity": {
+            "type": "ref",
+            "ref": "com.marnalun.custody.defs#quantity",
+            "description": "Total physical input consumed, including goods that carry no attribute."
+          },
+          "outputs": {
+            "type": "array",
+            "description": "Products made by this run.",
+            "maxLength": 100,
+            "items": {
+              "type": "ref",
+              "ref": "com.marnalun.custody.defs#output"
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Start of the processing period."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "End of the processing period."
+          },
+          "location": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Optional app.certified.location record for the facility."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional plain-text note.",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was originally created. This is when the statement was written, not when it applies."
+          },
+          "signatures": {
+            "type": "ref",
+            "ref": "app.certified.signature.defs#list",
+            "description": "Optional cryptographic signatures attesting to this record's content."
+          }
+        }
+      }
+    }
+  }
+}

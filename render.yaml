@@ -1,0 +1,38 @@
+# Render Blueprint for Custody Lab. Create it in the same workspace and region
+# as the PDS, PLC directory, Relay, Jetstream, Tap and Hyperindex, so the app
+# can reach Tap on its private address.
+#
+# Values marked "sync: false" are asked for when the Blueprint is first applied
+# and are never stored in this file.
+services:
+  - type: web
+    name: custody-lab
+    runtime: node
+    region: oregon
+    plan: starter
+    # Render skips devDependencies when NODE_ENV is production; the build needs them.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node build
+    healthCheckPath: /health
+    envVars:
+      - key: PDS_URL
+        value: https://pds.marnalun.com
+      - key: PLC_URL
+        value: https://plc.marnalun.com
+      - key: RELAY_URL
+        value: https://relay.marnalun.com
+      - key: JETSTREAM_URL
+        value: wss://jetstream.marnalun.com/subscribe
+      - key: HYPERINDEX_URL
+        value: https://index.marnalun.com
+      - key: NETWORK_NAME
+        value: marnalun.com
+      # The private address of the Tap service, for example http://tap:2480.
+      - key: TAP_URL
+        sync: false
+      - key: TAP_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: ACCESS_CODE
+        sync: false

@@ -1,0 +1,74 @@
+{
+  "lexicon": 1,
+  "id": "com.marnalun.custody.defs",
+  "description": "Shared definitions for chain-of-custody records. An attribute (for example a carbon-intensity score) is tracked as a quantity with an origin. Balances are never stored; they are derived by folding issuance, transfer, transformation and retirement records.",
+  "defs": {
+    "quantity": {
+      "type": "object",
+      "description": "An amount with its unit. The value is a numeric string so that decimals survive AT Protocol data rules, which forbid floats.",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "The amount as a numeric string (e.g. '35200' or '245.8').",
+          "maxLength": 50
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of the amount (e.g. 'bu', 't', 'gal'). Use UN/CEFACT or customary trade units consistently within one chain.",
+          "maxLength": 32
+        },
+        "basis": {
+          "type": "string",
+          "description": "Optional measurement basis that makes the unit unambiguous (e.g. '56 lb at 15.5% moisture').",
+          "maxLength": 200,
+          "maxGraphemes": 100
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "description": "A share of one origin's attribute. The origin is the field-season activity whose production carries the attribute; the quantity is always stated in the origin commodity's unit, whatever physical form the goods now have.",
+      "required": [
+        "origin",
+        "quantity"
+      ],
+      "properties": {
+        "origin": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "Strong reference to the origin record, normally an org.hypercerts.claim.activity for one field-season. Pinning the CID seals the version of the origin that this allocation relies on."
+        },
+        "quantity": {
+          "type": "ref",
+          "ref": "#quantity",
+          "description": "Amount of the origin's attribute covered by this allocation, in the origin commodity's unit."
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "description": "One product leaving a transformation.",
+      "required": [
+        "commodity",
+        "quantity"
+      ],
+      "properties": {
+        "commodity": {
+          "type": "string",
+          "description": "Name of the product (e.g. 'ethanol', 'corn starch').",
+          "maxLength": 200,
+          "maxGraphemes": 100
+        },
+        "quantity": {
+          "type": "ref",
+          "ref": "#quantity",
+          "description": "Amount of product made."
+        }
+      }
+    }
+  }
+}

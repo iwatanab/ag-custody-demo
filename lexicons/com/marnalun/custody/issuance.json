@@ -1,0 +1,85 @@
+{
+  "lexicon": 1,
+  "id": "com.marnalun.custody.issuance",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A registry's witness statement that a verified quantity of an attribute now exists for one origin. Published in the registry's own repository. It is the root of the evidence for that origin: it pins the measurement that carries the attribute value, the verifier's evaluation, and the clearinghouse award. The registry may keep legal title elsewhere; this record makes the issuance checkable by anyone.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "quantity",
+          "attribute",
+          "verification",
+          "createdAt"
+        ],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The origin being issued against, normally an org.hypercerts.claim.activity for one field-season."
+          },
+          "quantity": {
+            "type": "ref",
+            "ref": "com.marnalun.custody.defs#quantity",
+            "description": "Quantity issued, in the origin commodity's unit."
+          },
+          "attribute": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The org.hypercerts.context.measurement that carries the attribute value (for example the carbon-intensity score), with its method and version."
+          },
+          "verification": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The org.hypercerts.context.evaluation in which an accredited verifier vouches for the quantity and the attribute."
+          },
+          "exclusivity": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The app.certified.badge.award in which a clearinghouse attests that the origin's claim is unique for the period and attribute type."
+          },
+          "program": {
+            "type": "string",
+            "format": "uri",
+            "description": "URI of the program rules or standard this issuance was made under.",
+            "maxLength": 2000
+          },
+          "startDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Start of the production period (vintage) the issued quantity belongs to."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "End of the production period (vintage) the issued quantity belongs to."
+          },
+          "serial": {
+            "type": "string",
+            "description": "The registry's own serial number or range for this issuance, if it keeps one.",
+            "maxLength": 200
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional plain-text note, for example the scope of the registry's review.",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was originally created. This is when the statement was written, not when it applies."
+          },
+          "signatures": {
+            "type": "ref",
+            "ref": "app.certified.signature.defs#list",
+            "description": "Optional cryptographic signatures attesting to this record's content."
+          }
+        }
+      }
+    }
+  }
+}

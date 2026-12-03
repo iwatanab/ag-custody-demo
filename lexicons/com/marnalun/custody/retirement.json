@@ -1,0 +1,80 @@
+{
+  "lexicon": 1,
+  "id": "com.marnalun.custody.retirement",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The end user's statement that it is using up attribute allocations for a claim under one named rulebook and reporting period. Published in the claimant's repository. It takes effect only when the registry confirms it with an org.hypercerts.context.acknowledgement whose subject is this record; a rejected acknowledgement records that the registry refused to witness it.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "regime",
+          "allocations",
+          "startDate",
+          "endDate",
+          "createdAt"
+        ],
+        "properties": {
+          "regime": {
+            "type": "string",
+            "description": "The rulebook the claim is made under. One retirement names exactly one regime. Values beyond the known set are permitted.",
+            "knownValues": [
+              "us-45z",
+              "ghgp-scope3",
+              "corsia",
+              "ca-lcfs"
+            ],
+            "maxLength": 64
+          },
+          "allocations": {
+            "type": "array",
+            "description": "Attribute allocations being used up, one entry per origin.",
+            "maxLength": 1000,
+            "items": {
+              "type": "ref",
+              "ref": "com.marnalun.custody.defs#allocation"
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Start of the reporting period the claim belongs to."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "End of the reporting period the claim belongs to."
+          },
+          "beneficiary": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the party on whose behalf the claim is made, when it is not the author.",
+            "maxLength": 256
+          },
+          "basis": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "Optional record that supports the claim, for example the com.marnalun.custody.transformation that made the fuel or the transfer that delivered the ingredient."
+          },
+          "statement": {
+            "type": "string",
+            "description": "Plain-text statement of what is being claimed.",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was originally created. This is when the statement was written, not when it applies."
+          },
+          "signatures": {
+            "type": "ref",
+            "ref": "app.certified.signature.defs#list",
+            "description": "Optional cryptographic signatures attesting to this record's content."
+          }
+        }
+      }
+    }
+  }
+}

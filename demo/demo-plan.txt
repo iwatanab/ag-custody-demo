@@ -1,0 +1,1046 @@
+# Demo plan: low-carbon corn, from field to claim, on a closed AT Protocol network.
+#
+# How to read this file
+#   @@ key | handle-prefix | who this account is
+#   ### key | signer | what the statement says
+#   The JSON block after each ### line is the record exactly as it is sent to
+#   com.atproto.repo.createRecord. The seed script adds the signer's repo.
+#
+# Placeholders the seed script fills in
+#   @now               the time the record is written
+#   @did:key           the DID of an account
+#   @handle:key        the handle of an account
+#   "@ref:key"         a strong reference {uri, cid} to an earlier record
+#   "@tref:key"        the same, with $type, for fields that accept several types
+#
+# All data is synthetic. No real farm, boundary or company is described.
+
+@@ farmA | willow-farm | Farm that stewards Field A (corn after a cover crop)
+@@ farmB | prairie-farm | Farm that stewards Field B (conventional corn)
+@@ farmC | creek-farm | Farm whose Field C overlaps Field A
+@@ agent | fieldwise-agent | Data agent and modeler for farms A and B
+@@ clearing | parcel-clearing | Clearinghouse: one field, one claim, per period
+@@ accreditor | accred-body | Accreditation body that vouches for the verifier
+@@ verifier | northstar-audit | Independent verification body
+@@ registry | open-registry | Registry: witness for issue and retire
+@@ aggregator | river-elevator | First aggregator (grain elevator)
+@@ processor | corn-processor | Processor (wet mill: ethanol and starch)
+@@ brand | brand-buyer | Food brand that buys the starch
+
+
+# ============================================================================
+# PART 1. Standing facts. A standing fact with a validity window is a badge award.
+# ============================================================================
+
+### accreditation.definition | accreditor | The accreditor defines what its accreditation means
+{
+  "collection": "app.certified.badge.definition",
+  "record": {
+    "$type": "app.certified.badge.definition",
+    "badgeType": "certification",
+    "title": "Accredited verification body",
+    "description": "Awarded to a body accredited to verify greenhouse gas statements (ISO 14065). A verification statement counts only while its author holds a valid award.",
+    "allowedIssuers": [
+      {
+        "did": "@did:accreditor"
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### accreditation.award | accreditor | The accreditor vouches for the verifier, with a start and an end date
+{
+  "collection": "app.certified.badge.award",
+  "record": {
+    "$type": "app.certified.badge.award",
+    "badge": "@ref:accreditation.definition",
+    "subject": {
+      "$type": "app.certified.defs#did",
+      "did": "@did:verifier"
+    },
+    "validFrom": "2025-01-01T00:00:00Z",
+    "validUntil": "2027-12-31T23:59:59Z",
+    "note": "Accredited for agricultural carbon-intensity verification.",
+    "createdAt": "@now"
+  }
+}
+
+### accreditation.response | verifier | The verifier accepts the award
+{
+  "collection": "app.certified.badge.response",
+  "record": {
+    "$type": "app.certified.badge.response",
+    "badgeAward": "@ref:accreditation.award",
+    "response": "accepted",
+    "createdAt": "@now"
+  }
+}
+
+### exclusivity.definition | clearing | The clearinghouse defines the exclusivity it attests, one definition per attribute type
+{
+  "collection": "app.certified.badge.definition",
+  "record": {
+    "$type": "app.certified.badge.definition",
+    "badgeType": "verification",
+    "title": "Exclusive origin: carbon-intensity attribute",
+    "description": "Awarded to a field when no other claim on the carbon-intensity attribute overlaps its boundary during the validity window. Only one such claim may take effect for a given area, period and attribute.",
+    "allowedIssuers": [
+      {
+        "did": "@did:clearing"
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 2. Origins. Each farm signs its own field and field-season.
+# ============================================================================
+
+### farmA.h3 | farmA | Farm A publishes the public location: a coarse H3 cell
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "h3",
+    "location": {
+      "$type": "app.certified.location#string",
+      "string": "872662a6dffffff"
+    },
+    "name": "Field A, public cell",
+    "description": "H3 resolution 7 cell (about 5 km2) that contains the field. The exact boundary is not published.",
+    "createdAt": "@now"
+  }
+}
+
+### farmA.boundary | farmA | Farm A seals the exact boundary: only a hash is published
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "geojson",
+    "location": {
+      "$type": "org.hypercerts.defs#uri",
+      "uri": "ni://@handle:clearing/sha-256;7Zpvw25aaB3y4-XdzMMls6tU_MJ6ILqMIT5R-DH8K2I"
+    },
+    "name": "Field A, sealed boundary",
+    "description": "Hash of the exact GeoJSON boundary, as an RFC 6920 named-information URI. The clearinghouse named in the URI holds the document. Anyone given the document can check it against this hash.",
+    "createdAt": "@now"
+  }
+}
+
+### farmA.field | farmA | Farm A publishes the field. It cites both locations and the clearinghouse Source
+{
+  "collection": "org.hypercerts.entity.feature",
+  "rkey": "field-a",
+  "record": {
+    "$type": "org.hypercerts.entity.feature",
+    "type": "zone",
+    "title": "Field A",
+    "locations": [
+      "@ref:farmA.h3",
+      "@ref:farmA.boundary"
+    ],
+    "sameAs": [
+      "tag:@handle:clearing,2026:source/src_demo_field_a"
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmA.season | farmA | Farm A publishes the field-season. It cites the same H3 location as the field
+{
+  "collection": "org.hypercerts.claim.activity",
+  "rkey": "field-a-2026",
+  "record": {
+    "$type": "org.hypercerts.claim.activity",
+    "title": "Field A: corn after a cover crop, 2026 season",
+    "shortDescription": "One field-season. Cereal rye cover crop seeded after the 2025 harvest, corn planted in spring 2026 and harvested in October 2026.",
+    "workScope": {
+      "$type": "org.hypercerts.claim.activity#workScopeString",
+      "scope": "corn; cover crop"
+    },
+    "startDate": "2025-10-15T00:00:00Z",
+    "endDate": "2026-10-20T00:00:00Z",
+    "locations": [
+      "@ref:farmA.h3"
+    ],
+    "contributors": [
+      {
+        "contributorIdentity": {
+          "$type": "org.hypercerts.claim.activity#contributorIdentity",
+          "identity": "@did:farmA"
+        },
+        "contributionDetails": {
+          "$type": "org.hypercerts.claim.activity#contributorRole",
+          "role": "Steward: grew the crop"
+        }
+      },
+      {
+        "contributorIdentity": {
+          "$type": "org.hypercerts.claim.activity#contributorIdentity",
+          "identity": "@did:agent"
+        },
+        "contributionDetails": {
+          "$type": "org.hypercerts.claim.activity#contributorRole",
+          "role": "Data agent: collected the field record"
+        }
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmB.h3 | farmB | Farm B publishes the public location: a coarse H3 cell
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "h3",
+    "location": {
+      "$type": "app.certified.location#string",
+      "string": "8726628c3ffffff"
+    },
+    "name": "Field B, public cell",
+    "description": "H3 resolution 7 cell (about 5 km2) that contains the field. The exact boundary is not published.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.boundary | farmB | Farm B seals the exact boundary: only a hash is published
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "geojson",
+    "location": {
+      "$type": "org.hypercerts.defs#uri",
+      "uri": "ni://@handle:clearing/sha-256;o18VXQHghv_6PXwaobw9VnU9i5vkCOU3gQxWlNw2qdE"
+    },
+    "name": "Field B, sealed boundary",
+    "description": "Hash of the exact GeoJSON boundary, as an RFC 6920 named-information URI. The clearinghouse named in the URI holds the document. Anyone given the document can check it against this hash.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.field | farmB | Farm B publishes the field. It cites both locations and the clearinghouse Source
+{
+  "collection": "org.hypercerts.entity.feature",
+  "rkey": "field-b",
+  "record": {
+    "$type": "org.hypercerts.entity.feature",
+    "type": "zone",
+    "title": "Field B",
+    "locations": [
+      "@ref:farmB.h3",
+      "@ref:farmB.boundary"
+    ],
+    "sameAs": [
+      "tag:@handle:clearing,2026:source/src_demo_field_b"
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmB.season | farmB | Farm B publishes the field-season. It cites the same H3 location as the field
+{
+  "collection": "org.hypercerts.claim.activity",
+  "rkey": "field-b-2026",
+  "record": {
+    "$type": "org.hypercerts.claim.activity",
+    "title": "Field B: corn, 2026 season",
+    "shortDescription": "One field-season. Corn planted in spring 2026 and harvested in October 2026. No conservation practice entered.",
+    "workScope": {
+      "$type": "org.hypercerts.claim.activity#workScopeString",
+      "scope": "corn"
+    },
+    "startDate": "2026-04-25T00:00:00Z",
+    "endDate": "2026-10-12T00:00:00Z",
+    "locations": [
+      "@ref:farmB.h3"
+    ],
+    "contributors": [
+      {
+        "contributorIdentity": {
+          "$type": "org.hypercerts.claim.activity#contributorIdentity",
+          "identity": "@did:farmB"
+        },
+        "contributionDetails": {
+          "$type": "org.hypercerts.claim.activity#contributorRole",
+          "role": "Steward: grew the crop"
+        }
+      },
+      {
+        "contributorIdentity": {
+          "$type": "org.hypercerts.claim.activity#contributorIdentity",
+          "identity": "@did:agent"
+        },
+        "contributionDetails": {
+          "$type": "org.hypercerts.claim.activity#contributorRole",
+          "role": "Data agent: collected the field record"
+        }
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmC.h3 | farmC | Farm C publishes the public location: a coarse H3 cell
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "h3",
+    "location": {
+      "$type": "app.certified.location#string",
+      "string": "872662a6dffffff"
+    },
+    "name": "Field C, public cell",
+    "description": "H3 resolution 7 cell (about 5 km2) that contains the field. The exact boundary is not published.",
+    "createdAt": "@now"
+  }
+}
+
+### farmC.boundary | farmC | Farm C seals the exact boundary: only a hash is published
+{
+  "collection": "app.certified.location",
+  "record": {
+    "$type": "app.certified.location",
+    "lpVersion": "1.0",
+    "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "locationType": "geojson",
+    "location": {
+      "$type": "org.hypercerts.defs#uri",
+      "uri": "ni://@handle:clearing/sha-256;c3lMhtjnGu0EQ-E5VAlZw_h8ISKumNGVK2wmgE_oEK0"
+    },
+    "name": "Field C, sealed boundary",
+    "description": "Hash of the exact GeoJSON boundary, as an RFC 6920 named-information URI. The clearinghouse named in the URI holds the document. Anyone given the document can check it against this hash.",
+    "createdAt": "@now"
+  }
+}
+
+### farmC.field | farmC | Farm C publishes the field. It cites both locations and the clearinghouse Source
+{
+  "collection": "org.hypercerts.entity.feature",
+  "rkey": "field-c",
+  "record": {
+    "$type": "org.hypercerts.entity.feature",
+    "type": "zone",
+    "title": "Field C",
+    "locations": [
+      "@ref:farmC.h3",
+      "@ref:farmC.boundary"
+    ],
+    "sameAs": [
+      "tag:@handle:clearing,2026:source/src_demo_field_c"
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmC.season | farmC | Farm C publishes the field-season. It cites the same H3 location as the field
+{
+  "collection": "org.hypercerts.claim.activity",
+  "rkey": "field-c-2026",
+  "record": {
+    "$type": "org.hypercerts.claim.activity",
+    "title": "Field C: corn after a cover crop, 2026 season",
+    "shortDescription": "One field-season claimed by a second farm. Its boundary overlaps Field A.",
+    "workScope": {
+      "$type": "org.hypercerts.claim.activity#workScopeString",
+      "scope": "corn; cover crop"
+    },
+    "startDate": "2025-10-20T00:00:00Z",
+    "endDate": "2026-10-22T00:00:00Z",
+    "locations": [
+      "@ref:farmC.h3"
+    ],
+    "contributors": [
+      {
+        "contributorIdentity": {
+          "$type": "org.hypercerts.claim.activity#contributorIdentity",
+          "identity": "@did:farmC"
+        },
+        "contributionDetails": {
+          "$type": "org.hypercerts.claim.activity#contributorRole",
+          "role": "Steward: grew the crop"
+        }
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 3. Enrolment. The agent lists the field-seasons; each farm consents in its own repo.
+# ============================================================================
+
+### program | agent | The data agent opens a program and lists the field-seasons it acts for
+{
+  "collection": "org.hypercerts.collection",
+  "record": {
+    "$type": "org.hypercerts.collection",
+    "type": "program",
+    "title": "2026 low-carbon corn program",
+    "shortDescription": "Field-seasons enrolled by the data agent on behalf of their stewards. Each steward confirms enrolment with an acknowledgement.",
+    "items": [
+      {
+        "itemIdentifier": "@ref:farmA.season"
+      },
+      {
+        "itemIdentifier": "@ref:farmB.season"
+      }
+    ],
+    "createdAt": "@now"
+  }
+}
+
+### farmA.enrolment | farmA | Farm A confirms enrolment. This is the declaration of agency
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:farmA.season",
+    "context": "@tref:program",
+    "acknowledged": true,
+    "comment": "Enrolment confirmed. The data agent may collect and publish records for this field-season on our behalf.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.enrolment | farmB | Farm B confirms enrolment. This is the declaration of agency
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:farmB.season",
+    "context": "@tref:program",
+    "acknowledged": true,
+    "comment": "Enrolment confirmed. The data agent may collect and publish records for this field-season on our behalf.",
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 4. Clearing. The clearinghouse sees the private boundaries and publishes only the result.
+# ============================================================================
+
+### farmA.exclusivity | clearing | The clearinghouse awards exclusivity to Field A for crop year 2026
+{
+  "collection": "app.certified.badge.award",
+  "record": {
+    "$type": "app.certified.badge.award",
+    "badge": "@ref:exclusivity.definition",
+    "subject": "@tref:farmA.field",
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": "2026-12-31T23:59:59Z",
+    "note": "Boundary checked against the network and public registries. No overlapping claim found. Source src_demo_field_a.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.exclusivity | clearing | The clearinghouse awards exclusivity to Field B for crop year 2026
+{
+  "collection": "app.certified.badge.award",
+  "record": {
+    "$type": "app.certified.badge.award",
+    "badge": "@ref:exclusivity.definition",
+    "subject": "@tref:farmB.field",
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": "2026-12-31T23:59:59Z",
+    "note": "Boundary checked against the network and public registries. No overlapping claim found. Source src_demo_field_b.",
+    "createdAt": "@now"
+  }
+}
+
+### farmC.conflict | clearing | PLANTED FAILURE 1. Field C overlaps Field A, so the clearinghouse publishes a conflict and no award
+{
+  "collection": "org.hypercerts.context.evaluation",
+  "record": {
+    "$type": "org.hypercerts.context.evaluation",
+    "subject": "@ref:farmC.field",
+    "evaluators": [
+      {
+        "did": "@did:clearing"
+      }
+    ],
+    "summary": "Conflict. The boundary overlaps an existing exclusive claim on the carbon-intensity attribute for 2026. No award issued. The claim stays encumbered until the parties resolve it.",
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 5. Harvest and first custody. Grain moves before any score exists.
+# ============================================================================
+
+### farmA.harvest | farmA | Farm A publishes the harvested quantity
+{
+  "collection": "org.hypercerts.context.measurement",
+  "record": {
+    "$type": "org.hypercerts.context.measurement",
+    "subjects": [
+      "@ref:farmA.season"
+    ],
+    "metric": "harvested quantity",
+    "unit": "bu",
+    "value": "35200",
+    "startDate": "2026-10-05T00:00:00Z",
+    "endDate": "2026-10-20T00:00:00Z",
+    "methodType": "scale-ticket",
+    "measurers": [
+      {
+        "did": "@did:farmA"
+      }
+    ],
+    "locations": [
+      "@ref:farmA.h3"
+    ],
+    "comment": "160 acres at 220 bu per acre, from elevator scale tickets. Corn at standard 15.5% moisture.",
+    "createdAt": "@now"
+  }
+}
+
+### farmA.delivery | farmA | Farm A ships the harvest to the elevator and allocates its origin to the shipment
+{
+  "collection": "com.marnalun.custody.transfer",
+  "record": {
+    "$type": "com.marnalun.custody.transfer",
+    "to": "@did:aggregator",
+    "commodity": "corn",
+    "quantity": {
+      "value": "35200",
+      "unit": "bu"
+    },
+    "eventTime": "2026-10-21T15:00:00Z",
+    "custodyModel": "massBalance",
+    "allocations": [
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "35200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "comment": "Whole harvest delivered to the first point of aggregation.",
+    "createdAt": "@now"
+  }
+}
+
+### farmA.delivery.receipt | aggregator | The elevator confirms receipt from Farm A
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:farmA.delivery",
+    "acknowledged": true,
+    "comment": "Received 35,200 bu.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.harvest | farmB | Farm B publishes the harvested quantity
+{
+  "collection": "org.hypercerts.context.measurement",
+  "record": {
+    "$type": "org.hypercerts.context.measurement",
+    "subjects": [
+      "@ref:farmB.season"
+    ],
+    "metric": "harvested quantity",
+    "unit": "bu",
+    "value": "17200",
+    "startDate": "2026-10-01T00:00:00Z",
+    "endDate": "2026-10-12T00:00:00Z",
+    "methodType": "scale-ticket",
+    "measurers": [
+      {
+        "did": "@did:farmB"
+      }
+    ],
+    "locations": [
+      "@ref:farmB.h3"
+    ],
+    "comment": "80 acres at 215 bu per acre, from elevator scale tickets. Corn at standard 15.5% moisture.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.delivery | farmB | Farm B ships the harvest to the elevator and allocates its origin to the shipment
+{
+  "collection": "com.marnalun.custody.transfer",
+  "record": {
+    "$type": "com.marnalun.custody.transfer",
+    "to": "@did:aggregator",
+    "commodity": "corn",
+    "quantity": {
+      "value": "17200",
+      "unit": "bu"
+    },
+    "eventTime": "2026-10-13T16:00:00Z",
+    "custodyModel": "massBalance",
+    "allocations": [
+      {
+        "origin": "@ref:farmB.season",
+        "quantity": {
+          "value": "17200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "comment": "Whole harvest delivered to the first point of aggregation.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.delivery.receipt | aggregator | The elevator confirms receipt from Farm B
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:farmB.delivery",
+    "acknowledged": true,
+    "comment": "Received 17,200 bu.",
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 6. Score, verification, issuance. Three authors, three records.
+# ============================================================================
+
+### farmA.ci | agent | The modeler publishes the carbon-intensity score for Field A, naming method and version
+{
+  "collection": "org.hypercerts.context.measurement",
+  "record": {
+    "$type": "org.hypercerts.context.measurement",
+    "subjects": [
+      "@ref:farmA.season"
+    ],
+    "metric": "carbon intensity",
+    "unit": "gCO2e/bu",
+    "value": "4439",
+    "startDate": "2025-10-15T00:00:00Z",
+    "endDate": "2026-10-20T00:00:00Z",
+    "methodType": "usda-fd-cic",
+    "methodURI": "https://www.usda.gov/technical-guidelines-regenerative-biofuel-feedstocks",
+    "evidenceURI": [
+      "ni://@handle:agent/sha-256;rM2x-MKrptzz1Iy0T7fPEL0A2Z3nTYpzg1k6JQeTq5M"
+    ],
+    "measurers": [
+      {
+        "did": "@did:agent"
+      }
+    ],
+    "comment": "USDA FD-CIC v1.2. Champaign County, Illinois. Practice: cover crop. Illustrative value that matches a published FD-CIC v1.2 example. National corn baseline: 6020.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.ci | agent | The modeler publishes the carbon-intensity score for Field B, naming method and version
+{
+  "collection": "org.hypercerts.context.measurement",
+  "record": {
+    "$type": "org.hypercerts.context.measurement",
+    "subjects": [
+      "@ref:farmB.season"
+    ],
+    "metric": "carbon intensity",
+    "unit": "gCO2e/bu",
+    "value": "5610",
+    "startDate": "2026-04-25T00:00:00Z",
+    "endDate": "2026-10-12T00:00:00Z",
+    "methodType": "usda-fd-cic",
+    "methodURI": "https://www.usda.gov/technical-guidelines-regenerative-biofuel-feedstocks",
+    "evidenceURI": [
+      "ni://@handle:agent/sha-256;WqNAgm4Qgfd4PKTIxWfwlwue3XqqeXrq9k0ydZPThB4"
+    ],
+    "measurers": [
+      {
+        "did": "@did:agent"
+      }
+    ],
+    "comment": "USDA FD-CIC v1.2. McLean County, Illinois. No conservation practice entered. Illustrative value inside the published business-as-usual range for Illinois. National corn baseline: 6020.",
+    "createdAt": "@now"
+  }
+}
+
+### farmA.verification | verifier | The verifier seals both numbers for Field A by pointing at their exact versions
+{
+  "collection": "org.hypercerts.context.evaluation",
+  "record": {
+    "$type": "org.hypercerts.context.evaluation",
+    "subject": "@ref:farmA.season",
+    "evaluators": [
+      {
+        "did": "@did:verifier"
+      }
+    ],
+    "measurements": [
+      "@ref:farmA.harvest",
+      "@ref:farmA.ci"
+    ],
+    "summary": "Reasonable assurance. The harvested quantity and the carbon-intensity score for this field-season conform to USDA FD-CIC v1.2. This statement covers exactly the two measurement versions referenced here.",
+    "score": {
+      "min": "0",
+      "max": "1",
+      "value": "1"
+    },
+    "createdAt": "@now"
+  }
+}
+
+### farmB.verification | verifier | The verifier seals both numbers for Field B by pointing at their exact versions
+{
+  "collection": "org.hypercerts.context.evaluation",
+  "record": {
+    "$type": "org.hypercerts.context.evaluation",
+    "subject": "@ref:farmB.season",
+    "evaluators": [
+      {
+        "did": "@did:verifier"
+      }
+    ],
+    "measurements": [
+      "@ref:farmB.harvest",
+      "@ref:farmB.ci"
+    ],
+    "summary": "Reasonable assurance. The harvested quantity and the carbon-intensity score for this field-season conform to USDA FD-CIC v1.2. This statement covers exactly the two measurement versions referenced here.",
+    "score": {
+      "min": "0",
+      "max": "1",
+      "value": "1"
+    },
+    "createdAt": "@now"
+  }
+}
+
+### farmA.issuance | registry | The registry issues 35,200 bu for Field A. This record is the root of the evidence
+{
+  "collection": "com.marnalun.custody.issuance",
+  "record": {
+    "$type": "com.marnalun.custody.issuance",
+    "subject": "@ref:farmA.season",
+    "quantity": {
+      "value": "35200",
+      "unit": "bu"
+    },
+    "attribute": "@ref:farmA.ci",
+    "verification": "@ref:farmA.verification",
+    "exclusivity": "@ref:farmA.exclusivity",
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "serial": "DEMO-2026-000001",
+    "comment": "Completeness review passed. The registry did not review the methodology.",
+    "createdAt": "@now"
+  }
+}
+
+### farmB.issuance | registry | The registry issues 17,200 bu for Field B. This record is the root of the evidence
+{
+  "collection": "com.marnalun.custody.issuance",
+  "record": {
+    "$type": "com.marnalun.custody.issuance",
+    "subject": "@ref:farmB.season",
+    "quantity": {
+      "value": "17200",
+      "unit": "bu"
+    },
+    "attribute": "@ref:farmB.ci",
+    "verification": "@ref:farmB.verification",
+    "exclusivity": "@ref:farmB.exclusivity",
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "serial": "DEMO-2026-000002",
+    "comment": "Completeness review passed. The registry did not review the methodology.",
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 7. Elevator to processor. Mixed grain; two origins carry an attribute.
+# ============================================================================
+
+### shipment.corn | aggregator | The elevator ships mixed grain to the processor with two allocations
+{
+  "collection": "com.marnalun.custody.transfer",
+  "record": {
+    "$type": "com.marnalun.custody.transfer",
+    "to": "@did:processor",
+    "commodity": "corn",
+    "quantity": {
+      "value": "120000",
+      "unit": "bu"
+    },
+    "eventTime": "2026-11-05T14:00:00Z",
+    "custodyModel": "massBalance",
+    "allocations": [
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "35200",
+          "unit": "bu"
+        }
+      },
+      {
+        "origin": "@ref:farmB.season",
+        "quantity": {
+          "value": "17200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "comment": "Mixed grain from many farms. Two origins carry an attribute; the rest carries none.",
+    "createdAt": "@now"
+  }
+}
+
+### shipment.corn.receipt | processor | The processor confirms receipt
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:shipment.corn",
+    "acknowledged": true,
+    "comment": "Received 120,000 bu.",
+    "createdAt": "@now"
+  }
+}
+
+### run.ethanol | processor | The processor turns Field A's corn into ethanol
+{
+  "collection": "com.marnalun.custody.transformation",
+  "record": {
+    "$type": "com.marnalun.custody.transformation",
+    "process": "wet milling: ethanol",
+    "inputs": [
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "35200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "inputCommodity": "corn",
+    "inputQuantity": {
+      "value": "35200",
+      "unit": "bu"
+    },
+    "outputs": [
+      {
+        "commodity": "ethanol",
+        "quantity": {
+          "value": "98560",
+          "unit": "gal"
+        }
+      }
+    ],
+    "startDate": "2026-11-06T00:00:00Z",
+    "endDate": "2026-11-20T00:00:00Z",
+    "comment": "2.8 gal per bushel.",
+    "createdAt": "@now"
+  }
+}
+
+### run.starch | processor | The processor turns Field B's corn into starch
+{
+  "collection": "com.marnalun.custody.transformation",
+  "record": {
+    "$type": "com.marnalun.custody.transformation",
+    "process": "wet milling: starch",
+    "inputs": [
+      {
+        "origin": "@ref:farmB.season",
+        "quantity": {
+          "value": "17200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "inputCommodity": "corn",
+    "inputQuantity": {
+      "value": "17200",
+      "unit": "bu"
+    },
+    "outputs": [
+      {
+        "commodity": "corn starch",
+        "quantity": {
+          "value": "246",
+          "unit": "t"
+        }
+      }
+    ],
+    "startDate": "2026-11-06T00:00:00Z",
+    "endDate": "2026-11-20T00:00:00Z",
+    "comment": "About 31.5 lb of starch per bushel.",
+    "createdAt": "@now"
+  }
+}
+
+# ============================================================================
+# PART 8. Retirement under two rulebooks. One season, one claim per bushel.
+# ============================================================================
+
+### retirement.fuel | processor | The processor retires all of Field A under 45Z
+{
+  "collection": "com.marnalun.custody.retirement",
+  "record": {
+    "$type": "com.marnalun.custody.retirement",
+    "regime": "us-45z",
+    "allocations": [
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "35200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "basis": "@ref:run.ethanol",
+    "statement": "Feedstock carbon intensity for ethanol produced in 2026.",
+    "createdAt": "@now"
+  }
+}
+
+### retirement.fuel.witness | registry | The registry witnesses the 45Z retirement
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:retirement.fuel",
+    "acknowledged": true,
+    "comment": "Retired. 35,200 bu of this origin are now used up.",
+    "createdAt": "@now"
+  }
+}
+
+### shipment.starch | processor | PLANTED FAILURE 2. The processor ships starch to the brand and allocates Field A again, although it already retired all of it
+{
+  "collection": "com.marnalun.custody.transfer",
+  "record": {
+    "$type": "com.marnalun.custody.transfer",
+    "to": "@did:brand",
+    "commodity": "corn starch",
+    "quantity": {
+      "value": "246",
+      "unit": "t"
+    },
+    "eventTime": "2026-11-25T10:00:00Z",
+    "custodyModel": "massBalance",
+    "allocations": [
+      {
+        "origin": "@ref:farmB.season",
+        "quantity": {
+          "value": "17200",
+          "unit": "bu"
+        }
+      },
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "10000",
+          "unit": "bu"
+        }
+      }
+    ],
+    "comment": "Starch from the November run.",
+    "createdAt": "@now"
+  }
+}
+
+### shipment.starch.receipt | brand | The brand confirms receipt
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:shipment.starch",
+    "acknowledged": true,
+    "comment": "Received 246 t.",
+    "createdAt": "@now"
+  }
+}
+
+### retirement.food | brand | The brand retires Field B under Scope 3
+{
+  "collection": "com.marnalun.custody.retirement",
+  "record": {
+    "$type": "com.marnalun.custody.retirement",
+    "regime": "ghgp-scope3",
+    "allocations": [
+      {
+        "origin": "@ref:farmB.season",
+        "quantity": {
+          "value": "17200",
+          "unit": "bu"
+        }
+      }
+    ],
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "basis": "@ref:shipment.starch",
+    "statement": "Purchased corn starch, 2026 inventory. Supplier-specific emission factor for Field B.",
+    "createdAt": "@now"
+  }
+}
+
+### retirement.food.witness | registry | The registry witnesses the Scope 3 retirement
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:retirement.food",
+    "acknowledged": true,
+    "comment": "Retired. 17,200 bu of this origin are now used up.",
+    "createdAt": "@now"
+  }
+}
+
+### retirement.double | brand | The brand tries to retire the Field A allocation it was sent
+{
+  "collection": "com.marnalun.custody.retirement",
+  "record": {
+    "$type": "com.marnalun.custody.retirement",
+    "regime": "ghgp-scope3",
+    "allocations": [
+      {
+        "origin": "@ref:farmA.season",
+        "quantity": {
+          "value": "10000",
+          "unit": "bu"
+        }
+      }
+    ],
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "basis": "@ref:shipment.starch",
+    "statement": "Purchased corn starch, 2026 inventory. Supplier-specific emission factor for Field A.",
+    "createdAt": "@now"
+  }
+}
+
+### retirement.double.rejection | registry | The registry refuses to witness it: Field A is already used up
+{
+  "collection": "org.hypercerts.context.acknowledgement",
+  "record": {
+    "$type": "org.hypercerts.context.acknowledgement",
+    "subject": "@ref:retirement.double",
+    "acknowledged": false,
+    "comment": "Rejected. Field A's 35,200 bu were retired under us-45z. Nothing is left to retire.",
+    "createdAt": "@now"
+  }
+}

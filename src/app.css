@@ -1,0 +1,234 @@
+@import '@fontsource-variable/overpass';
+@import '@fontsource-variable/overpass-mono';
+
+/* Dispatch board: a pale enamel panel, graphite linework, one signal colour
+   for anything in motion. Tokens are listed in docs/design.md. */
+:root {
+	--panel: #e4e9e1;
+	--band: #d3dbd1;
+	--paper: #fbfcfa;
+	--ink: #1d2b2a;
+	--rail: #62726b;
+	--muted: #4a5b56;
+	--hair: #b3beb4;
+	--signal: #f2a900;
+	--signal-soft: #fbe3a3;
+	--clear: #1e6b45;
+	--clear-soft: #d7eadd;
+	--stop: #a3301f;
+	--stop-soft: #f6dcd6;
+	--id: #2456c9;
+
+	--font: 'Overpass Variable', 'Overpass', system-ui, sans-serif;
+	--mono: 'Overpass Mono Variable', 'Overpass Mono', ui-monospace, monospace;
+	--r: 6px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	background: var(--panel);
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+	font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h2 {
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+h3 {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+a {
+	color: var(--id);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+/* Identifiers are exact protocol values: monospace, and always a link or copyable. */
+.mono {
+	font-family: var(--mono);
+	font-size: 13px;
+	letter-spacing: -0.01em;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.small {
+	font-size: 14px;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1.5px solid var(--ink);
+	border-radius: var(--r);
+	background: var(--paper);
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	color: var(--ink);
+}
+
+.btn:hover:not(:disabled) {
+	background: #fff;
+	box-shadow: 0 2px 0 var(--ink);
+	transform: translateY(-1px);
+}
+
+.btn:disabled {
+	border-color: var(--hair);
+	color: var(--muted);
+	cursor: not-allowed;
+}
+
+.btn.primary {
+	background: var(--signal);
+	border-color: var(--ink);
+}
+
+.btn.primary:hover:not(:disabled) {
+	background: #ffb814;
+}
+
+.btn.primary:disabled {
+	background: var(--band);
+}
+
+.btn.quiet {
+	border-color: transparent;
+	background: transparent;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	padding: 0 8px;
+}
+
+.btn.quiet:hover:not(:disabled) {
+	background: var(--band);
+	box-shadow: none;
+	transform: none;
+}
+
+.btn.slim {
+	min-height: 40px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--id);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+/* A status is always a glyph and a word, never a colour alone. */
+.mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 1px 8px 1px 6px;
+	border-radius: 999px;
+	border: 1.5px solid currentColor;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	white-space: nowrap;
+	background: var(--paper);
+}
+
+.mark.ok {
+	color: var(--clear);
+	background: var(--clear-soft);
+}
+
+.mark.stop {
+	color: var(--stop);
+	background: var(--stop-soft);
+}
+
+.mark.warn {
+	color: #6b4a00;
+	background: var(--signal-soft);
+}
+
+.mark.idle {
+	color: var(--muted);
+}
+
+.notice {
+	padding: 10px 12px;
+	border-left: 4px solid var(--ink);
+	background: var(--paper);
+	font-size: 14px;
+}
+
+.notice.warn {
+	border-color: var(--signal);
+	background: var(--signal-soft);
+}
+
+.notice.stop {
+	border-color: var(--stop);
+	background: var(--stop-soft);
+}
+
+.scroll {
+	overflow: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--rail) transparent;
+}
+
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
