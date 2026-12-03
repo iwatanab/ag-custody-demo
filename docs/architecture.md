@@ -147,10 +147,20 @@ A service whose variable is not set is drawn as "not configured".
 
 ## Deployment on Render
 
-`render.yaml` describes the service. In short: a Node web service in the same
-workspace and region as the other services, build `npm ci --include=dev && npm
-run build`, start `node build`, health check `/health`. Add a custom domain by
+The service is built from the `Dockerfile` at the root of the repository, and
+`render.yaml` describes it: a Docker web service in the same workspace and
+region as the other services, health check `/health`. Add a custom domain by
 CNAME as for the other services.
+
+The image is built in three stages. The first installs everything and compiles
+the app; the storyline and the custom Lexicons are compiled in. The second
+installs only the packages the built server imports at run time. The third
+holds those packages, the `build` folder and `package.json`, and runs
+`node build` as an ordinary user. Render sets `PORT`; the server listens on it
+on every interface. Nothing secret is built into the image.
+
+Without Docker the same app runs on Render's Node runtime: build
+`npm ci --include=dev && npm run build`, start `node build`.
 
 Two things the network itself needs before custom records flow end to end:
 

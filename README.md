@@ -65,16 +65,23 @@ adapters instead, see "Local development" in `docs/architecture.md`.
 
 ## Deploy it on Render
 
-1. Create a Web Service from this repository, in the same workspace and region
-   as the network's other services. `render.yaml` holds the settings: build
-   `npm ci --include=dev && npm run build`, start `node build`, health check
-   `/health`.
-2. Set the environment variables listed in `docs/architecture.md`. At least
+The app deploys from the `Dockerfile` at the root of the repository.
+
+1. In Render choose New, then Web Service, and connect this repository. Use
+   the same workspace and region as the network's other services.
+2. Set the Language field to Docker. Leave Dockerfile Path as it is: the file
+   is at the root of the repository. There is no build command or start command
+   to enter, because the image carries both.
+3. Set the health check path to `/health`.
+4. Set the environment variables listed in `docs/architecture.md`. At least
    `PDS_URL`, `DEMO_PASSWORD` and `ACCESS_CODE`. `TAP_URL` is the private
    address Hyperindex already uses to reach Tap.
-3. If `demo/seed-demo.ps1` was run on this network before, set `DEMO_PASSWORD`
+5. If `demo/seed-demo.ps1` was run on this network before, set `DEMO_PASSWORD`
    to the password given to it. The app then opens the existing accounts and
    recognises the statements already published.
+
+`render.yaml` describes the same service as a Blueprint, if you prefer to
+create it that way.
 
 Because the app can sign records on the network, set `ACCESS_CODE` on any copy
 others can reach. `READ_ONLY=1` turns it into a viewer.
@@ -83,6 +90,16 @@ For custom records to reach the index, Tap's `TAP_COLLECTION_FILTERS` must
 include `com.marnalun.*` and Hyperindex must have the Lexicons in
 `demo/lexicon-bundle.zip`. If either is missing the app shows it: as a hop
 where events stop, or as records marked "unknown schema".
+
+To run the same image anywhere else:
+
+```
+docker build -t custody-lab .
+docker run --rm -p 10000:10000 -e PDS_URL=https://pds.example.com -e DEMO_PASSWORD=choose-one custody-lab
+```
+
+Nothing secret is built into the image. Every setting is read from the
+environment when the container starts.
 
 ## Check it
 

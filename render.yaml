@@ -2,17 +2,17 @@
 # as the PDS, PLC directory, Relay, Jetstream, Tap and Hyperindex, so the app
 # can reach Tap on its private address.
 #
+# The service is built from the Dockerfile at the root of the repository.
 # Values marked "sync: false" are asked for when the Blueprint is first applied
 # and are never stored in this file.
 services:
   - type: web
     name: custody-lab
-    runtime: node
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     region: oregon
     plan: starter
-    # Render skips devDependencies when NODE_ENV is production; the build needs them.
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: node build
     healthCheckPath: /health
     envVars:
       - key: PDS_URL

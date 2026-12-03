@@ -2,3 +2,6 @@
 demo/private/* -text
 demo/*.ps1 text eol=crlf
 demo/demo-plan.txt text eol=crlf
+# Docker reads these on Linux. Keep their line endings as they are on every machine.
+Dockerfile text eol=lf
+.dockerignore text eol=lf

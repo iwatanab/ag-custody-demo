@@ -1,0 +1,31 @@
+# What is left out of the Docker build context. The image needs only the app's
+# source, the custom Lexicons and the storyline file.
+
+.git
+.gitattributes
+.gitignore
+
+# Never send local settings or secrets to a build.
+.env
+.env.*
+
+# Built or installed on the way.
+node_modules
+build
+.svelte-kit
+*.log
+
+# Not part of the app.
+docs
+tests
+tools
+README.md
+CLAUDE.md
+render.yaml
+vitest.config.ts
+Dockerfile
+.dockerignore
+
+# From demo/, only the storyline is compiled in. The private files stay out.
+demo/*
+!demo/demo-plan.txt
