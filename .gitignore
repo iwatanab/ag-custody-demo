@@ -4,6 +4,6 @@ build/
 .env
 .env.*
 !.env.example
-demo/demo-state.json
 *.log
 .DS_Store
+demo/demo-state.json
