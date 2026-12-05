@@ -1,4 +1,4 @@
-# Hypercerts
+# Fencepost
 
 A React Native app (Expo, with react-native-web) for one signed-in account to
 read and write every record type in the
