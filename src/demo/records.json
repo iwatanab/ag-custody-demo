@@ -1,7 +1,7 @@
 [
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/app.certified.actor.profile/self",
-  "cid": "bafyreie32kpbnmp6iksbmugvqokmn2f72vmqjm4z5k5njysjejb6ae4p7i",
+  "cid": "bafyreif3yuebpibatlqgw54dox565rqi7f45nefj6a2du5zimnxkbnb4va",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Ken Henderson",
@@ -15,10 +15,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreiciqqzrcqfuclxllqxakwmwbvv7m5sfzh5fdwtwxhrmxqphvkxtwi"
+      "$link": "bafkreieasfg3imew4qnpqh5lsn54nbysst2v2oxzuysszecyrt4gxojtk4"
      },
-     "mimeType": "image/png",
-     "size": 705
+     "mimeType": "image/jpeg",
+     "size": 17592
     }
    },
    "banner": {
@@ -26,10 +26,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreieeaylzyc6mm7foysmabjdgxorxlrd4mjzpt3lasmyca7v4rcyjha"
+      "$link": "bafkreic3vhuokp3k6gmj3byjdbm357lpyjplvy4xpjaqtzjzqwresclanq"
      },
-     "mimeType": "image/png",
-     "size": 5247
+     "mimeType": "image/jpeg",
+     "size": 168409
     }
    },
    "createdAt": "2026-01-05T07:30:00.000Z"
@@ -37,7 +37,7 @@
  },
  {
   "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/app.certified.actor.profile/self",
-  "cid": "bafyreidagjqexjkvwd7avfm36u47av5wgtwxf6rbrkepxc5okxsaqdc4oe",
+  "cid": "bafyreiend2gymmm5atcbpvo6tzjlxqb53ysx24o43jo5ey6xia4pu5o6la",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Parcelmark Clearinghouse",
@@ -51,10 +51,21 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreifpk4tnhmeds4w4cctklgoq32yoqqbavn6kx3wvbd5njbv2s5mxwy"
+      "$link": "bafkreibjqe6oedva3cpmn5dobt644qbnjdorku6ltq5hntghqqqvlftaca"
      },
      "mimeType": "image/png",
-     "size": 501
+     "size": 7405
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiavxlbjjchuzfxyeinv2ddku47e24jiaub7cts2lnnnpeskxlfp5m"
+     },
+     "mimeType": "image/png",
+     "size": 187379
     }
    },
    "createdAt": "2026-01-03T09:00:00.000Z"
@@ -62,7 +73,7 @@
  },
  {
   "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/app.certified.actor.organization/self",
-  "cid": "bafyreigfp5tpwvihzc6rwzhyg7lkki3r7crthoku7xod6avv5t5ymqgzcu",
+  "cid": "bafyreigupxwzs7o5cfd7s6q4qyjaadrwycarzc2i65bn5cc23wy63tqm6u",
   "value": {
    "$type": "app.certified.actor.organization",
    "langs": [
@@ -80,16 +91,28 @@
      "label": "Rulebook"
     }
    ],
+   "foundedDate": "2019-03-04T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreig5q2yerlhb3gcxmlirbqmoga7jjungyxezcvyghfmvnp4gnox4tm"
+     },
+     "mimeType": "image/png",
+     "size": 55901
+    }
+   },
    "longDescription": {
     "$type": "org.hypercerts.defs#descriptionString",
-    "value": "A clearinghouse for environmental claims on farmland. Members submit a boundary and a period; the clearinghouse checks it against every other registered source and registry, then monitors it until the claim expires."
+    "value": "A clearinghouse for environmental claims on farmland. Members submit a boundary and a period; the clearinghouse checks it against every other registered source and registry, then monitors it until the claim expires.\n\nOur first office was the old county land office, whose lobby floor is laid in a pinwheel: four long tiles turning around one small square, wall to wall. Every inch of that floor belongs to exactly one tile, with no gaps and no overlaps, and that became our rule for claims: every acre of every season belongs to exactly one claim. Our mark is one turn of the floor. The small square is the parcel being cleared."
    },
    "createdAt": "2026-01-03T09:05:00.000Z"
   }
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/app.certified.actor.profile/self",
-  "cid": "bafyreib3iuqfn3amw2dnwmvpylvyhvpqnprjphblfn4bqz2exw6l2pxnwy",
+  "cid": "bafyreigpglz5khv76pbeygpcfly7xcdjpf6fvzhsij6xrsmlk4nq32klgi",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Loamline Analytics",
@@ -103,10 +126,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreid3gb47f7x4lafpjm62cmugtfqzubck5yuy7hl2bkhiav5y5harsy"
+      "$link": "bafkreifohdylogl6mjqmtgl6s76sxvzmxjvgh4gzny77fk5akojut2b4xu"
      },
      "mimeType": "image/png",
-     "size": 1387
+     "size": 19150
     }
    },
    "banner": {
@@ -114,10 +137,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreifibcehoqasi5zy3z43aweth3pp5v2vn3dhcl7ljvbpnrylmrcbfi"
+      "$link": "bafkreib5fpllnycq7lt6yggcnvoestzdd7hhdjo2ktypkd7ct5d35wzfs4"
      },
      "mimeType": "image/png",
-     "size": 3126
+     "size": 145743
     }
    },
    "createdAt": "2026-01-09T09:00:00.000Z"
@@ -125,7 +148,7 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/app.certified.actor.organization/self",
-  "cid": "bafyreie6yzv6lagwnueoa3kibmjik6a3s46u2xssoaue4kjac2xokwvhnq",
+  "cid": "bafyreihpfvgccmw6zletn27q7zeahmn6hwwwm5nktsr47hsgnrnaazre7a",
   "value": {
    "$type": "app.certified.actor.organization",
    "langs": [
@@ -142,12 +165,28 @@
      "label": "Methods"
     }
    ],
+   "foundedDate": "2015-09-14T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreihpyhewrynnquban7k6acl5vdpriqveowixbjsbkhqhu34dnrvpdy"
+     },
+     "mimeType": "image/png",
+     "size": 53936
+    }
+   },
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Loamline quantifies what changed in a field, and how sure anyone can be of it.\n\nOur founder, Ines Vahl, was a land surveyor before she studied soil. She learned to fix a position on her grandmother’s plane table: sight three known points, rule three lines, and see where they cross. Real lines never meet in one point. They leave a small triangle, the triangle of error, and the true position lies inside it. We report every estimate with the triangle it falls in, and our mark is the three sight lines and the triangle they leave."
+   },
    "createdAt": "2026-01-09T09:05:00.000Z"
   }
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/app.certified.actor.profile/self",
-  "cid": "bafyreiemlag5ty5nfur66cq77ekoaxrva3bmw7jbufeuesqvfftoz7hhwq",
+  "cid": "bafyreidgxhah2mh5opeyrchksu3y6swnpyvzmri7c64ytx3wceh57ti3k4",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Halvard Assurance",
@@ -161,10 +200,21 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreihzd5zwmphxf3hrinf6wcokkhzk4s5ycasshe5cwuxdwjlfjrhdpi"
+      "$link": "bafkreigw4kylqgxwotnolsbnu4elf4o5cpj6vqbt3t4o77e3znpcok6gry"
      },
      "mimeType": "image/png",
-     "size": 1262
+     "size": 16872
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreib2hrjfaah63pgkdrp5lcboixlbv6kbn7krqc42ya3so4z7sddyge"
+     },
+     "mimeType": "image/png",
+     "size": 213779
     }
    },
    "createdAt": "2026-01-14T09:00:00.000Z"
@@ -172,7 +222,7 @@
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/app.certified.actor.organization/self",
-  "cid": "bafyreiebj3hfzfmyocbr6c3jsw3pe6ty6rtx7nhig7udpqpadp2w7egwai",
+  "cid": "bafyreic6f3sspjbxgs3bjhmtiwfksw5d36ai3hy32wg64je5sdj2ydxlp4",
   "value": {
    "$type": "app.certified.actor.organization",
    "langs": [
@@ -183,12 +233,28 @@
    "organizationType": [
     "company"
    ],
+   "foundedDate": "2009-05-11T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiew5dzrz4czbd3tpe6rtxvdoxi7gxf7d2xniailo6jtkhz75hpqg4"
+     },
+     "mimeType": "image/png",
+     "size": 53419
+    }
+   },
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Siri Lund founded the firm and named it for her father, Halvard, a piano tuner. She grew up watching him check every string against one tuning fork: a reference that does not drift, and does not care whose piano it is held to. Verification should work the same way.\n\nOur mark is his fork set in a standing stone. Halvard means guardian of the rock, and a reference has to stay put."
+   },
    "createdAt": "2026-01-14T09:05:00.000Z"
   }
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/app.certified.actor.profile/self",
-  "cid": "bafyreicfmms5uwbgfqr7kez6yjy3d7huw6jfq2wxnvpb77mgpp6imagvhe",
+  "cid": "bafyreigbi7lekz6cwhs3q5ewqjxwcosnt3c3dnylvktg7zdlw4g5pcpbky",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Loess & Lime Soil Laboratory",
@@ -201,18 +267,61 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreihlnoqp7tkui5tvm6o3spbejufxr6y76jriy6fjfhs7bn2opos7dm"
+      "$link": "bafkreif42submuojbj7aioatmgxcrbbmmhq7wrpox4hetpbo6lk2igoe4e"
      },
      "mimeType": "image/png",
-     "size": 1790
+     "size": 29013
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreigpbyjbgyhege6kqpgipozxba2ohoxd4ojqhtdh5osnwtzszb5qgy"
+     },
+     "mimeType": "image/png",
+     "size": 153841
     }
    },
    "createdAt": "2026-02-02T09:00:00.000Z"
   }
  },
  {
+  "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/app.certified.actor.organization/self",
+  "cid": "bafyreig3bwmmxhisyx2bpjuj32ona6swmrbnjtd3fevh4v26jwvgn5yegq",
+  "value": {
+   "$type": "app.certified.actor.organization",
+   "langs": [
+    "en"
+   ],
+   "visibility": "public",
+   "legalName": "Loess & Lime Soil Laboratory, Inc.",
+   "organizationType": [
+    "company"
+   ],
+   "foundedDate": "1962-04-02T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreidrllvogbqglcgtafs242cu3j77orflcowwj46rh64n7yuxwm5qka"
+     },
+     "mimeType": "image/png",
+     "size": 90110
+    }
+   },
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Two laboratories in one building at the foot of a loess bluff: a geologist’s on the ground floor, measuring the soil’s grains and how tightly they pack, and a chemist’s upstairs, measuring its lime, carbon and pH.\n\nTheir first joint report was signed with an ampersand drawn where the two signatures met, and every report since has been signed the same way. Our mark is that ampersand, in the old italic form that still shows its letters: E and t, et, and."
+   },
+   "createdAt": "2026-02-02T09:05:00.000Z"
+  }
+ },
+ {
   "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/app.certified.actor.profile/self",
-  "cid": "bafyreickwujdgi4tvioz5tjidt3i5kg3fxdneokqx37ercs27esiyhys3u",
+  "cid": "bafyreido26jcrccz553djnvcn6yivinsteqx5dzwyozbcr5takey652vvq",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Willowbend Conservation District",
@@ -226,10 +335,21 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreigdwfpsamss6hj46uo3xiefq6gnhpy24zfpc4mbcamwzo3zkxp65e"
+      "$link": "bafkreicxdflqsrjve5uj7n5thwpg5hnusl72loqy72pyjuuq6nzwyadenu"
      },
      "mimeType": "image/png",
-     "size": 946
+     "size": 24556
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreidgyvs5ffq4ulet2ldcynocqdyo7kyvqskmvbxal33zs2yjtsq6n4"
+     },
+     "mimeType": "image/png",
+     "size": 135984
     }
    },
    "createdAt": "2026-01-20T09:00:00.000Z"
@@ -237,7 +357,7 @@
  },
  {
   "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/app.certified.actor.organization/self",
-  "cid": "bafyreiaatuspjif6wame47akooh2w5nrqwrlumdcdixf7ehmgubbpkn7hu",
+  "cid": "bafyreidivf3bgekbvijnxs65uthnsgeqb74szbin4pxasaojpo2rdqke3i",
   "value": {
    "$type": "app.certified.actor.organization",
    "langs": [
@@ -248,12 +368,28 @@
    "organizationType": [
     "government"
    ],
+   "foundedDate": "1938-06-20T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiaza27oau3oim6zn7a3wb3cka3lottue7xgyldmtwapkwolchma5u"
+     },
+     "mimeType": "image/png",
+     "size": 87746
+    }
+   },
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "When the district was chartered, its first supervisors asked the county librarian, who knew heraldry, to draw it a seal. She drew a green shield crossed by a wavy silver band. In heraldry a diagonal band is called a bend, and a wavy one is a river: a river’s bend on green land, Willowbend.\n\nWe still use her shield, with the river’s current running down the middle of the band."
+   },
    "createdAt": "2026-01-20T09:05:00.000Z"
   }
  },
  {
   "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/app.certified.actor.profile/self",
-  "cid": "bafyreigpnx23r6srut7msj7pd4uhnzpfn4plmau2q2dskavinjaefmt5uq",
+  "cid": "bafyreia26ppo643snsak6763sxoowzzs7vy2tyrb2jmv3xwfvu2ndh5ka4",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Cardinal Valley Grain Cooperative",
@@ -267,10 +403,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreiadp3ttkf4fq2i4ji5hdetq7etyis4zkv6vrl7ejrd4jxmb2owvsy"
+      "$link": "bafkreifefq3h4226vxuy7u3bampfndn4idaxzdixzjhgmwyj6youytssxu"
      },
      "mimeType": "image/png",
-     "size": 1077
+     "size": 13241
     }
    },
    "banner": {
@@ -278,10 +414,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreif5vaxeis5cbykhrlatmhjh67xzw6clnh3npzedwomt2bqaavlvja"
+      "$link": "bafkreiee44ikwvolygsm6ztz43ztrvfqtnl25bijkauaj5s7jjgeteemd4"
      },
      "mimeType": "image/png",
-     "size": 2792
+     "size": 168357
     }
    },
    "createdAt": "2026-01-12T09:00:00.000Z"
@@ -289,7 +425,7 @@
  },
  {
   "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/app.certified.actor.organization/self",
-  "cid": "bafyreickewrrriazll2i4cb2r2fleajgeqxniocguogbbefsf43g3kyxpu",
+  "cid": "bafyreidjpmwvnsj2yuer2fk446i37h6lm6ygj4liz7ggjl3gg4tymjwyqq",
   "value": {
    "$type": "app.certified.actor.organization",
    "langs": [
@@ -300,6 +436,22 @@
    "organizationType": [
     "cooperative"
    ],
+   "foundedDate": "1921-02-15T00:00:00.000Z",
+   "logo": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibendwpz64cebtlepgdrnnwy6z2tsl6qx2dqamqd4ici6nhbfaaiy"
+     },
+     "mimeType": "image/png",
+     "size": 73861
+    }
+   },
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "A member-owned elevator, founded by the farms on both slopes of the valley. Our first secretary, a Latin teacher, chose the name: cardinal comes from cardo, a hinge. The elevator on the valley floor was the hinge on which the farms of both slopes turned toward the railroad.\n\nOur mark is that hinge: two leaves, the valley’s two slopes, opening from one pin on the valley floor."
+   },
    "createdAt": "2026-01-12T09:05:00.000Z"
   }
  },

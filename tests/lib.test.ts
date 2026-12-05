@@ -182,3 +182,21 @@ describe('first sentence', () => {
     expect(firstSentence('One sentence without a stop')).toBe('One sentence without a stop')
   })
 })
+
+import {thumbnailRatio} from '#/lib/images'
+
+describe('thumbnails', () => {
+  it('keep the image’s own shape, within half to three times as wide as tall', () => {
+    expect(thumbnailRatio({width: 1500, height: 500}, 1)).toBe(3)
+    expect(thumbnailRatio({width: 512, height: 512}, 1.5)).toBe(1)
+    expect(thumbnailRatio({width: 800, height: 420}, 1)).toBeCloseTo(1.905, 3)
+    expect(thumbnailRatio({width: 4000, height: 500}, 1)).toBe(3)
+    expect(thumbnailRatio({width: 100, height: 400}, 1)).toBe(0.5)
+  })
+
+  it('take the fallback shape when the size is unknown', () => {
+    expect(thumbnailRatio(undefined, 1.5)).toBe(1.5)
+    expect(thumbnailRatio({}, 1)).toBe(1)
+    expect(thumbnailRatio({width: 0, height: 0}, 1)).toBe(1)
+  })
+})

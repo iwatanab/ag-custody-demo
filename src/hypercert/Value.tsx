@@ -8,7 +8,7 @@ import {View} from 'react-native'
 
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {tones} from '#/alf/tones'
-import {BlobImage, imageOf} from '#/components/BlobImage'
+import {BlobImage, imageOf, thumbnailSize} from '#/components/BlobImage'
 import {Blob as BlobIcon, ExternalLink} from '#/components/icons'
 import {InlineLink, useInsideLink} from '#/components/Link'
 import {Text} from '#/components/Typography'
@@ -169,7 +169,7 @@ function BlobValue({value}: {value: unknown}) {
   return (
     <View style={[a.gap_xs]}>
       {img && v.mimeType?.startsWith('image/') && (
-        <BlobImage image={img} style={[a.rounded_sm, {width: 96, height: 64}]} />
+        <BlobImage image={img} style={[a.rounded_sm, thumbnailSize(img, 64)]} />
       )}
       <View style={[a.flex_row, a.align_center, a.gap_xs]}>
         <BlobIcon size="xs" style={t.atoms.text_contrast_medium} />
