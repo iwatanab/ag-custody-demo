@@ -12,7 +12,7 @@ import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {Plus} from '#/components/icons'
-import {Logo, LogoMark} from '#/components/Logo'
+import {APP_NAME, Logo, LogoMark} from '#/components/Logo'
 import {Link} from '#/components/Link'
 import {
   CENTER_COLUMN_OFFSET,
@@ -117,7 +117,7 @@ export function LeftNav() {
   const items = navItems(store.viewer).filter(i => !DRAWER_ONLY.includes(i.key))
   const content = (
     <>
-      <Link to="/" label="Hypercerts, home" style={[a.pb_lg, a.pt_xs, !leftNavMinimal && a.pl_sm, a.self_start]}>
+      <Link to="/" label={`${APP_NAME}, home`} style={[a.pb_lg, a.pt_xs, !leftNavMinimal && a.pl_sm, a.self_start]}>
         {leftNavMinimal ? <LogoMark size={30} /> : <Logo size={26} />}
       </Link>
       <ProfileCard minimal={leftNavMinimal} />
