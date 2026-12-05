@@ -18,7 +18,7 @@ import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {ExternalUri} from '#/hypercert/Value'
-import {fieldName, TYPE_ORDER, typeName} from '#/lexicon'
+import {propertyName, TYPE_ORDER, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {formatDate, spanOf} from '#/lib/format'
 import {useStore} from '#/state/store'
@@ -48,7 +48,8 @@ export function AccountScreen({did}: {did: string}) {
     const order = (c: string) => (TYPE_ORDER.indexOf(c) < 0 ? 999 : TYPE_ORDER.indexOf(c))
     return [...by.entries()].sort((x, y) => order(x[0]) - order(y[0]))
   }, [records])
-  const [tab, setTab] = useState<string | undefined>(undefined)
+  const {collection: wanted} = useLocalSearchParams<{collection?: string}>()
+  const [tab, setTab] = useState<string | undefined>(wanted ? String(wanted) : undefined)
   const selected = tab && groups.some(g => g[0] === tab) ? tab : groups[0]?.[0]
   const list = groups.find(g => g[0] === selected)?.[1] ?? []
   const span = useMemo(() => {
@@ -74,7 +75,7 @@ export function AccountScreen({did}: {did: string}) {
         <View style={[gutters, a.pb_lg, a.gap_sm]}>
           <View style={[{marginTop: -48}]}>
             <View style={[a.rounded_full, {padding: 2, alignSelf: 'flex-start', backgroundColor: t.atoms.bg.backgroundColor}]}>
-              <Avatar image={profile?.avatar} size={90} seed={did} name={store.displayName(did)} />
+              <Avatar image={profile?.avatar} size={90} colorKey={did} name={store.displayName(did)} />
             </View>
           </View>
           <View style={[a.gap_2xs, a.pt_xs]}>
@@ -106,7 +107,7 @@ export function AccountScreen({did}: {did: string}) {
                 ))}
                 {org.foundedDate ? (
                   <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-                    {fieldName('foundedDate')} {formatDate(org.foundedDate)}
+                    {propertyName('foundedDate')} {formatDate(org.foundedDate)}
                   </Text>
                 ) : null}
               </View>
@@ -120,7 +121,7 @@ export function AccountScreen({did}: {did: string}) {
           )}
           <View style={[a.flex_row, a.align_center, a.gap_xs, a.pt_xs]}>
             <Globe size="xs" style={t.atoms.text_contrast_low} />
-            <Text mono selectable style={[a.text_xs, t.atoms.text_contrast_low]}>
+            <Text mono selectable style={[a.text_xs, t.atoms.text_contrast_medium]}>
               {did}
             </Text>
           </View>

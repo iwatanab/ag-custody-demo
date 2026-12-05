@@ -8,6 +8,7 @@ import {type GestureResponderEvent, Pressable, type StyleProp, type TextStyle, t
 import {type Href, useRouter} from 'expo-router'
 
 import {atoms as a, useTheme, web} from '#/alf'
+import {tones} from '#/alf/tones'
 import {Text, type TextProps} from '#/components/Typography'
 
 /** Props that make a pressable navigate to `to`, as an anchor on web. */
@@ -26,7 +27,10 @@ export function useLinkProps(to: string, onNavigate?: () => void) {
   return {onPress, ...(web({href: to}) ?? {})}
 }
 
-/** A pressable area that navigates, with Bluesky's hover tint. */
+/**
+ * A pressable area that navigates, with Bluesky's hover tint. It is at least
+ * 24px tall, so even a one-line link meets the WCAG 2.5.8 target size.
+ */
 export function Link({
   to,
   label,
@@ -54,7 +58,7 @@ export function Link({
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
       {...linkProps}
-      style={[a.transition_color, style, hovered && hoverStyle]}>
+      style={[a.transition_color, {minHeight: 24}, style, hovered && hoverStyle]}>
       {typeof children === 'function' ? children({hovered}) : children}
     </Pressable>
   )
@@ -65,7 +69,7 @@ export function InlineLink({to, style, children, ...rest}: TextProps & {to: stri
   const t = useTheme()
   const linkProps = useLinkProps(to)
   return (
-    <Text {...rest} accessibilityRole="link" {...linkProps} style={[{color: t.palette.primary_500}, style]}>
+    <Text {...rest} accessibilityRole="link" {...linkProps} style={[{color: tones(t).link}, style]}>
       {children}
     </Text>
   )

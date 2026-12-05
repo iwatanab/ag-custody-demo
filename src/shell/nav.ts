@@ -1,12 +1,13 @@
-import {type Icon, Search, Settings, TYPE_ICONS, Account, Lexicon} from '#/components/icons'
+import {Bell, type Icon, Lexicon, Search, Settings, TYPE_ICONS} from '#/components/icons'
 import {typeName} from '#/lexicon'
 import {type Place, placeOf} from '#/lib/nav'
 
 export type NavItem = {key: Place; label: string; href: string; icon: Icon; match: (path: string) => boolean}
 
 /**
- * The places in the app. Record-type entries use the documented names;
- * the rest are AT Protocol words (accounts, lexicons) or plain verbs.
+ * The places in the app, for the signed-in account. Record-type entries use
+ * the documented names; the rest are AT Protocol words (lexicons, profile) or
+ * plain interface words.
  */
 export function navItems(viewer: string): NavItem[] {
   const items: Omit<NavItem, 'match'>[] = [
@@ -16,6 +17,7 @@ export function navItems(viewer: string): NavItem[] {
       href: '/',
       icon: TYPE_ICONS['org.hypercerts.claim.activity'],
     },
+    {key: 'notifications', label: 'Notifications', href: '/notifications', icon: Bell},
     {
       key: 'collections',
       label: typeName('org.hypercerts.collection', 2),
@@ -23,7 +25,6 @@ export function navItems(viewer: string): NavItem[] {
       icon: TYPE_ICONS['org.hypercerts.collection'],
     },
     {key: 'search', label: 'Search', href: '/search', icon: Search},
-    {key: 'accounts', label: 'Accounts', href: '/accounts', icon: Account},
     {key: 'lexicons', label: 'Lexicons', href: '/lexicons', icon: Lexicon},
     {
       key: 'profile',
@@ -37,4 +38,7 @@ export function navItems(viewer: string): NavItem[] {
 }
 
 /** The five entries the phone bottom bar shows, as Bluesky's does. */
-export const BOTTOM_BAR_KEYS: Place[] = ['activity', 'collections', 'search', 'lexicons', 'profile']
+export const BOTTOM_BAR_KEYS: Place[] = ['activity', 'search', 'notifications', 'collections', 'profile']
+
+/** A count for a nav item, shown as a number (never colour alone); 30+ past thirty. */
+export const badgeText = (n: number) => (n > 30 ? '30+' : String(n))

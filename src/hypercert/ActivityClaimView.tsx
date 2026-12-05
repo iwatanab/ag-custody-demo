@@ -16,16 +16,16 @@ import {Text} from '#/components/Typography'
 import {ContextCounts} from '#/hypercert/ActivityClaimItem'
 import {BacklinkSections} from '#/hypercert/Backlinks'
 import {AvatarStack, ContributorList, hasContributorDetail, resolveContributors} from '#/hypercert/Contributors'
-import {Fields, hasFields} from '#/hypercert/Fields'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Hero} from '#/hypercert/Hero'
-import {LocationCard} from '#/hypercert/LocationCard'
+import {LocationCard, LocationsMap} from '#/hypercert/LocationCard'
 import {PeriodBar} from '#/hypercert/Period'
 import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
 import {WorkScopeView} from '#/hypercert/WorkScope'
-import {fieldName} from '#/lexicon'
+import {propertyName} from '#/lexicon'
 import {type AtRecord, isStrongRef, recordHref} from '#/lib/at'
 import {formatDate, formatDuration} from '#/lib/format'
 import {useStore} from '#/state/store'
@@ -52,7 +52,7 @@ function SoleContributor({contributors}: {contributors: any[]}) {
   const t = useTheme()
   const store = useStore()
   const [c] = resolveContributors(contributors, store)
-  const detail = [c.role, c.weight ? `${fieldName('contributionWeight').toLowerCase()} ${c.weight}` : undefined].filter(Boolean).join(' · ')
+  const detail = [c.role, c.weight ? `${propertyName('contributionWeight').toLowerCase()} ${c.weight}` : undefined].filter(Boolean).join(' · ')
   const line = (hovered: boolean) => (
     <View style={[a.flex_row, a.align_center, a.gap_sm]}>
       <AvatarStack contributors={contributors} size={22} />
@@ -108,7 +108,7 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
       <Hero record={record} title={v.title} text={v.shortDescription} image={v.image}>
         <View style={[a.gap_lg, a.pt_sm]}>
           {(v.startDate || v.endDate) && (
-            <Fact icon={Calendar} label={`${fieldName('startDate')} – ${fieldName('endDate').toLowerCase()}`}>
+            <Fact icon={Calendar} label={`${propertyName('startDate')} – ${propertyName('endDate').toLowerCase()}`}>
               <Text style={[a.text_md, a.font_medium]}>
                 {v.startDate ? formatDate(v.startDate) : '—'} – {v.endDate ? formatDate(v.endDate) : '—'}
                 {duration ? <Text style={[a.text_md, t.atoms.text_contrast_medium]}>{` · ${duration}`}</Text> : null}
@@ -117,12 +117,12 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
             </Fact>
           )}
           {v.workScope && (
-            <Fact icon={WorkScopeIcon} label={fieldName('workScope')}>
+            <Fact icon={WorkScopeIcon} label={propertyName('workScope')}>
               <WorkScopeView workScope={v.workScope} />
             </Fact>
           )}
           {contributors.length > 0 && (
-            <Fact icon={Contribution} label={fieldName('contributors')}>
+            <Fact icon={Contribution} label={propertyName('contributors')}>
               {contributors.length === 1 ? (
                 <SoleContributor contributors={v.contributors} />
               ) : (
@@ -136,17 +136,17 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
             </Fact>
           )}
           {locations.length > 0 && (
-            <Fact icon={Location} label={fieldName('locations')}>
+            <Fact icon={Location} label={propertyName('locations')}>
               <Text style={[a.text_md]} numberOfLines={2}>
                 {locations.map((l: {uri: string}) => store.get(l.uri)?.value.name ?? 'Location').join(', ')}
               </Text>
             </Fact>
           )}
           {rights && (
-            <Fact icon={Rights} label={fieldName('rights')}>
+            <Fact icon={Rights} label={propertyName('rights')}>
               <Link
                 to={recordHref(rights.uri)}
-                label={`${fieldName('rights')}: ${rights.value.rightsName}`}
+                label={`${propertyName('rights')}: ${rights.value.rightsName}`}
                 style={[a.gap_xs, a.self_start]}>
                 {({hovered}) => (
                   <>
@@ -167,34 +167,28 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
       </Hero>
 
       {v.description && (
-        <Section title={fieldName('description')}>
+        <Section title={propertyName('description')}>
           <Description value={v.description} />
         </Section>
       )}
 
       {hasContributorDetail(contributors) && (
-        <Section title={fieldName('contributors')} count={contributors.length} icon={Contribution}>
+        <Section title={propertyName('contributors')} count={contributors.length} icon={Contribution}>
           <ContributorList contributors={v.contributors} />
         </Section>
       )}
 
       {locations.length > 0 && (
-        <Section title={fieldName('locations')} count={locations.length} icon={Location}>
-          <View style={[gtPhone && [a.flex_row, a.flex_wrap], a.gap_md]}>
-            {locations.map((l: {uri: string; cid: string}) => (
-              <View key={l.uri} style={[gtPhone && {width: locations.length > 1 ? '48.5%' : '100%'}]}>
-                <LocationCard value={l} />
-              </View>
-            ))}
-          </View>
+        <Section title={propertyName('locations')} count={locations.length} icon={Location}>
+          {locations.length > 1 ? <LocationsMap values={locations} /> : <LocationCard value={locations[0]} />}
         </Section>
       )}
 
       <BacklinkSections target={record.uri} />
 
-      {hasFields(record, SHOWN) && (
+      {hasProperties(record, SHOWN) && (
         <Section title="Other properties">
-          <Fields record={record} omit={SHOWN} />
+          <Properties record={record} omit={SHOWN} />
         </Section>
       )}
 

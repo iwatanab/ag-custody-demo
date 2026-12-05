@@ -8,6 +8,7 @@ import {type Icon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {H1, Text} from '#/components/Typography'
 import {TypePill} from '#/hypercert/Pills'
+import {RecordActions} from '#/hypercert/RecordActions'
 import {accountHref, type AtRecord, parseAtUri} from '#/lib/at'
 import {formatDate} from '#/lib/format'
 import {useStore} from '#/state/store'
@@ -21,7 +22,7 @@ export function Byline({record}: {record: AtRecord}) {
     <Link to={accountHref(repo)} label={store.displayName(repo)} style={[a.flex_row, a.align_center, a.gap_sm, {alignSelf: 'flex-start', maxWidth: '100%'}]}>
       {({hovered}) => (
         <>
-          <Avatar image={store.profile(repo)?.value.avatar} size={24} seed={repo} name={store.displayName(repo)} />
+          <Avatar image={store.profile(repo)?.value.avatar} size={24} colorKey={repo} name={store.displayName(repo)} />
           <View style={[a.flex_row, a.align_center, a.gap_xs, a.flex_shrink]}>
             <Text style={[a.text_sm, a.font_semi_bold, hovered && a.underline, {flexShrink: 1}]} numberOfLines={1}>
               {store.displayName(repo)}
@@ -78,7 +79,7 @@ export function Hero({
     <View style={[gutters, a.pt_lg, a.pb_lg, a.gap_md]}>
       {imageOf(image) ? <Banner image={image} /> : null}
       <View style={[a.flex_row, a.gap_md, a.align_start]}>
-        {!imageOf(image) && icon ? <Avatar size={48} shape="record" seed={record.uri} icon={icon} /> : null}
+        {!imageOf(image) && icon ? <Avatar size={48} shape="record" colorKey={record.uri} icon={icon} /> : null}
         <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
           <View style={[a.flex_row]}>
             <TypePill nsid={collection} />
@@ -89,6 +90,7 @@ export function Hero({
       {text ? <Text style={[a.text_lg, a.leading_snug, t.atoms.text_contrast_high]}>{text}</Text> : null}
       <Byline record={record} />
       {children}
+      <RecordActions record={record} />
     </View>
   )
 }

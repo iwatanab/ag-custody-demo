@@ -35,3 +35,13 @@ export function seriesOf(measurements: AtRecord[]): Series[] {
     }))
 }
 
+
+/**
+ * Whether a unit is a ratio or a share (per something, or a percentage), so
+ * values in it do not add up: "bu/ac", "lb N/ac", "%", "g CO₂e/MJ".
+ */
+export const isRatio = (unit: string) => /\/|%|\bper\b/i.test(unit)
+
+/** Whether every point covers the same period, so the points differ by place or subject, not time. */
+export const samePeriod = (s: Series) =>
+  s.points.every(p => p.value.startDate === s.points[0].value.startDate && p.value.endDate === s.points[0].value.endDate)

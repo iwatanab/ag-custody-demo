@@ -3,14 +3,14 @@
  * GeoJSON: the shape alone, fitted to the box, with no base map. Other
  * location types (address, H3, geohash) are shown as text by the caller.
  */
-import Svg, {Circle, Path, Rect} from 'react-native-svg'
+import Svg, {Circle, Path, Rect, Text as SvgText} from 'react-native-svg'
 import {useState} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
 
 type Pos = [number, number]
-type Shape = {kind: 'point' | 'line' | 'polygon'; coords: Pos[][]}
+export type Shape = {kind: 'point' | 'line' | 'polygon'; coords: Pos[][]; label?: string}
 
 /** Parses the inline location string for the types that carry coordinates. */
 export function geometryOf(locationType: string, location: unknown): Shape[] | undefined {
@@ -76,7 +76,7 @@ export function GeometryPreview({shapes, height = 120}: {shapes: Shape[]; height
       onLayout={e => setMeasured(Math.round(e.nativeEvent.layout.width))}
       style={[a.rounded_md, a.overflow_hidden, a.border, t.atoms.border_contrast_low]}
       accessibilityRole="image"
-      accessibilityLabel="Location shape">
+      accessibilityLabel={shapes.some(s => s.label) ? `Map of ${shapes.map(s => s.label).filter(Boolean).join(', ')}` : 'Location shape'}>
       <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
         <Rect x={0} y={0} width={W} height={H} fill={t.palette.contrast_25} />
         {[0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875].map(f => (
@@ -94,6 +94,29 @@ export function GeometryPreview({shapes, height = 120}: {shapes: Shape[]; height
           }
           const [x, y] = project(s.coords[0][0])
           return <Circle key={i} cx={x} cy={y} r={6} fill={stroke} stroke={t.palette.white} strokeWidth={2} />
+        })}
+        {shapes.map((s, i) => {
+          if (!s.label) return null
+          const ring = s.coords[0] ?? []
+          const ps = ring.map(project)
+          const cx = ps.reduce((n, p) => n + p[0], 0) / (ps.length || 1)
+          const cy = ps.reduce((n, p) => n + p[1], 0) / (ps.length || 1) + (s.kind === 'point' ? -12 : 4)
+          return (
+            <SvgText
+              key={`label${i}`}
+              x={cx}
+              y={cy}
+              fontSize={11}
+              fontWeight="600"
+              textAnchor="middle"
+              fill={t.atoms.text.color as string}
+              stroke={t.palette.contrast_25}
+              strokeWidth={3}
+              {...({paintOrder: 'stroke'} as {})}
+              fontFamily="InterVariable, -apple-system, sans-serif">
+              {s.label}
+            </SvgText>
+          )
         })}
       </Svg>
     </View>

@@ -1,0 +1,19 @@
+[
+ {
+  "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/app.certified.location/3mbnym4skk22a",
+  "cid": "bafyreid4wipycpt3wkue353qaqbqg4m3g6wu3owqdylxsyrrwxtqruhf5i",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "geojson",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "{\"type\":\"Polygon\",\"coordinates\":[[[-93.510973,41.984252],[-93.503386,41.984252],[-93.50358,41.985556],[-93.504942,41.986716],[-93.507277,41.987005],[-93.509028,41.987585],[-93.510973,41.987295],[-93.510973,41.984252]]]}"
+   },
+   "name": "Creek bottom",
+   "description": "38 acres along the creek. Soybeans in 2026.",
+   "createdAt": "2026-01-05T08:14:00.000Z"
+  }
+ }
+]

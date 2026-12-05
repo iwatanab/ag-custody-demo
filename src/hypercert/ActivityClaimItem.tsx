@@ -79,7 +79,7 @@ export function ActivityClaimItem({record, span, first}: {record: AtRecord; span
       label={`${typeName(v.$type)}: ${v.title}`}
       style={[gutters, a.py_lg, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>
-      <Avatar image={v.image} size={thumb} shape="record" seed={record.uri} icon={ActivityClaim} />
+      <Avatar image={v.image} size={thumb} shape="record" colorKey={record.uri} icon={ActivityClaim} />
       <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
         <View style={[a.gap_2xs]}>
           <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug]} numberOfLines={2}>

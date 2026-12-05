@@ -9,7 +9,7 @@ import {useLocalSearchParams} from 'expo-router'
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Search as SearchIcon, typeIcon} from '#/components/icons'
 import * as Layout from '#/components/Layout'
-import {TextField} from '#/components/TextField'
+import {Input} from '#/components/Input'
 import {Text} from '#/components/Typography'
 import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
 import {RecordRow} from '#/hypercert/RecordRow'
@@ -50,7 +50,7 @@ export function SearchScreen() {
       </Layout.Header.Outer>
       <Layout.Content>
         <View style={[gutters, a.py_md, a.gap_sm]}>
-          <TextField label="Search records" icon={SearchIcon} placeholder="Search records" value={q} onChangeText={setQ} autoFocus returnKeyType="search" />
+          <Input label="Search records" icon={SearchIcon} placeholder="Search records" value={q} onChangeText={setQ} autoFocus returnKeyType="search" />
           <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
             {q.trim().length < 2
               ? 'Searches the text of every record: titles, descriptions, metrics, summaries, names and notes.'

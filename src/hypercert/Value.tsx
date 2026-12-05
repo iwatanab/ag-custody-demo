@@ -7,13 +7,14 @@ import {type ReactNode} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
+import {tones} from '#/alf/tones'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Blob as BlobIcon, ExternalLink} from '#/components/icons'
 import {InlineLink} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
 import {AccountChip, RecordChip} from '#/hypercert/RecordChip'
-import {absoluteRef, fieldName, type LexProp, lexiconDoc, resolveRef, STRONG_REF} from '#/lexicon'
+import {absoluteRef, propertyName, type LexProp, lexiconDoc, resolveRef, STRONG_REF} from '#/lexicon'
 import {isAtUri, isDid, isStrongRef, lexiconHref} from '#/lib/at'
 import {formatDate, formatNumber} from '#/lib/format'
 
@@ -86,7 +87,7 @@ export function ExternalUri({uri}: {uri: string}) {
       <Text
         selectable
         numberOfLines={1}
-        style={[a.text_sm, {color: t.palette.primary_500}, a.flex_shrink]}
+        style={[a.text_sm, {color: tones(t).link, lineHeight: 24}, a.flex_shrink]}
         {...(web({href: uri, hrefAttrs: {target: '_blank', rel: 'noopener noreferrer'}}) ?? {})}>
         {uri.replace(/^https?:\/\//, '')}
       </Text>
@@ -152,9 +153,9 @@ function ObjectValue({def, value, base}: {def: LexProp; value: Record<string, un
   return (
     <View style={[a.gap_sm, a.pl_md, a.border_l, t.atoms.border_contrast_low]}>
       {keys.map(k => (
-        <FieldRow key={k} name={k} description={def.properties![k].description} compact>
+        <PropertyRow key={k} name={k} description={def.properties![k].description} compact>
           <Value prop={def.properties![k]} value={value[k]} base={base} />
-        </FieldRow>
+        </PropertyRow>
       ))}
     </View>
   )
@@ -176,7 +177,7 @@ function BlobValue({value}: {value: unknown}) {
         </Text>
       </View>
       {v.ref?.$link && (
-        <Text mono selectable style={[a.text_2xs, t.atoms.text_contrast_low]} numberOfLines={1}>
+        <Text mono selectable style={[a.text_2xs, t.atoms.text_contrast_medium]} numberOfLines={1}>
           {v.ref.$link}
         </Text>
       )}
@@ -194,7 +195,7 @@ export function Json({value}: {value: unknown}) {
 }
 
 /** A labelled value. Side by side from 500px, label above value below. */
-export function FieldRow({name, description, children, compact}: {name: string; description?: string; children: ReactNode; compact?: boolean}) {
+export function PropertyRow({name, description, children, compact}: {name: string; description?: string; children: ReactNode; compact?: boolean}) {
   const t = useTheme()
   const {gtPhone} = useBreakpoints()
   const side = gtPhone && !compact
@@ -202,7 +203,7 @@ export function FieldRow({name, description, children, compact}: {name: string; 
     <View style={[side ? [a.flex_row, a.gap_md] : a.gap_xs]}>
       <View style={[side && {width: 148, paddingTop: 2}]}>
         <Text title={description} style={[a.text_sm, a.font_medium, t.atoms.text_contrast_medium]}>
-          {fieldName(name)}
+          {propertyName(name)}
         </Text>
       </View>
       <View style={[a.flex_1, {minWidth: 0}]}>{children}</View>

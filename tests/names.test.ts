@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {fieldName, recordTypes, SECTIONS, TYPE_NAMES, TYPE_ORDER, typeName} from '#/lexicon'
+import {propertyName, recordTypes, SECTIONS, TYPE_NAMES, TYPE_ORDER, typeName} from '#/lexicon'
 
 describe('record type names', () => {
   const nsids = recordTypes.map(t => t.nsid).filter(n => !n.startsWith('pub.leaflet.'))
@@ -37,7 +37,7 @@ describe('record type names', () => {
   it('keep each singular name built from the NSID or the documentation', () => {
     for (const [nsid, name] of Object.entries(TYPE_NAMES)) {
       const last = nsid.split('.').pop()!
-      const words = fieldName(last).toLowerCase()
+      const words = propertyName(last).toLowerCase()
       const singular = name.singular.toLowerCase()
       // The singular either is the NSID's last segment in words, or adds the documented word "claim" or the segment before it.
       const ok =
@@ -50,21 +50,21 @@ describe('record type names', () => {
   })
 })
 
-describe('fieldName', () => {
+describe('propertyName', () => {
   it('keeps the property name, in sentence case', () => {
-    expect(fieldName('shortDescription')).toBe('Short description')
-    expect(fieldName('startDate')).toBe('Start date')
-    expect(fieldName('contributionWeight')).toBe('Contribution weight')
-    expect(fieldName('title')).toBe('Title')
+    expect(propertyName('shortDescription')).toBe('Short description')
+    expect(propertyName('startDate')).toBe('Start date')
+    expect(propertyName('contributionWeight')).toBe('Contribution weight')
+    expect(propertyName('title')).toBe('Title')
   })
 
   it('keeps acronyms upright', () => {
-    expect(fieldName('methodURI')).toBe('Method URI')
-    expect(fieldName('evidenceURI')).toBe('Evidence URI')
-    expect(fieldName('lpVersion')).toBe('LP version')
-    expect(fieldName('srs')).toBe('SRS')
-    expect(fieldName('cid')).toBe('CID')
-    expect(fieldName('hoverIframeUrl')).toBe('Hover iframe URL')
+    expect(propertyName('methodURI')).toBe('Method URI')
+    expect(propertyName('evidenceURI')).toBe('Evidence URI')
+    expect(propertyName('lpVersion')).toBe('LP version')
+    expect(propertyName('srs')).toBe('SRS')
+    expect(propertyName('cid')).toBe('CID')
+    expect(propertyName('hoverIframeUrl')).toBe('Hover iframe URL')
   })
 })
 
@@ -77,10 +77,13 @@ describe('navigation', () => {
     expect(placeOf('/at/did:plc:other/org.hypercerts.claim.activity/3abc', viewer)).toBe('activity')
     expect(placeOf(`/at/${viewer}/org.hypercerts.claim.activity/3abc`, viewer)).toBe('activity')
     expect(placeOf('/at/did:plc:other/org.hypercerts.collection/3abc', viewer)).toBe('collections')
-    expect(placeOf('/at/did:plc:other', viewer)).toBe('accounts')
-    expect(placeOf('/at/did:plc:other/org.hypercerts.context.evaluation/3abc', viewer)).toBe('accounts')
+    expect(placeOf('/notifications', viewer)).toBe('notifications')
     expect(placeOf(`/at/${viewer}`, viewer)).toBe('profile')
-    expect(placeOf(`/at/${viewer}x`, viewer)).toBe('accounts')
+    expect(placeOf(`/at/${viewer}/org.hypercerts.context.measurement/3abc`, viewer)).toBe('profile')
+    expect(placeOf('/at/did:plc:other', viewer)).toBeUndefined()
+    expect(placeOf('/at/did:plc:other/org.hypercerts.context.evaluation/3abc', viewer)).toBeUndefined()
+    expect(placeOf(`/at/${viewer}x`, viewer)).toBeUndefined()
     expect(placeOf('/new', viewer)).toBeUndefined()
   })
+
 })

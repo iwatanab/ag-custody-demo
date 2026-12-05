@@ -1,0 +1,21 @@
+# Words that appear in the demo data and may also appear in the app's code,
+# because they are general words of software, the interface or AT Protocol,
+# not words of the data's subject.
+#
+# The vocabulary test treats every word in the demo data as off limits for the
+# code unless the Hypercerts lexicons use it too, or it is listed here. Adding
+# a word here is a decision: give the reason after the word. Only list words
+# the code actually uses.
+
+export      JavaScript keyword
+split       String.prototype.split
+lower       String.prototype.toLowerCase
+wrap        flex-wrap and text wrapping
+bottom      layout edge (padding, insets, position)
+source      image source (Image `source` prop)
+buffer      Node.js Buffer
+baseline    text alignment (align-items: baseline)
+home        the app's home screen
+year        calendar unit in date formatting
+design      design system
+test        `.test` handles and test files

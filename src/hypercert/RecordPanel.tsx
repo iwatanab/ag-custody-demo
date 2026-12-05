@@ -13,7 +13,7 @@ import {InlineLink} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {AccountChip} from '#/hypercert/RecordChip'
 import {Section} from '#/hypercert/Section'
-import {FieldRow, Json} from '#/hypercert/Value'
+import {PropertyRow, Json} from '#/hypercert/Value'
 import {recordType} from '#/lexicon'
 import {type AtRecord, lexiconHref, parseAtUri} from '#/lib/at'
 
@@ -52,26 +52,26 @@ export function RecordPanel({record}: {record: AtRecord}) {
   return (
     <Section title="Record" icon={RecordIcon}>
       <View style={[a.gap_md]}>
-        <FieldRow name="uri" description="The record's AT-URI: repo, collection and record key.">
+        <PropertyRow name="uri" description="The record's AT-URI: repo, collection and record key.">
           <Copyable value={record.uri} label="AT-URI" />
-        </FieldRow>
-        <FieldRow name="cid" description="The content identifier: a hash of the record's DAG-CBOR encoding.">
+        </PropertyRow>
+        <PropertyRow name="cid" description="The content identifier: a hash of the record's DAG-CBOR encoding.">
           <Copyable value={record.cid} label="CID" />
-        </FieldRow>
-        <FieldRow name="repo">
+        </PropertyRow>
+        <PropertyRow name="repo">
           <AccountChip did={repo} />
-        </FieldRow>
-        <FieldRow name="collection">
-          <InlineLink to={lexiconHref(collection)} mono style={[a.text_sm]}>
+        </PropertyRow>
+        <PropertyRow name="collection">
+          <InlineLink to={lexiconHref(collection)} mono style={[a.text_sm, {lineHeight: 24}]}>
             {collection}
           </InlineLink>
-        </FieldRow>
-        <FieldRow name="rkey" description={type ? `Record key type: ${type.key}` : undefined}>
+        </PropertyRow>
+        <PropertyRow name="rkey" description={type ? `Record key type: ${type.key}` : undefined}>
           <Text mono selectable style={[a.text_sm]}>
             {rkey}
             <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{type ? `  (${type.key})` : ''}</Text>
           </Text>
-        </FieldRow>
+        </PropertyRow>
       </View>
       <View style={[a.flex_row]}>
         <Button label={json ? 'Hide JSON' : 'Show JSON'} size="small" variant="solid" color="secondary" onPress={() => setJson(v => !v)}>

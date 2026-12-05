@@ -12,15 +12,16 @@ import {Collection as CollectionIcon, Location, typeIcon, VocabularyTag} from '#
 import {Link} from '#/components/Link'
 import {H1, Text} from '#/components/Typography'
 import {BacklinkSections} from '#/hypercert/Backlinks'
-import {Fields, hasFields} from '#/hypercert/Fields'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Byline} from '#/hypercert/Hero'
 import {LocationCard} from '#/hypercert/LocationCard'
 import {PeriodBar, PeriodText} from '#/hypercert/Period'
 import {Pill, TagPill, TypePill} from '#/hypercert/Pills'
+import {RecordActions} from '#/hypercert/RecordActions'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
 import {headline, subline} from '#/hypercert/summary'
-import {fieldName, typeName} from '#/lexicon'
+import {propertyName, typeName} from '#/lexicon'
 import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
 import {percent, shares, spanOf} from '#/lib/format'
 import {useStore} from '#/state/store'
@@ -53,7 +54,7 @@ export function CollectionView({record}: {record: AtRecord}) {
       <View style={[gutters, a.pb_lg, a.gap_md]}>
         <View style={[a.flex_row, a.justify_between, a.align_end, {marginTop: -36}]}>
           <View style={[a.rounded_md, {padding: 3, backgroundColor: t.atoms.bg.backgroundColor}]}>
-            <Avatar image={v.avatar} size={72} shape="record" seed={record.uri} icon={CollectionIcon} />
+            <Avatar image={v.avatar} size={72} shape="record" colorKey={record.uri} icon={CollectionIcon} />
           </View>
         </View>
         <View style={[a.flex_row, a.gap_xs, a.flex_wrap]}>
@@ -66,13 +67,14 @@ export function CollectionView({record}: {record: AtRecord}) {
         {typeof v.description?.value === 'string' ? (
           <Text style={[a.text_md, a.leading_relaxed, t.atoms.text_contrast_medium]}>{v.description.value}</Text>
         ) : null}
+        <RecordActions record={record} />
       </View>
 
       <Section
-        title={fieldName('items')}
+        title={propertyName('items')}
         count={items.length}
         icon={CollectionIcon}
-        caption={weighted ? `by ${fieldName('itemWeight').toLowerCase()}` : undefined}
+        caption={weighted ? `by ${propertyName('itemWeight').toLowerCase()}` : undefined}
         flush>
         <View>
           {resolved.map(({item, share, record: r}, i) => {
@@ -86,7 +88,7 @@ export function CollectionView({record}: {record: AtRecord}) {
                 label={`${typeName(collection)}: ${label}`}
                 style={[gutters, a.py_md, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
                 hoverStyle={t.atoms.bg_contrast_25}>
-                <Avatar image={r?.value.image ?? r?.value.avatar} size={44} shape="record" seed={item.itemIdentifier.uri} icon={Icon} />
+                <Avatar image={r?.value.image ?? r?.value.avatar} size={44} shape="record" colorKey={item.itemIdentifier.uri} icon={Icon} />
                 <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
                   <View style={[a.flex_row, a.align_center, a.gap_xs]}>
                     <Icon size="xs" style={t.atoms.text_contrast_medium} />
@@ -111,14 +113,14 @@ export function CollectionView({record}: {record: AtRecord}) {
                   )}
                 </View>
                 {weighted && (
-                  <View style={[a.align_end, a.gap_xs, {width: 64}]} accessible accessibilityLabel={`${fieldName('itemWeight')} ${item.itemWeight ?? 'not set'}`}>
+                  <View style={[a.align_end, a.gap_xs, {width: 64}]} accessible accessibilityLabel={`${propertyName('itemWeight')} ${item.itemWeight ?? 'not set'}`}>
                     <Text style={[a.text_lg, a.font_semi_bold, {fontVariant: ['tabular-nums']}]}>{item.itemWeight ? percent(share) : '—'}</Text>
                     <View style={[a.w_full, a.rounded_full, a.overflow_hidden, {height: 4, backgroundColor: t.palette.contrast_50}]}>
                       <View style={[a.rounded_full, {height: 4, width: `${share * 100}%`, backgroundColor: t.palette.contrast_700}]} />
                     </View>
                     {item.itemWeight ? (
                       <Text style={[a.text_2xs, t.atoms.text_contrast_medium, {fontVariant: ['tabular-nums']}]}>
-                        {fieldName('itemWeight').toLowerCase()} {item.itemWeight}
+                        {propertyName('itemWeight').toLowerCase()} {item.itemWeight}
                       </Text>
                     ) : null}
                   </View>
@@ -130,7 +132,7 @@ export function CollectionView({record}: {record: AtRecord}) {
       </Section>
 
       {tags.length > 0 && (
-        <Section title={fieldName('tags')} count={tags.length} icon={VocabularyTag}>
+        <Section title={propertyName('tags')} count={tags.length} icon={VocabularyTag}>
           <View style={[a.flex_row, a.flex_wrap, a.gap_xs]}>
             {tags.map(tag => (
               <TagPill key={tag.uri} tag={tag} />
@@ -140,16 +142,16 @@ export function CollectionView({record}: {record: AtRecord}) {
       )}
 
       {isStrongRef(v.location) && (
-        <Section title={fieldName('location')} icon={Location}>
+        <Section title={propertyName('location')} icon={Location}>
           <LocationCard value={v.location} />
         </Section>
       )}
 
       <BacklinkSections target={record.uri} />
 
-      {hasFields(record, SHOWN) && (
+      {hasProperties(record, SHOWN) && (
         <Section title="Other properties">
-          <Fields record={record} omit={SHOWN} />
+          <Properties record={record} omit={SHOWN} />
         </Section>
       )}
       <RecordPanel record={record} />

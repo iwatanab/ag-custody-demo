@@ -7,11 +7,13 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {usePathname} from 'expo-router'
 
 import {atoms as a, select, useAlf, useTheme, web} from '#/alf'
+import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Divider} from '#/components/Divider'
 import {Link} from '#/components/Link'
+import {Logo} from '#/components/Logo'
 import {Text} from '#/components/Typography'
-import {navItems} from '#/shell/nav'
+import {badgeText, navItems} from '#/shell/nav'
 import {useShell} from '#/shell/context'
 import {useStore} from '#/state/store'
 
@@ -39,7 +41,7 @@ export function Drawer() {
         style={[a.h_full, t.atoms.bg, a.border_r, t.atoms.border_contrast_low, a.slide_in_left, {width: '80%', maxWidth: 330}]}>
         <ScrollView contentContainerStyle={[a.px_xl, {paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20}]}>
           <Link to={`/at/${did}`} label={store.displayName(did)} onNavigate={() => setDrawerOpen(false)} style={[a.gap_sm, a.pb_lg]}>
-              <Avatar image={store.profile(did)?.value.avatar} size={52} seed={did} name={store.displayName(did)} />
+              <Avatar image={store.profile(did)?.value.avatar} size={52} colorKey={did} name={store.displayName(did)} />
               <View>
                 <Text style={[a.text_xl, a.font_bold, a.leading_tight]}>{store.displayName(did)}</Text>
                 <Text style={[a.text_md, t.atoms.text_contrast_medium]}>@{store.handle(did)}</Text>
@@ -53,15 +55,22 @@ export function Drawer() {
               <Link
                 key={item.key}
                 to={item.href}
-                label={item.label}
+                label={item.key === 'notifications' && store.unread ? `${item.label}, ${store.unread} new` : item.label}
                 selected={selected}
                 onNavigate={() => setDrawerOpen(false)}
                 style={[a.flex_row, a.align_center, a.gap_md, {paddingVertical: 10}]}>
                 <Icon size="lg" filled={selected} style={t.atoms.text} />
                 <Text style={[a.text_xl, selected ? a.font_bold : a.font_normal]}>{item.label}</Text>
+                {item.key === 'notifications' && store.unread > 0 && (
+                  <View style={[a.rounded_full, a.px_sm, {backgroundColor: tones(t).primarySolid, paddingVertical: 1}]}>
+                    <Text style={[a.text_xs, a.font_bold, {color: t.palette.white}]}>{badgeText(store.unread)}</Text>
+                  </View>
+                )}
               </Link>
             )
           })}
+          <Divider style={[a.mt_lg, a.mb_lg]} />
+          <Logo size={22} />
         </ScrollView>
       </View>
     </View>

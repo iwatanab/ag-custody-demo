@@ -10,7 +10,7 @@ import {typeIcon} from '#/components/icons'
 import {BacklinkSections} from '#/hypercert/Backlinks'
 import {RecordBody} from '#/hypercert/bodies'
 import {BoardPreview} from '#/hypercert/BoardView'
-import {Fields, hasFields} from '#/hypercert/Fields'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {GeometryPreview, geometryOf} from '#/hypercert/Geometry'
 import {Hero} from '#/hypercert/Hero'
 import {RecordPanel} from '#/hypercert/RecordPanel'
@@ -21,8 +21,8 @@ import {recordType} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {useStore} from '#/state/store'
 
-/** Types whose body says more than their headline, shown above the fields. */
-const WITH_BODY = new Set([
+/** Types whose body says more than their headline, and so stands in for it. */
+export const WITH_BODY = new Set([
   'org.hypercerts.context.measurement',
   'org.hypercerts.context.evaluation',
   'org.hypercerts.context.attachment',
@@ -46,7 +46,7 @@ export function GenericRecordView({record}: {record: AtRecord}) {
         {collection === 'org.hyperboards.board' ? <BoardPreview board={v} /> : null}
       </Hero>
       <Section title="Properties" caption={type ? `${Object.keys(v).filter(k => k !== '$type').length} of ${Object.keys(type.schema.properties).length} set` : undefined}>
-        <View style={[a.gap_md]}>{hasFields(record) ? <Fields record={record} /> : null}</View>
+        <View style={[a.gap_md]}>{hasProperties(record) ? <Properties record={record} /> : null}</View>
       </Section>
       <BacklinkSections target={record.uri} />
       <RecordPanel record={record} />

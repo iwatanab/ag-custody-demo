@@ -1,14 +1,17 @@
 # Hypercerts
 
-A React Native app (Expo, with react-native-web) that presents the
-[Hypercerts lexicons](https://github.com/hypercerts-org/hypercerts-lexicon) as
-an app: activity claims, and every record other accounts write about them.
-It runs on web, iOS and Android from one codebase.
+A React Native app (Expo, with react-native-web) for one signed-in account to
+read and write every record type in the
+[Hypercerts lexicons](https://github.com/hypercerts-org/hypercerts-lexicon):
+its own records, and every record other accounts write about them. It runs on
+web, iOS and Android from one codebase.
 
-The app is not connected to any network. It reads demo data kept in this repo,
-and every demo record validates against `@hypercerts-org/lexicon` 2.1.0. It
-uses only the record type and property names that the lexicons and the
-Hypercerts documentation use, and it is not tied to any one kind of work.
+The app runs its own demo PDS and network from data kept in this repo. Every
+demo record validates against `@hypercerts-org/lexicon` 2.1.0, and the app is
+not connected to any other network. Record types and properties are named
+only as the lexicons and the Hypercerts documentation name them, and the code
+holds no word of any subject matter: the demo data has a subject, the app
+does not (see "Vocabulary policy" in [`CLAUDE.md`](CLAUDE.md)).
 
 The previous app in this repo, Custody Lab, is archived unchanged in
 [`archive/custody-lab/`](archive/custody-lab/).
@@ -21,27 +24,35 @@ npm run web          # dev server in the browser
 npm run ios          # or android: open in Expo Go or a simulator
 ```
 
+Sign in with the handle the sign-in screen lists. The demo PDS accepts any
+password. Records you write are kept on the device; Settings can download
+them or discard them.
+
 ```sh
 npm run check        # types
-npm test             # unit tests, including lexicon validation of the demo data
+npm test             # unit tests, lexicon validation of the demo data, vocabulary policy
+npm run vocab        # the vocabulary policy alone
 npm run build:web    # static export to dist/
-node scripts/serve.mjs 8081   # serve dist/ with deep links
+node scripts/serve.mjs 8081           # serve dist/ with deep links
+python3 scripts/critique.py           # screenshots and automated UI checks
 ```
 
-## What the screens show
+## What the app does
 
 | Screen | Route | What it presents |
 | --- | --- | --- |
-| Activity claims | `/` | Every `org.hypercerts.claim.activity`, newest first, with its period on a shared time scale and counts of the records written about it |
-| Activity claim | `/at/{did}/org.hypercerts.claim.activity/{rkey}` | The claim's work scope, contributors, start and end dates, locations and rights, then the records that reference it, grouped by type, with the property each one references it through |
-| Collection | `/at/{did}/org.hypercerts.collection/{rkey}` | Items with their weights, nested collections, and any board drawn from the collection |
-| Any other record | `/at/{did}/{collection}/{rkey}` | The record's body, its properties as the lexicon defines them, and its inbound references |
-| Account | `/at/{did}` | The account's profile and its records, one tab per collection |
-| Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type, grouped as the Hypercerts documentation groups them, with its records and its schema |
-| New activity claim | `/new` | A form that follows the lexicon's property order, checks the record against the lexicon as it is written, and shows it exactly as it will be stored before it is created (in memory only) |
+| Sign in | any, signed out | Sign in to an account the demo PDS hosts |
+| Activity claims | `/` | The account's activity claims and claims naming it as a contributor, on a shared time scale, filtered by work scope tag |
+| Notifications | `/notifications` | Records other accounts wrote about the account's records or account, newest first, each with the answer the lexicons provide: an acknowledgement (acknowledged or rejected, with a comment) or a badge response |
+| Any record | `/at/{did}/{collection}/{rkey}` | The record, the records that reference it grouped by type with the property they reference it through, and the raw record. `?cid=` shows an earlier version that a strong reference is pinned to |
+| New record | `/new`, `/new/{nsid}` | Every record type in the documentation's sections; `?about=` lists only the types that can point at a record or account. The editor is generated from the lexicon, checks the record as it is written and shows it exactly as stored before writing |
+| Edit record | `/at/{did}/{collection}/{rkey}/edit` | Updates a record in place (same AT-URI, new CID) |
+| Collections | `/collections` | Collections with their items, weights and boards |
+| Profile | `/at/{did}` | An account's profile and its repo, one tab per collection |
+| Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type with its records and its schema |
+| Settings | `/settings` | The account, its repo (download, discard device changes), appearance |
 
-Record routes mirror AT-URIs, so any `at://` URI maps to a page by replacing
-`at://` with `/at/`.
+Record routes mirror AT-URIs: replace `at://` with `/at/`.
 
 ## Design system
 
@@ -55,26 +66,48 @@ design system, ported from
 - The web page scrolls as a document; iOS and Android scroll inside the screen.
 - Inter is the typeface on every platform.
 
-Bluesky's icons, logos and images are not copied. Icons are
-[Lucide](https://lucide.dev) (ISC). See [`NOTICE.md`](NOTICE.md).
+Light, dim and dark themes follow Settings on every platform, including the
+web page's canvas, scrollbars and form controls. Where Bluesky's palette
+falls short of WCAG AA in a theme, `src/alf/tones.ts` picks the step that
+passes.
+
+The app's mark is its own: two overlapping rounded squares, a record and a
+record that references it (`src/components/Logo.tsx`; icons drawn by
+`scripts/icons.py`). Bluesky's icons, logos and images are not copied. Icons
+are [Lucide](https://lucide.dev) (ISC). See [`NOTICE.md`](NOTICE.md).
+
+## Critique
+
+[`docs/CRITIQUE.md`](docs/CRITIQUE.md) is the loop every interface change
+goes through: `scripts/critique.py` photographs every route at four widths
+and three themes and checks errors, overflow, wrong-theme surfaces, text
+contrast, target size and accessible names; a rubric covers what needs a
+person's eye. Findings are logged in
+[`docs/critique-log.md`](docs/critique-log.md).
 
 ## Demo data
 
-`scripts/build-demo.mjs` writes `src/demo/*`: 133 records across 12 repos,
-with images drawn by the script. All names, handles and URLs are made up:
-handles end in `.test` and URLs use `.example` domains. To change the data,
-edit the script and run `npm run demo:build`; the tests check that every
-record validates and that every strong reference carries its target's CID.
+[`demo/data.mjs`](demo/data.mjs) holds one year of records about one farm:
+the signed-in account's field boundaries, work and machine data, and the
+records a clearinghouse, a quantification provider, a verification body, a
+soil laboratory, a conservation district, a grain cooperative and a crop
+advisor wrote about them. All are invented; [`demo/README.md`](demo/README.md)
+says what they model. `scripts/build-demo.mjs` builds them into `src/demo/`
+(`npm run demo:build`); the tests check that every record validates and that
+every strong reference carries its target's CID.
 
 ## Layout
 
 ```
-src/alf          tokens, themes, breakpoints, fonts
-src/components   Layout, Button, Text, TextField, TabBar, Avatar, icons
+demo/            the demo data's subject matter, and nothing else
+src/alf          tokens, themes, breakpoints, fonts, accessible tones
+src/components   Layout, Button, Text, Input, TabBar, Avatar, Logo, icons
 src/shell        left nav, right rail, bottom bar, drawer
-src/hypercert    views of records, driven by the lexicons
+src/hypercert    views of records, driven by the lexicons; editor/ writes any record
 src/screens      screens; src/app holds their routes
 src/lexicon      lexicon documents, documented names, validation
+src/state        session, store and device storage
 src/lib          pure functions with tests
-src/state        the in-memory record store and its reference index
+tests            unit tests, demo data validity, vocabulary policy
+docs             critique rubric and log
 ```

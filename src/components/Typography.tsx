@@ -1,7 +1,7 @@
 /**
  * Ported from Bluesky's `src/components/Typography.tsx` and
  * `src/alf/typography.tsx` (MIT, see NOTICE.md). Relative line heights are
- * resolved against the font size, and Inter is applied per platform.
+ * resolved against the font size, and Inter is set per platform.
  */
 import {type StyleProp, Text as RNText, type TextProps as RNTextProps, type TextStyle} from 'react-native'
 import {utils} from '@bsky.app/alf'

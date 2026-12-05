@@ -6,7 +6,8 @@ import {recordTitle} from '#/hypercert/title'
 import {prune, validateRecord} from '#/lexicon/validate'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
-import {buildIndex, mentions, type Store} from '#/state/store'
+import {buildIndex, mentions} from '#/lib/repo'
+import {type Store} from '#/state/store'
 
 const all = records as AtRecord[]
 const index = buildIndex(all)

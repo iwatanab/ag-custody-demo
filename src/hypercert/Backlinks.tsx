@@ -10,7 +10,7 @@ import {typeIcon} from '#/components/icons'
 import {SeriesChart, seriesOf} from '#/hypercert/MeasurementSeries'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {Section} from '#/hypercert/Section'
-import {fieldName, SECTIONS, typeName} from '#/lexicon'
+import {propertyName, SECTIONS, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {type Backlink, useStore} from '#/state/store'
 
@@ -76,7 +76,7 @@ export function BacklinkGroupSection({group, limit}: {group: BacklinkGroup; limi
       title={typeName(group.collection, group.items.length)}
       count={group.items.length}
       icon={typeIcon(group.collection)}
-      caption={`via ${group.paths.map(p => fieldName(p).toLowerCase()).join(', ')}`}
+      caption={`via ${group.paths.map(p => propertyName(p).toLowerCase()).join(', ')}`}
       flush>
       {series.length > 0 && (
         <View style={[gutters, a.pb_sm, a.gap_md]}>

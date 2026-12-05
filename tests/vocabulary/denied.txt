@@ -1,0 +1,138 @@
+# Words the app's code must never use, whatever the demo data is about.
+#
+# One entry per line, matched against each word of the code: identifiers are
+# split at camelCase, snake_case and kebab-case, and comments and strings are
+# split into words. `word` matches that word exactly; `word*` matches any word
+# that starts with it. Case is ignored.
+#
+# These are the subject matters people build on Hypercerts for. The demo data
+# is one of them, but the app is for all of them, so none may appear in its
+# names, nouns, verbs or interface text. Words that appear in the Hypercerts
+# lexicons themselves are not listed here.
+
+# Land, crops and livestock
+farm*
+field
+fields
+crop
+crops
+cropland
+cropping
+harvest*
+yield*
+soil*
+seed
+seeds
+seeded
+seeding
+plant
+plants
+planted
+planting
+planter*
+sow
+sowing
+sown
+reap*
+till
+tilled
+tillage
+notill
+striptill
+plow*
+plough*
+acre*
+hectare*
+bushel*
+grain*
+corn
+maize
+soy*
+wheat
+rye
+barley
+sorghum
+oat
+oats
+hay
+silage
+forage
+pasture*
+graze*
+grazing
+livestock
+cattle
+cow
+cows
+dairy
+herd*
+ranch*
+orchard*
+vineyard*
+irrigat*
+fertili*
+nitrogen
+phosphorus
+potash
+manure
+compost*
+nutrient*
+agronom*
+agri*
+agro*
+ag
+agtech
+tractor*
+sprayer*
+baler*
+grower*
+growing
+grown
+cultivat*
+barn*
+silo*
+elevator*
+prairie*
+cover-crop*
+
+# Carbon and environmental markets
+carbon
+co2*
+ghg
+emission*
+sequest*
+mrv
+credit*
+scope3
+insetting
+regenerative
+regen
+sustainab*
+climate
+biodiversity
+ecosystem*
+
+# Organizations and products named in the research behind the demo data
+arva
+millpont
+meti
+openteam
+cropforce
+farmos
+surveystack
+hylo
+terraso
+agreena
+regrow
+verra
+deere
+nrcs
+usda
+eqip
+gfoi
+openmrv
+
+# Earlier demo data sets
+translators
+transit
+volunteer*

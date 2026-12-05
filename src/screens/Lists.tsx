@@ -10,7 +10,7 @@ import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
-import {fieldName, typeName} from '#/lexicon'
+import {propertyName, typeName} from '#/lexicon'
 import {accountHref, parseAtUri, recordHref} from '#/lib/at'
 import {useStore} from '#/state/store'
 
@@ -52,7 +52,7 @@ export function CollectionsScreen() {
               label={`${typeName(v.$type)}: ${v.title}`}
               style={[gutters, a.py_lg, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
               hoverStyle={t.atoms.bg_contrast_25}>
-              <Avatar image={v.avatar} size={56} shape="record" seed={r.uri} icon={CollectionIcon} />
+              <Avatar image={v.avatar} size={56} shape="record" colorKey={r.uri} icon={CollectionIcon} />
               <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
                 <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
                   <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug, a.flex_shrink]} numberOfLines={2}>
@@ -69,7 +69,7 @@ export function CollectionsScreen() {
                   </Text>
                 ) : null}
                 <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-                  {fieldName('items')}:{' '}
+                  {propertyName('items')}:{' '}
                   {[...kinds.entries()].map(([c, n]) => `${n} ${typeName(c, n).toLowerCase()}`).join(', ') || 'none'}
                 </Text>
               </View>
@@ -100,7 +100,7 @@ export function AccountsScreen() {
               label={store.displayName(did)}
               style={[gutters, a.py_md, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
               hoverStyle={t.atoms.bg_contrast_25}>
-              <Avatar image={profile?.avatar} size={48} seed={did} name={store.displayName(did)} />
+              <Avatar image={profile?.avatar} size={48} colorKey={did} name={store.displayName(did)} />
               <View style={[a.flex_1, a.gap_2xs, {minWidth: 0}]}>
                 <Text style={[a.text_md, a.font_semi_bold]} numberOfLines={1}>
                   {store.displayName(did)}

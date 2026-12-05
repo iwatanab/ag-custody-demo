@@ -47,8 +47,55 @@ export function LocationCard({value}: {value: StrongRef}) {
           <Pill label={v.locationType} />
         </View>
         {v.description ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{v.description}</Text> : null}
-        <LocationValue record={record} />
+        {shapes?.length ? null : <LocationValue record={record} />}
       </View>
     </Link>
+  )
+}
+
+/**
+ * Several locations together: one map with every shape that can be drawn,
+ * each labelled with its `name`, then the locations as a list.
+ */
+export function LocationsMap({values}: {values: StrongRef[]}) {
+  const t = useTheme()
+  const store = useStore()
+  const records = values.map(v => store.get(v.uri))
+  const shapes = records.flatMap(r => (r ? (geometryOf(r.value.locationType, r.value.location) ?? []).map(s => ({...s, label: r.value.name})) : []))
+  return (
+    <View style={[a.gap_sm]}>
+      {shapes.length ? <GeometryPreview shapes={shapes} height={240} /> : null}
+      <View>
+        {values.map((ref, i) => {
+          const r = store.get(ref.uri)
+          if (!r) return <RecordChip key={ref.uri} value={ref} />
+          const drawn = !!geometryOf(r.value.locationType, r.value.location)?.length
+          return (
+            <Link
+              key={ref.uri}
+              to={recordHref(r.uri)}
+              label={r.value.name ?? 'Location'}
+              style={[a.py_sm, a.gap_2xs, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
+              hoverStyle={t.atoms.bg_contrast_25}>
+              <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+                <LocationIcon size="sm" style={t.atoms.text_contrast_medium} />
+                <Text style={[a.text_md, a.font_semi_bold, a.flex_1]} numberOfLines={1}>
+                  {r.value.name ?? 'Location'}
+                </Text>
+                <Pill label={r.value.locationType} />
+              </View>
+              {r.value.description ? (
+                <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium, {paddingLeft: 22}]}>{r.value.description}</Text>
+              ) : null}
+              {drawn ? null : (
+                <View style={{paddingLeft: 22}}>
+                  <LocationValue record={r} />
+                </View>
+              )}
+            </Link>
+          )
+        })}
+      </View>
+    </View>
   )
 }

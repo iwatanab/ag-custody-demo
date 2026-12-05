@@ -1,44 +1,83 @@
 # Hypercerts app
 
-A React Native app (Expo, with react-native-web) that presents the Hypercerts
-lexicons as an app: activity claims and every record other accounts write about
-them. It runs on in-repo demo data that is valid against
-`@hypercerts-org/lexicon` 2.1.0. It is not connected to any network.
+A React Native app (Expo, with react-native-web) for one signed-in account to
+read and write every Hypercerts record type: its own records, and every record
+other accounts write about them. It runs its own demo PDS and network from
+in-repo data valid against `@hypercerts-org/lexicon` 2.1.0, and is not
+connected to any other network.
 
 The previous app, Custody Lab, is archived unchanged in `archive/custody-lab/`.
 
+## Vocabulary policy (check with every change)
+
+The app's code speaks only Hypercerts and AT Protocol. The demo data has a
+subject; the app must never take it on.
+
+- Record types and properties are named only as the lexicons and the
+  Hypercerts documentation name them: type names from `src/lexicon/names.ts`,
+  property labels from `propertyName()`. Other interface words are plain
+  interface verbs and AT Protocol terms (repo, record, PDS, handle, DID, CID).
+- No word of any subject matter, in identifiers, comments, strings or
+  interface text, anywhere outside `demo/` and `src/demo/`. This holds for
+  words that are also programming terms (use "property", not "field"; "key",
+  not "seed").
+- The app never assumes what kind of account is signed in or what work it
+  does. Every account gets every record type and every action the lexicons
+  allow; nothing is offered or hidden by account type.
+- `npm run vocab` enforces this (`tests/vocabulary.test.ts`, also part of
+  `npm test` and CI). It fails on any word in `tests/vocabulary/denied.txt`
+  and on any of the demo data's own nouns that the lexicons do not use. When
+  it flags a word, reword the code. Add a word to
+  `tests/vocabulary/allowed.txt` only when it is a general word of software or
+  the interface, with the reason on the same line.
+- Run it on every change, including changes that only touch data, since new
+  data words can collide with existing code.
+
 ## Rules
 
-- Pure Hypercerts and AT Protocol. Record types and properties are named only
-  as the lexicons and the Hypercerts documentation name them: type names come
-  from `src/lexicon/names.ts`, property labels from `fieldName()`. No
-  use-case or brand words in the interface.
-- Topic-agnostic. Nothing in the app is specific to one kind of work.
-- Synthetic data only. No real person, organization or place in the demo data.
-  Handles end in `.test`; URLs use `.example` domains.
-- Demo data comes from `scripts/build-demo.mjs`. Edit the script and run
+- Demo data lives in `demo/data.mjs`. `scripts/build-demo.mjs` is the engine
+  that turns it into `src/demo/*` and holds no subject matter. Run
   `npm run demo:build`; never edit `src/demo/*` by hand.
+- Demo accounts and organizations are invented. Handles end in `.test`; URLs
+  use `.example` domains. No real organization's name appears in the data.
 - Every demo record must validate against its lexicon, and every strong
-  reference must carry its target's CID (`tests/demo.test.ts`).
+  reference must carry its target's CID or the CID of a published earlier
+  version (`tests/demo.test.ts`).
+- One signed-in account (`src/demo/pds.json`). No screen acts as, or switches
+  to, another account.
 - The design system is Bluesky's (ported in `src/alf` and `src/components`).
-  Do not copy Bluesky's icons, logos or images: see `NOTICE.md`.
+  Do not copy Bluesky's icons, logos or images: see `NOTICE.md`. The app's
+  mark is its own (`src/components/Logo.tsx`, `scripts/icons.py`).
+- Text and solid fills use `tones(t)` (`src/alf/tones.ts`) where contrast
+  matters, so they pass WCAG AA in light, dim and dark.
 - Status never relies on colour alone. Only data moves.
+- Interface changes follow `docs/CRITIQUE.md`; log findings in
+  `docs/critique-log.md`.
 - Work on a feature branch and open a pull request. Do not push to `main`.
 
 ## Commands
 
-- `npm run check` types, `npm test` unit tests.
+- `npm run check` types, `npm test` unit tests, `npm run vocab` the
+  vocabulary policy alone.
 - `npm run web` starts the dev server; `npm run build:web` exports to `dist/`.
-- `node scripts/serve.mjs 8081` serves `dist/` with deep links;
-  `python3 scripts/screenshots.py / --full` photographs routes at phone,
-  tablet and desktop widths.
+- `node scripts/serve.mjs 8081` serves `dist/` with deep links.
+- `python3 scripts/critique.py` photographs every route at phone and desktop
+  in light and dark and runs the automated checks (`--all-widths
+  --all-themes` before a pull request).
+- `python3 scripts/icons.py` redraws the app icons from the mark.
 
 ## Where things go
 
-- `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF).
-- `src/components`: Bluesky-style primitives (Layout, Button, Text, TabBar…).
+- `demo/`: the demo data's subject matter, and nothing else.
+- `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF), `tones`.
+- `src/components`: Bluesky-style primitives (Layout, Button, Text, Input…).
 - `src/shell`: left nav, right rail, bottom bar, drawer.
-- `src/hypercert`: views of records, driven by the lexicons.
+- `src/hypercert`: views of records, driven by the lexicons; `editor/` writes
+  any record type from its schema.
 - `src/screens` and `src/app`: screens and their routes. Record routes mirror
-  AT-URIs: `/at/{did}/{collection}/{rkey}`.
-- `src/lib`: pure functions with tests (formatting, treemap, search).
+  AT-URIs: `/at/{did}/{collection}/{rkey}`, with `?cid=` for a version and
+  `/edit` to update one.
+- `src/state`: the session, the store (demo records plus the account's writes)
+  and device storage.
+- `src/lib`: pure functions with tests (repo index, editor helpers, formatting,
+  series, treemap, search, navigation).

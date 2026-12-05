@@ -80,16 +80,16 @@ describe('squarify', () => {
 })
 
 describe('search', () => {
-  const value = {$type: 'x', title: 'Plant street trees', subject: {uri: 'at://did:plc:abc/x/1', cid: 'bafy'}, createdAt: '2026-01-01T00:00:00Z'}
+  const value = {$type: 'x', title: 'Alpha beta gamma', subject: {uri: 'at://did:plc:abc/x/1', cid: 'bafy'}, createdAt: '2026-01-01T00:00:00Z'}
 
   it('reads text, not identifiers or timestamps', () => {
-    expect(textOf(value)).toEqual(['Plant street trees'])
+    expect(textOf(value)).toEqual(['Alpha beta gamma'])
   })
 
   it('matches every word, in any case', () => {
-    expect(matches(value, 'street PLANT')).toBe(true)
-    expect(matches(value, 'street river')).toBe(false)
-    expect(matches(value, 'crew', 'Street Tree Crew')).toBe(true)
+    expect(matches(value, 'beta ALPHA')).toBe(true)
+    expect(matches(value, 'beta delta')).toBe(false)
+    expect(matches(value, 'omega', 'Epsilon Omega')).toBe(true)
     expect(matches(value, '   ')).toBe(false)
   })
 })
@@ -98,15 +98,15 @@ describe('measurement series', () => {
   const m = (metric: string, value: string, startDate?: string, endDate?: string) => ({
     uri: `at://did:plc:a/org.hypercerts.context.measurement/${metric}${value}`,
     cid: 'c',
-    value: {$type: 'org.hypercerts.context.measurement', metric, unit: 'trees', value, startDate, endDate},
+    value: {$type: 'org.hypercerts.context.measurement', metric, unit: 'units', value, startDate, endDate},
   })
 
   it('groups dated values of one metric and unit, in time order', () => {
     const s = seriesOf([
-      m('Planted', '9', '2025-03-01T00:00:00Z', '2025-05-15T00:00:00Z'),
-      m('Planted', '8', '2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z'),
+      m('Count', '9', '2025-03-01T00:00:00Z', '2025-05-15T00:00:00Z'),
+      m('Count', '8', '2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z'),
       m('Alive', '92', '2026-09-15T00:00:00Z'),
-      m('Planted', '7'),
+      m('Count', '7'),
     ])
     expect(s).toHaveLength(1)
     expect(s[0].points.map(p => p.value.value)).toEqual(['8', '9'])
@@ -116,5 +116,14 @@ describe('measurement series', () => {
     expect(shortPeriod('2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z')).toBe('Oct–Dec 2024')
     expect(shortPeriod('2025-03-01T00:00:00Z', '2025-03-31T00:00:00Z')).toBe('Mar 2025')
     expect(shortPeriod('2024-12-01T00:00:00Z', '2025-02-01T00:00:00Z')).toBe('Dec 2024–Feb 2025')
+  })
+})
+
+import {isRatio} from '#/lib/series'
+
+describe('measurement units', () => {
+  it('tells ratios and shares, which do not add up, from counts', () => {
+    for (const u of ['bu/ac', '%', 'g/cm³', 'items per day', 't CO₂e/ac']) expect(isRatio(u)).toBe(true)
+    for (const u of ['bu', 'in', 'readings', 'USD']) expect(isRatio(u)).toBe(false)
   })
 })

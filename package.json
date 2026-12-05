@@ -14,7 +14,8 @@
     "test": "vitest run",
     "build:web": "expo export -p web",
     "build:native": "expo export -p ios -p android --output-dir dist-native",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "vocab": "vitest run tests/vocabulary.test.ts"
   },
   "dependencies": {
     "@atproto/lexicon": "0.7.23",
@@ -22,6 +23,7 @@
     "@hypercerts-org/lexicon": "2.1.0",
     "@ipld/dag-cbor": "11.0.0",
     "@noble/hashes": "2.4.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.1",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
@@ -29,6 +31,7 @@
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.34",
     "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "58.0.7",
     "lucide-react-native": "1.87.0",
     "multiformats": "14.0.8",
     "react": "19.3.0",
