@@ -87,7 +87,7 @@ export function AccountScreen({did}: {did: string}) {
           <View style={[a.flex_row, a.gap_md, a.pt_xs]}>
             <Text style={[a.text_md]}>
               <Text style={[a.text_md, a.font_semi_bold]}>{followers}</Text>
-              <Text style={[a.text_md, t.atoms.text_contrast_medium]}> followed by</Text>
+              <Text style={[a.text_md, t.atoms.text_contrast_medium]}> {followers === 1 ? 'follower' : 'followers'}</Text>
             </Text>
             <Text style={[a.text_md]}>
               <Text style={[a.text_md, a.font_semi_bold]}>{following}</Text>

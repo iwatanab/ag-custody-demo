@@ -67,3 +67,20 @@ describe('fieldName', () => {
     expect(fieldName('hoverIframeUrl')).toBe('Hover iframe URL')
   })
 })
+
+import {placeOf} from '#/lib/nav'
+
+describe('navigation', () => {
+  const viewer = 'did:plc:viewer'
+  it('puts each page in exactly one place', () => {
+    expect(placeOf('/', viewer)).toBe('activity')
+    expect(placeOf('/at/did:plc:other/org.hypercerts.claim.activity/3abc', viewer)).toBe('activity')
+    expect(placeOf(`/at/${viewer}/org.hypercerts.claim.activity/3abc`, viewer)).toBe('activity')
+    expect(placeOf('/at/did:plc:other/org.hypercerts.collection/3abc', viewer)).toBe('collections')
+    expect(placeOf('/at/did:plc:other', viewer)).toBe('accounts')
+    expect(placeOf('/at/did:plc:other/org.hypercerts.context.evaluation/3abc', viewer)).toBe('accounts')
+    expect(placeOf(`/at/${viewer}`, viewer)).toBe('profile')
+    expect(placeOf(`/at/${viewer}x`, viewer)).toBe('accounts')
+    expect(placeOf('/new', viewer)).toBeUndefined()
+  })
+})

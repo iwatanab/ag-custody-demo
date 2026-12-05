@@ -3,7 +3,7 @@
  * NOTICE.md): a sticky 52px header in the center column, with slots for a
  * back or menu button on the left and an action on the right.
  */
-import {createContext, type ReactNode, useContext} from 'react'
+import {createContext, type ReactNode, useContext, useEffect} from 'react'
 import {View} from 'react-native'
 import {useRouter} from 'expo-router'
 
@@ -17,7 +17,7 @@ import {
   HEADER_SLOT_SIZE,
 } from '#/components/Layout/const'
 import {Text} from '#/components/Typography'
-import {IS_IOS} from '#/env'
+import {IS_IOS, IS_WEB} from '#/env'
 import {useSetDrawerOpen} from '#/shell/context'
 
 const HITSLOP = {top: 30, bottom: 10, left: 30, right: 30}
@@ -106,6 +106,10 @@ export function MenuButton() {
 export function TitleText({children, style}: {children: ReactNode} & TextStyleProp) {
   const {gtMobile} = useBreakpoints()
   const align = useContext(AlignmentContext)
+  useEffect(() => {
+    // The browser tab names the screen, as the header does.
+    if (IS_WEB && typeof children === 'string') document.title = `${children} · Hypercerts`
+  }, [children])
   return (
     <Text
       accessibilityRole="header"

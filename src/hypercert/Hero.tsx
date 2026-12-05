@@ -22,13 +22,19 @@ export function Byline({record}: {record: AtRecord}) {
       {({hovered}) => (
         <>
           <Avatar image={store.profile(repo)?.value.avatar} size={24} seed={repo} name={store.displayName(repo)} />
-          <Text style={[a.text_sm, a.flex_shrink]} numberOfLines={1}>
-            <Text style={[a.text_sm, a.font_semi_bold, hovered && a.underline]}>{store.displayName(repo)}</Text>
-            <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-              {` @${store.handle(repo)}`}
-              {record.value.createdAt ? ` · ${formatDate(String(record.value.createdAt))}` : ''}
+          <View style={[a.flex_row, a.align_center, a.gap_xs, a.flex_shrink]}>
+            <Text style={[a.text_sm, a.font_semi_bold, hovered && a.underline, {flexShrink: 1}]} numberOfLines={1}>
+              {store.displayName(repo)}
             </Text>
-          </Text>
+            <Text style={[a.text_sm, t.atoms.text_contrast_medium, {flexShrink: 10}]} numberOfLines={1}>
+              @{store.handle(repo)}
+            </Text>
+            {record.value.createdAt ? (
+              <Text style={[a.text_sm, t.atoms.text_contrast_medium, a.flex_shrink_0]} numberOfLines={1}>
+                · {formatDate(String(record.value.createdAt))}
+              </Text>
+            ) : null}
+          </View>
         </>
       )}
     </Link>

@@ -31,12 +31,17 @@ export function RecordRow({record, path, first, showType = true}: {record: AtRec
       hoverStyle={t.atoms.bg_contrast_25}>
       <Avatar image={store.profile(repo)?.value.avatar} size={42} seed={repo} name={store.displayName(repo)} />
       <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
+        {/* As in Bluesky's post meta: the handle gives way first, then the
+            name; the date is always whole. */}
         <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-          <Text style={[a.text_md, a.font_semi_bold, a.flex_shrink]} numberOfLines={1}>
+          <Text style={[a.text_md, a.font_semi_bold, {flexShrink: 1}]} numberOfLines={1}>
             {store.displayName(repo)}
           </Text>
-          <Text style={[a.text_md, t.atoms.text_contrast_medium, a.flex_shrink]} numberOfLines={1}>
-            @{store.handle(repo)} · {formatDate(String(record.value.createdAt ?? ''))}
+          <Text style={[a.text_md, t.atoms.text_contrast_medium, {flexShrink: 10}]} numberOfLines={1}>
+            @{store.handle(repo)}
+          </Text>
+          <Text style={[a.text_md, t.atoms.text_contrast_medium, a.flex_shrink_0]} numberOfLines={1}>
+            · {formatDate(String(record.value.createdAt ?? ''))}
           </Text>
         </View>
         {showType && (

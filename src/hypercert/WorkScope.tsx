@@ -47,23 +47,21 @@ export function WorkScopeView({workScope}: {workScope: V | undefined}) {
   const {tags, text} = scopeTags(workScope, store)
   if (text) return <Text style={[a.text_md]}>{text}</Text>
   return (
-    <View style={[a.gap_md]}>
+    <View style={[a.gap_sm]}>
       <View style={[a.flex_row, a.flex_wrap, a.gap_xs]}>
         {tags.map(tag => (
           <TagPill key={tag.uri} tag={tag} />
         ))}
       </View>
       {workScope.expression ? (
-        <View style={[a.gap_xs]}>
-          <Text style={[a.text_xs, a.font_medium, t.atoms.text_contrast_medium]}>
+        <View style={[a.gap_2xs]}>
+          <Text style={[a.text_2xs, a.font_medium, t.atoms.text_contrast_low]}>
             {fieldName('expression')}
-            {workScope.version ? ` · ${workScope.version}` : ''}
+            {workScope.version ? ` · ${fieldName('version').toLowerCase()} ${workScope.version}` : ''}
           </Text>
-          <View style={[a.rounded_sm, a.px_md, a.py_sm, t.atoms.bg_contrast_25, a.border, t.atoms.border_contrast_low]}>
-            <Text mono selectable style={[a.text_sm]}>
-              {workScope.expression}
-            </Text>
-          </View>
+          <Text mono selectable style={[a.text_xs, a.leading_snug, t.atoms.text_contrast_medium]}>
+            {workScope.expression}
+          </Text>
         </View>
       ) : null}
     </View>

@@ -14,6 +14,7 @@ import {BottomBar} from '#/shell/BottomBar'
 import {Drawer} from '#/shell/Drawer'
 import {LeftNav} from '#/shell/LeftNav'
 import {RightNav} from '#/shell/RightNav'
+import {ScrollRestoration} from '#/shell/ScrollRestoration'
 
 export function Shell({children}: {children: ReactNode}) {
   const t = useTheme()
@@ -23,6 +24,7 @@ export function Shell({children}: {children: ReactNode}) {
   if (IS_WEB) {
     return (
       <View style={[a.flex_1, t.atoms.bg, web({minHeight: '100dvh'})]}>
+        <ScrollRestoration />
         {children}
         {gtMobile && <LeftNav />}
         {rightNavVisible && <RightNav />}

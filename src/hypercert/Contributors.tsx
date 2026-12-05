@@ -75,11 +75,20 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
   })
 }
 
+/**
+ * Whether the contributor list says more than a one-line summary can. A sole
+ * contributor's role and weight fit on the summary line.
+ */
+export function hasContributorDetail(list: ResolvedContributor[]): boolean {
+  if (list.length === 1) return Boolean(list[0].roleDescription || list[0].period)
+  return list.length > 3 || list.some(c => c.role || c.roleDescription || c.period || c.weight)
+}
+
 export function ContributorList({contributors}: {contributors: V[] | undefined}) {
   const t = useTheme()
   const store = useStore()
   const list = resolveContributors(contributors, store)
-  const weighted = list.some(c => c.weight)
+  const weighted = list.length > 1 && list.some(c => c.weight)
   return (
     <View style={[a.gap_lg]}>
       {list.map((c, i) => {
@@ -110,7 +119,7 @@ export function ContributorList({contributors}: {contributors: V[] | undefined})
                   </Text>
                 </View>
               )}
-              {weighted && c.weight ? (
+              {c.weight ? (
                 <Text style={[a.text_2xs, t.atoms.text_contrast_low]}>
                   {fieldName('contributionWeight')} {c.weight}
                 </Text>

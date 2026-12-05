@@ -4,14 +4,14 @@
  * the lexicon's description. The record is validated as it is written, and
  * shown exactly as it will be stored before it is created.
  */
-import {useMemo, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {Pressable, View} from 'react-native'
 import {useRouter} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Check, Close, Plus, Warning} from '#/components/icons'
+import {ArrowLeft, Check, Close, Plus, Warning} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {TextField} from '#/components/TextField'
 import {H2, Text} from '#/components/Typography'
@@ -21,6 +21,7 @@ import {fieldName, propertyOf, typeName} from '#/lexicon'
 import {prune, validateRecord} from '#/lexicon/validate'
 import {type AtRecord, recordHref} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
+import {IS_WEB} from '#/env'
 import {useStore} from '#/state/store'
 
 const NSID = 'org.hypercerts.claim.activity'
@@ -83,6 +84,16 @@ export function NewActivityClaimScreen() {
   const [locations, setLocations] = useState<string[]>([])
   const [rights, setRights] = useState<string | undefined>()
   const [reviewing, setReviewing] = useState(false)
+  // The review starts at the top; going back returns to the form where the
+  // reader left it.
+  const editY = useRef(0)
+  const review = (on: boolean) => {
+    if (IS_WEB && on) editY.current = window.scrollY
+    setReviewing(on)
+  }
+  useEffect(() => {
+    if (IS_WEB) requestAnimationFrame(() => window.scrollTo(0, reviewing ? 0 : editY.current))
+  }, [reviewing])
   const [createdAt] = useState(() => new Date().toISOString())
 
   const tags = store.list('org.hypercerts.workscope.tag')
@@ -145,8 +156,8 @@ export function NewActivityClaimScreen() {
             variant="ghost"
             color="secondary"
             shape="round"
-            onPress={() => (reviewing ? setReviewing(false) : router.canGoBack() ? router.back() : router.replace('/'))}>
-            <ButtonIcon icon={Close} size="lg" />
+            onPress={() => (reviewing ? review(false) : router.canGoBack() ? router.back() : router.replace('/'))}>
+            <ButtonIcon icon={reviewing ? ArrowLeft : Close} size="lg" />
           </Button>
         </Layout.Header.Slot>
         <Layout.Header.Content>
@@ -155,7 +166,7 @@ export function NewActivityClaimScreen() {
         </Layout.Header.Content>
         <Layout.Header.Slot />
       </Layout.Header.Outer>
-      <Layout.Content>
+      <Layout.Content key={reviewing ? 'review' : 'edit'}>
         {reviewing ? (
           <View>
             <View style={[gutters, a.py_lg, a.gap_md]}>
@@ -181,16 +192,17 @@ export function NewActivityClaimScreen() {
                   {cid}
                 </Text>
               </View>
-              <View style={[a.rounded_md, a.p_md, t.atoms.bg_contrast_25, a.border, t.atoms.border_contrast_low]}>
-                <Json value={value} />
-              </View>
-              <View style={[a.flex_row, a.gap_sm]}>
+              <View style={[a.flex_row, a.flex_wrap, a.gap_sm, a.py_xs]}>
                 <Button label="Create record" size="large" color="primary" onPress={create}>
                   <ButtonText>Create record</ButtonText>
                 </Button>
-                <Button label="Back to editing" size="large" color="secondary" onPress={() => setReviewing(false)}>
+                <Button label="Back to editing" size="large" color="secondary" onPress={() => review(false)}>
                   <ButtonText>Back to editing</ButtonText>
                 </Button>
+              </View>
+              <Text style={[a.text_xs, a.font_medium, t.atoms.text_contrast_medium]}>{fieldName('record')}</Text>
+              <View style={[a.rounded_md, a.p_md, t.atoms.bg_contrast_25, a.border, t.atoms.border_contrast_low]}>
+                <Json value={value} />
               </View>
             </View>
           </View>
@@ -345,7 +357,7 @@ export function NewActivityClaimScreen() {
                 </View>
               )}
               <View style={[a.flex_row]}>
-                <Button label="Review record" size="large" color="primary" disabled={!ready} onPress={() => setReviewing(true)}>
+                <Button label="Review record" size="large" color="primary" disabled={!ready} onPress={() => review(true)}>
                   <ButtonText>Review record</ButtonText>
                 </Button>
               </View>

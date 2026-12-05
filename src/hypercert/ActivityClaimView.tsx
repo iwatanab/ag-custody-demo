@@ -2,6 +2,10 @@
  * An activity claim, laid out as the lexicon describes a hypercert: the claim
  * itself (title, period, work scope, contributors, locations, rights), then
  * the records other accounts have written about it, grouped by type.
+ *
+ * Each property appears once. The summary under the title holds the values
+ * that fit on a line; a section below holds a property only when it has more
+ * to show (contributor roles and weights, location geometry).
  */
 import {View} from 'react-native'
 
@@ -11,16 +15,16 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {ContextCounts} from '#/hypercert/ActivityClaimItem'
 import {BacklinkSections} from '#/hypercert/Backlinks'
-import {RecordBody} from '#/hypercert/bodies'
-import {AvatarStack, ContributorList, resolveContributors} from '#/hypercert/Contributors'
+import {AvatarStack, ContributorList, hasContributorDetail, resolveContributors} from '#/hypercert/Contributors'
 import {Fields, hasFields} from '#/hypercert/Fields'
 import {Hero} from '#/hypercert/Hero'
 import {LocationCard} from '#/hypercert/LocationCard'
 import {PeriodBar} from '#/hypercert/Period'
+import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
-import {ScopeLine, WorkScopeView} from '#/hypercert/WorkScope'
+import {WorkScopeView} from '#/hypercert/WorkScope'
 import {fieldName} from '#/lexicon'
 import {type AtRecord, isStrongRef, recordHref} from '#/lib/at'
 import {formatDate, formatDuration} from '#/lib/format'
@@ -40,6 +44,33 @@ function Fact({icon: Icon, label, children}: {icon: typeof Calendar; label: stri
         {children}
       </View>
     </View>
+  )
+}
+
+/** One contributor: name, then role and weight on the line below. */
+function SoleContributor({contributors}: {contributors: any[]}) {
+  const t = useTheme()
+  const store = useStore()
+  const [c] = resolveContributors(contributors, store)
+  const detail = [c.role, c.weight ? `${fieldName('contributionWeight').toLowerCase()} ${c.weight}` : undefined].filter(Boolean).join(' · ')
+  const line = (hovered: boolean) => (
+    <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+      <AvatarStack contributors={contributors} size={22} />
+      <View style={[a.flex_shrink]}>
+        <Text style={[a.text_md]} numberOfLines={1}>
+          <Text style={[a.text_md, hovered && a.underline]}>{c.name}</Text>
+          {c.secondary ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{`  ${c.secondary}`}</Text> : null}
+        </Text>
+        {detail ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{detail}</Text> : null}
+      </View>
+    </View>
+  )
+  return c.href ? (
+    <Link to={c.href} label={c.name} style={[a.self_start]}>
+      {({hovered}) => line(hovered)}
+    </Link>
+  ) : (
+    line(false)
   )
 }
 
@@ -87,17 +118,21 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
           )}
           {v.workScope && (
             <Fact icon={WorkScopeIcon} label={fieldName('workScope')}>
-              <ScopeLine workScope={v.workScope} />
+              <WorkScopeView workScope={v.workScope} />
             </Fact>
           )}
           {contributors.length > 0 && (
             <Fact icon={Contribution} label={fieldName('contributors')}>
-              <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                <AvatarStack contributors={v.contributors} size={22} />
-                <Text style={[a.text_md, a.flex_1]} numberOfLines={2}>
-                  {contributors.map(c => c.name).join(', ')}
-                </Text>
-              </View>
+              {contributors.length === 1 ? (
+                <SoleContributor contributors={v.contributors} />
+              ) : (
+                <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                  <AvatarStack contributors={v.contributors} size={22} />
+                  <Text style={[a.text_md, a.flex_1]} numberOfLines={2}>
+                    {contributors.map(c => c.name).join(', ')}
+                  </Text>
+                </View>
+              )}
             </Fact>
           )}
           {locations.length > 0 && (
@@ -109,9 +144,22 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
           )}
           {rights && (
             <Fact icon={Rights} label={fieldName('rights')}>
-              <Text style={[a.text_md]}>
-                {rights.value.rightsName} <Text style={[a.text_md, t.atoms.text_contrast_medium]}>({rights.value.rightsType})</Text>
-              </Text>
+              <Link
+                to={recordHref(rights.uri)}
+                label={`${fieldName('rights')}: ${rights.value.rightsName}`}
+                style={[a.gap_xs, a.self_start]}>
+                {({hovered}) => (
+                  <>
+                    <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
+                      <Text style={[a.text_md, hovered && a.underline]}>{rights.value.rightsName}</Text>
+                      <Pill label={rights.value.rightsType} mono />
+                    </View>
+                    {rights.value.rightsDescription ? (
+                      <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>{rights.value.rightsDescription}</Text>
+                    ) : null}
+                  </>
+                )}
+              </Link>
             </Fact>
           )}
           <ContextCounts uri={record.uri} />
@@ -124,15 +172,9 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
         </Section>
       )}
 
-      {contributors.length > 0 && (
+      {hasContributorDetail(contributors) && (
         <Section title={fieldName('contributors')} count={contributors.length} icon={Contribution}>
           <ContributorList contributors={v.contributors} />
-        </Section>
-      )}
-
-      {v.workScope && v.workScope.$type !== 'org.hypercerts.claim.activity#workScopeString' && (
-        <Section title={fieldName('workScope')} icon={WorkScopeIcon}>
-          <WorkScopeView workScope={v.workScope} />
         </Section>
       )}
 
@@ -145,18 +187,6 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
               </View>
             ))}
           </View>
-        </Section>
-      )}
-
-      {rights && (
-        <Section title={fieldName('rights')} icon={Rights}>
-          <Link
-            to={recordHref(rights.uri)}
-            label={`${fieldName('rights')}: ${rights.value.rightsName}`}
-            style={[a.rounded_md, a.border, t.atoms.border_contrast_low, a.p_md]}
-            hoverStyle={t.atoms.bg_contrast_25}>
-            <RecordBody record={rights} />
-          </Link>
         </Section>
       )}
 
