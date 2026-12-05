@@ -3,6 +3,25 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 4: bug sweep before merging (December 2026)
+
+A new smoke test (`scripts/smoke.py`) did every kind of write and its undo
+at phone and desktop width; the rest came from reading the riskier code.
+
+Automated: 540 screens at four widths and three themes, 0 failures. Smoke: 37 of 37 steps, no page or console
+errors. Tasks: 13 of 13 within budget. iOS and Android bundles compile.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Record editor, native | A draft could be overwritten by the empty form before the device had read it back (native reads are asynchronous). | P5 | must fix | Saving starts only once the saved draft has been read. |
+| Home | A run of measurements without numeric values showed a card with nothing to open. | P1 | should fix | Such a run is listed, like any other. |
+| Record menu, record panel | Copying where the browser refuses the clipboard failed with an unhandled error. | 8 | should fix | A message says the browser did not allow it; the panel ignores it quietly. |
+| Search | One match read "1 results". | 9 | should fix | "1 result". |
+| Search, phone web | The keyboard opened over the explore page on arrival. | 7 | should fix | The box takes focus only on wider screens. |
+| Menus, Android | The back button left the menu open over the previous screen. | 7 | should fix | Back closes the menu first. |
+| Code | Three files had been formatted with the formatter's defaults (double quotes, semicolons), unlike the rest of the code. | – | should fix | Restored to the house style; they differ from before only where they were meant to. |
+| Sign-in | The demo PDS accepted any password. | P5 | note | Each hosted account has a password; a wrong one is refused under the Password field. |
+
 ## Round 3: first principles, social patterns, structure by intent (December 2026)
 
 docs/PRINCIPLES.md and docs/UX.md were written first; this round walked each

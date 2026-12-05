@@ -1,10 +1,10 @@
-# Hypercerts app
+# Fencepost
 
-A React Native app (Expo, with react-native-web) for one signed-in account to
-read and write every Hypercerts record type: its own records, and every record
-other accounts write about them. It runs its own demo PDS and network from
-in-repo data valid against `@hypercerts-org/lexicon` 2.1.0, and is not
-connected to any other network.
+Fencepost is a React Native app (Expo, with react-native-web) for one
+signed-in account to read and write every Hypercerts record type: its own
+records, and every record other accounts write about them. It runs its own
+demo PDS and network from in-repo data valid against
+`@hypercerts-org/lexicon` 2.1.0, and is not connected to any other network.
 
 The previous app, Custody Lab, is archived unchanged in `archive/custody-lab/`.
 
@@ -79,6 +79,9 @@ subject; the app must never take it on.
   --all-themes` before a pull request).
 - `python3 scripts/tasks.py` walks the task list at phone width and counts
   presses against each task's budget.
+- `python3 scripts/smoke.py` does every kind of write and its undo in a
+  browser at phone and desktop width, and fails on any page error. Run it
+  before merging.
 - `python3 scripts/icons.py` redraws the app icons from the mark.
 
 ## Where things go

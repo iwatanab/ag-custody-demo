@@ -5,7 +5,7 @@
  * it. One menu is open at a time.
  */
 import {createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react'
-import {Pressable, useWindowDimensions, View} from 'react-native'
+import {BackHandler, Pressable, useWindowDimensions, View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
@@ -32,7 +32,15 @@ export function MenuProvider({children}: {children: ReactNode}) {
   const close = useCallback(() => setMenu(null), [])
   const api = useMemo(() => ({open: setMenu, close}), [close])
   useEffect(() => {
-    if (!IS_WEB || !menu) return
+    if (!menu) return
+    if (!IS_WEB) {
+      // Android's back button closes the menu before it leaves the screen.
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        close()
+        return true
+      })
+      return () => sub.remove()
+    }
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

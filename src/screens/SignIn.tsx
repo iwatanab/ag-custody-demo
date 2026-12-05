@@ -1,8 +1,8 @@
 /**
  * Sign in to an account on this app's PDS. In AT Protocol terms the account
  * is a DID with a handle; its repo is where every record it writes lives.
- * The demo PDS hosts the accounts in `src/demo/pds.json` and accepts any
- * password; it says so on screen.
+ * The demo PDS hosts the accounts in `src/demo/pds.json`, each with a
+ * password, and shows them on screen so anyone can try the app.
  */
 import {useState} from 'react'
 import {KeyboardAvoidingView, ScrollView, View} from 'react-native'
@@ -16,6 +16,7 @@ import {Input, Labeled} from '#/components/Input'
 import {Logo} from '#/components/Logo'
 import {Text} from '#/components/Typography'
 import {IS_IOS} from '#/env'
+import {type SignInProblem} from '#/lib/session'
 import {HOSTED, useSession} from '#/state/store'
 
 export function SignInScreen() {
@@ -25,15 +26,14 @@ export function SignInScreen() {
   const {signIn} = useSession()
   const [handle, setHandle] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [tried, setTried] = useState(false)
+  const [problem, setProblem] = useState<SignInProblem | null>(null)
 
   const submit = () => {
-    setTried(true)
-    if (!handle.trim()) return setError('Enter your handle.')
-    if (!password) return setError(null)
-    setError(signIn(handle))
+    if (!handle.trim()) return setProblem({property: 'handle', message: 'Enter your handle.'})
+    if (!password) return setProblem({property: 'password', message: 'Enter your password.'})
+    setProblem(signIn(handle, password))
   }
+  const errorFor = (property: SignInProblem['property']) => (problem?.property === property ? problem.message : null)
 
   return (
     <KeyboardAvoidingView behavior={IS_IOS ? 'padding' : undefined} style={[a.flex_1, t.atoms.bg]}>
@@ -54,14 +54,14 @@ export function SignInScreen() {
           </View>
 
           <View style={[a.gap_lg]}>
-            <Labeled label="Handle" error={tried && error ? error : null}>
+            <Labeled label="Handle" error={errorFor('handle')}>
               <Input
                 label="Handle"
                 icon={At}
                 value={handle}
                 onChangeText={v => {
                   setHandle(v)
-                  setError(null)
+                  setProblem(null)
                 }}
                 placeholder="name.example"
                 autoCapitalize="none"
@@ -69,22 +69,25 @@ export function SignInScreen() {
                 textContentType="username"
                 keyboardType="email-address"
                 returnKeyType="next"
-                invalid={tried && !!error}
+                invalid={!!errorFor('handle')}
               />
             </Labeled>
-            <Labeled label="Password" error={tried && !password ? 'Enter your password.' : null}>
+            <Labeled label="Password" error={errorFor('password')}>
               <Input
                 label="Password"
                 icon={Lock}
                 value={password}
-                onChangeText={setPassword}
+                onChangeText={v => {
+                  setPassword(v)
+                  if (problem?.property === 'password') setProblem(null)
+                }}
                 placeholder="Password"
                 secureTextEntry
                 autoComplete="current-password"
                 textContentType="password"
                 returnKeyType="go"
                 onSubmitEditing={submit}
-                invalid={tried && !password}
+                invalid={!!errorFor('password')}
               />
             </Labeled>
             <Button label="Sign in" size="large" color="primary" onPress={submit}>
@@ -95,25 +98,29 @@ export function SignInScreen() {
           <View style={[a.gap_sm, a.p_lg, a.rounded_md, a.border, t.atoms.border_contrast_low, t.atoms.bg_contrast_25]}>
             <Text style={[a.text_sm, a.font_semi_bold]}>Accounts on this PDS</Text>
             <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
-              This app runs its own demo PDS. It accepts any password, and keeps the records you write on this device.
+              This app runs its own demo PDS, and keeps the records you write on this device. Sign in with an account it hosts:
             </Text>
             {HOSTED.map(acc => (
-              <Button
-                key={acc.did}
-                label={`Use @${acc.handle}`}
-                variant="ghost"
-                color="secondary"
-                size="small"
-                onPress={() => {
-                  setHandle(acc.handle)
-                  setError(null)
-                }}
-                style={[a.justify_start, a.px_0]}>
-                <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                  <Avatar size={24} colorKey={acc.did} name={acc.handle} />
-                  <Text style={[a.text_sm, a.font_semi_bold, t.atoms.text]}>@{acc.handle}</Text>
-                </View>
-              </Button>
+              <View key={acc.did} style={[a.gap_2xs]}>
+                <Button
+                  label={`Use @${acc.handle}`}
+                  variant="ghost"
+                  color="secondary"
+                  size="small"
+                  onPress={() => {
+                    setHandle(acc.handle)
+                    setProblem(null)
+                  }}
+                  style={[a.justify_start, a.px_0]}>
+                  <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                    <Avatar size={24} colorKey={acc.did} name={acc.handle} />
+                    <Text style={[a.text_sm, a.font_semi_bold, t.atoms.text]}>@{acc.handle}</Text>
+                  </View>
+                </Button>
+                <Text style={[a.text_sm, t.atoms.text_contrast_medium, {paddingLeft: 32}]}>
+                  Password: <Text mono selectable style={[a.text_sm, t.atoms.text]}>{acc.password}</Text>
+                </Text>
+              </View>
             ))}
           </View>
         </View>

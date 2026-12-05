@@ -19,6 +19,7 @@ import {
 import {Text} from '#/components/Typography'
 import {IS_IOS, IS_WEB} from '#/env'
 import {useSetDrawerOpen} from '#/shell/context'
+import {APP_NAME} from '#/components/Logo'
 
 const HITSLOP = {top: 30, bottom: 10, left: 30, right: 30}
 
@@ -108,7 +109,7 @@ export function TitleText({children, style}: {children: ReactNode} & TextStylePr
   const align = useContext(AlignmentContext)
   useEffect(() => {
     // The browser tab names the screen, as the header does.
-    if (IS_WEB && typeof children === 'string') document.title = `${children} · Hypercerts`
+    if (IS_WEB && typeof children === 'string') document.title = `${children} · ${APP_NAME}`
   }, [children])
   return (
     <Text

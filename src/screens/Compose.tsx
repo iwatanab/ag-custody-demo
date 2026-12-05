@@ -167,29 +167,34 @@ export function EditRecordScreen() {
  */
 function useDraft(key: string | undefined, initial: Record<string, unknown>, value: Record<string, unknown>, setValue: (v: Record<string, unknown>) => void) {
   const toast = useToast()
-  const restored = useRef(false)
+  const asked = useRef(false)
+  // Saving starts only once the saved draft has been read, so an empty form
+  // never overwrites a draft that is still being read (native reads are async).
+  const [loaded, setLoaded] = useState(!key)
   useEffect(() => {
-    if (!key || restored.current) return
-    restored.current = true
+    if (!key || asked.current) return
+    asked.current = true
     const offer = (saved: Record<string, unknown> | null | undefined) => {
-      if (!saved || JSON.stringify(saved) === JSON.stringify(initial)) return
-      setValue(saved)
-      toast.show('Draft restored', {
-        label: 'Discard',
-        onPress: () => {
-          setValue(initial)
-          write(key, null)
-        },
-      })
+      if (saved && JSON.stringify(saved) !== JSON.stringify(initial)) {
+        setValue(saved)
+        toast.show('Draft restored', {
+          label: 'Discard',
+          onPress: () => {
+            setValue(initial)
+            write(key, null)
+          },
+        })
+      }
+      setLoaded(true)
     }
     if (IS_WEB) offer(readNow<Record<string, unknown> | null>(key))
     else read<Record<string, unknown> | null>(key).then(offer)
   }, [key, initial, setValue, toast])
   useEffect(() => {
-    if (!key || !restored.current) return
+    if (!key || !loaded) return
     const id = setTimeout(() => write(key, JSON.stringify(value) === JSON.stringify(initial) ? null : value), 400)
     return () => clearTimeout(id)
-  }, [key, value, initial])
+  }, [key, loaded, value, initial])
   return () => key && write(key, null)
 }
 

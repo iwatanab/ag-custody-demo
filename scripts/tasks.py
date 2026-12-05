@@ -71,7 +71,7 @@ async def main():
 
         async def sign_in():
             await press(page.get_by_role('button', name=f'Use @{handle}'))
-            await page.get_by_label('Password', exact=True).fill('x')
+            await page.get_by_label('Password', exact=True).fill(demo('pds.json')['passwords'][viewer])
             await press(page.get_by_role('button', name='Sign in'))
         await task('Sign in', 2, sign_in, lambda: page.get_by_role('heading', name='Home').count())
 

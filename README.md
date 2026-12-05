@@ -1,4 +1,4 @@
-# Hypercerts
+# Fencepost
 
 A React Native app (Expo, with react-native-web) for one signed-in account to
 read and write every record type in the
@@ -24,9 +24,10 @@ npm run web          # dev server in the browser
 npm run ios          # or android: open in Expo Go or a simulator
 ```
 
-Sign in with the handle the sign-in screen lists. The demo PDS accepts any
-password. Records you write are kept on the device; Settings can download
-them or discard them.
+Sign in as `@kenhenderson.test` with the password `password`; the sign-in
+screen shows both. Passwords are set in `demo/data.mjs` and kept in
+`src/demo/pds.json`. Records you write are kept on the device; Settings can
+download them or discard them.
 
 ```sh
 npm run check        # types
@@ -35,6 +36,8 @@ npm run vocab        # the vocabulary policy alone
 npm run build:web    # static export to dist/
 node scripts/serve.mjs 8081           # serve dist/ with deep links
 python3 scripts/critique.py           # screenshots and automated UI checks
+python3 scripts/tasks.py              # tasks, with a press budget each
+python3 scripts/smoke.py              # every write and its undo, no page errors
 ```
 
 ## What the app does

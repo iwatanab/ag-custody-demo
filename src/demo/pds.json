@@ -1,5 +1,8 @@
 {
  "accounts": [
   "did:plc:zpht7fegerxhn6gqajkpc2ve"
- ]
+ ],
+ "passwords": {
+  "did:plc:zpht7fegerxhn6gqajkpc2ve": "password"
+ }
 }

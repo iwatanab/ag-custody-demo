@@ -8,7 +8,7 @@ import {useEffect, useMemo, useState} from 'react'
 import {View} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 
-import {atoms as a, useGutters, useTheme} from '#/alf'
+import {atoms as a, useBreakpoints, useGutters, useTheme} from '#/alf'
 import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonText} from '#/components/Button'
@@ -209,6 +209,7 @@ export function SearchScreen() {
   const store = useStore()
   const gutters = useGutters([0, 'base'])
   const params = useLocalSearchParams<{q?: string}>()
+  const {gtMobile} = useBreakpoints()
   const [q, setQ] = useState(String(params.q ?? ''))
   const [recent, remember, clearRecent] = useRecentSearches()
   const query = q.trim()
@@ -258,12 +259,13 @@ export function SearchScreen() {
             placeholder="Search accounts and records"
             value={q}
             onChangeText={setQ}
-            autoFocus={IS_WEB}
+            // On phones the keyboard would cover the explore page.
+            autoFocus={IS_WEB && gtMobile}
             returnKeyType="search"
             onSubmitEditing={() => query.length >= 2 && remember(query)}
           />
           {query.length >= 2 ? (
-            <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{total ? `${total} results` : `Nothing matches “${query}”.`}</Text>
+            <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{total ? `${total} ${total === 1 ? 'result' : 'results'}` : `Nothing matches “${query}”.`}</Text>
           ) : null}
         </View>
         {query.length < 2 ? (

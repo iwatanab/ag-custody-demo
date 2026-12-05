@@ -21,6 +21,7 @@ import {recordType} from '#/lexicon'
 import {type AtRecord, isAtUri, isDid, parseAtUri, type StrongRef, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
 import {applyWrites, type Backlink, buildIndex, type LocalBlob, newest, revertWrites, type Writes} from '#/lib/repo'
+import {checkSignIn, type HostedAccount, type SignInProblem} from '#/lib/session'
 import {localBlobs} from '#/components/BlobImage'
 import {read, readNow, write} from '#/state/storage'
 
@@ -79,11 +80,16 @@ const WRITES_KEY = 'repo.writes'
 const SESSION_KEY = 'session'
 const SEEN_KEY = 'notifications.seenAt'
 
-/** The accounts this app's PDS hosts, by handle. */
-export const HOSTED: {did: string; handle: string}[] = (pds.accounts as string[]).map(did => ({did, handle: identities[did]?.handle ?? did}))
+/**
+ * The accounts this app's PDS hosts, with their handles and passwords. A real
+ * PDS keeps only a salted hash of each password; this demo PDS shows its
+ * passwords on the sign-in screen, so it keeps them as they are.
+ */
+const passwords = (pds as {passwords?: Record<string, string>}).passwords ?? {}
+export const HOSTED: HostedAccount[] = (pds.accounts as string[]).map(did => ({did, handle: identities[did]?.handle ?? did, password: passwords[did] ?? ''}))
 
 type Session = {did: string} | null
-type SessionApi = {session: Session; signIn: (handle: string) => string | null; signOut: () => void; ready: boolean}
+type SessionApi = {session: Session; signIn: (handle: string, password: string) => SignInProblem | null; signOut: () => void; ready: boolean}
 const SessionCtx = createContext<SessionApi | null>(null)
 
 export function SessionProvider({children}: {children: ReactNode}) {
@@ -99,12 +105,11 @@ export function SessionProvider({children}: {children: ReactNode}) {
     () => ({
       session,
       ready,
-      signIn: handle => {
-        const h = handle.trim().replace(/^@/, '').toLowerCase()
-        const account = HOSTED.find(a => a.handle === h || a.did === h)
-        if (!account) return `No account with the handle @${h} is hosted on this PDS.`
-        setSession({did: account.did})
-        write(SESSION_KEY, {did: account.did})
+      signIn: (handle, password) => {
+        const result = checkSignIn(HOSTED, handle, password)
+        if (!('did' in result)) return result
+        setSession({did: result.did})
+        write(SESSION_KEY, {did: result.did})
         return null
       },
       signOut: () => {
