@@ -1,0 +1,23 @@
+{
+ "did:plc:faxuws5fdwdgcsbfgw4hplnq": {
+  "handle": "maintainers.example"
+ },
+ "did:plc:jw343y5bo6cec4efft3phyug": {
+  "handle": "translators.example"
+ },
+ "did:plc:4zpsgw2h7467noukr4fa37v5": {
+  "handle": "workshops.example"
+ },
+ "did:plc:3hxljfhtvl3tztqc6osj6hyl": {
+  "handle": "datalab.example"
+ },
+ "did:plc:rofoqvv55w5zpw2lrjpahxwb": {
+  "handle": "reviewer.example"
+ },
+ "did:plc:nljcozclekox3z55g6gwcdcw": {
+  "handle": "funder.example"
+ },
+ "did:plc:q7nrcmjy3ichpbqixku3okdd": {
+  "handle": "volunteer.example"
+ }
+}

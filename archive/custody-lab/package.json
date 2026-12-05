@@ -1,0 +1,43 @@
+{
+	"name": "ag-custody-demo",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Custody Lab: a live view of a closed AT Protocol network, with one app per party.",
+	"engines": {
+		"node": ">=22.17"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"start": "node build",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"dev:net": "npm --prefix tools/localnet install --no-audit --no-fund && node tools/localnet/localnet.mjs",
+		"dev:standins": "node tools/standins/standins.mjs"
+	},
+	"dependencies": {
+		"@atproto/lexicon": "^0.7.23",
+		"@atproto/sync": "^0.4.34",
+		"@hypercerts-org/lexicon": "2.1.0",
+		"ws": "^8.23.1"
+	},
+	"devDependencies": {
+		"@atproto/lex-cbor": "^0.1.11",
+		"@fontsource-variable/overpass": "^5.3.0",
+		"@fontsource-variable/overpass-mono": "^5.3.0",
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@types/node": "^22.0.0",
+		"@types/ws": "^8.18.2",
+		"svelte": "^5.60.0",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	}
+}

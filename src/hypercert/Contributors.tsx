@@ -1,0 +1,147 @@
+/**
+ * An activity claim's `contributors`: each contributor's identity (inline, or
+ * a contributor information record), their contribution details (an inline
+ * role, or a contribution record) and their weight as a share of the total.
+ */
+import {View} from 'react-native'
+
+import {atoms as a, useTheme} from '#/alf'
+import {Avatar} from '#/components/Avatar'
+import {Link} from '#/components/Link'
+import {Text} from '#/components/Typography'
+import {PeriodText} from '#/hypercert/Period'
+import {fieldName} from '#/lexicon'
+import {accountHref, isDid, isStrongRef, recordHref} from '#/lib/at'
+import {percent, shares} from '#/lib/format'
+import {type Store, useStore} from '#/state/store'
+
+type V = Record<string, any>
+
+export type ResolvedContributor = {
+  name: string
+  secondary?: string
+  image?: unknown
+  href?: string
+  seed: string
+  role?: string
+  roleDescription?: string
+  period?: {startDate?: string; endDate?: string}
+  weight?: string
+  share: number
+}
+
+export function resolveContributors(contributors: V[] | undefined, store: Store): ResolvedContributor[] {
+  const list = contributors ?? []
+  const s = shares(list.map(c => c.contributionWeight))
+  return list.map((c, i) => {
+    const id = c.contributorIdentity as V | undefined
+    let name = 'Contributor'
+    let secondary: string | undefined
+    let image: unknown
+    let href: string | undefined
+    let seed = String(i)
+    if (id && isStrongRef(id)) {
+      const info = store.get(id.uri)?.value
+      const identifier = info?.identifier as string | undefined
+      name = info?.displayName ?? identifier ?? 'Contributor'
+      image = info?.image ?? (identifier && isDid(identifier) ? store.profile(identifier)?.value.avatar : undefined)
+      secondary = identifier && isDid(identifier) ? `@${store.handle(identifier)}` : identifier
+      href = recordHref(id.uri)
+      seed = identifier ?? id.uri
+    } else if (id && typeof id.identity === 'string') {
+      seed = id.identity
+      if (isDid(id.identity)) {
+        name = store.displayName(id.identity)
+        secondary = `@${store.handle(id.identity)}`
+        image = store.profile(id.identity)?.value.avatar
+        href = accountHref(id.identity)
+      } else {
+        name = id.identity
+      }
+    }
+    const d = c.contributionDetails as V | undefined
+    let role: string | undefined
+    let roleDescription: string | undefined
+    let period: ResolvedContributor['period']
+    if (d && isStrongRef(d)) {
+      const rec = store.get(d.uri)?.value
+      role = rec?.role
+      roleDescription = rec?.contributionDescription
+      if (rec?.startDate || rec?.endDate) period = {startDate: rec.startDate, endDate: rec.endDate}
+    } else if (d && typeof d.role === 'string') {
+      role = d.role
+    }
+    return {name, secondary, image, href, seed, role, roleDescription, period, weight: c.contributionWeight, share: s[i]}
+  })
+}
+
+export function ContributorList({contributors}: {contributors: V[] | undefined}) {
+  const t = useTheme()
+  const store = useStore()
+  const list = resolveContributors(contributors, store)
+  const weighted = list.some(c => c.weight)
+  return (
+    <View style={[a.gap_lg]}>
+      {list.map((c, i) => {
+        const body = (
+          <View style={[a.flex_row, a.gap_md, a.align_start]}>
+            <Avatar image={c.image} size={40} seed={c.seed} name={c.name} />
+            <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
+              <View style={[a.flex_row, a.align_baseline, a.gap_xs, a.flex_wrap]}>
+                <Text style={[a.text_md, a.font_semi_bold]} numberOfLines={1}>
+                  {c.name}
+                </Text>
+                {c.secondary ? (
+                  <Text style={[a.text_sm, t.atoms.text_contrast_medium, a.flex_shrink]} numberOfLines={1}>
+                    {c.secondary}
+                  </Text>
+                ) : null}
+              </View>
+              {c.role ? <Text style={[a.text_sm, a.font_medium, t.atoms.text_contrast_high]}>{c.role}</Text> : null}
+              {c.roleDescription ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{c.roleDescription}</Text> : null}
+              {c.period ? <PeriodText {...c.period} /> : null}
+              {weighted && (
+                <View style={[a.flex_row, a.align_center, a.gap_sm, a.pt_2xs]}>
+                  <View style={[a.flex_1, a.rounded_full, a.overflow_hidden, {height: 6, backgroundColor: t.palette.contrast_50}]}>
+                    <View style={[a.rounded_full, {height: 6, width: `${c.share * 100}%`, backgroundColor: t.palette.primary_500}]} />
+                  </View>
+                  <Text style={[a.text_xs, a.font_medium, {fontVariant: ['tabular-nums'], minWidth: 44, textAlign: 'right'}]}>
+                    {c.weight ? percent(c.share) : '—'}
+                  </Text>
+                </View>
+              )}
+              {weighted && c.weight ? (
+                <Text style={[a.text_2xs, t.atoms.text_contrast_low]}>
+                  {fieldName('contributionWeight')} {c.weight}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        )
+        return c.href ? (
+          <Link key={i} to={c.href} label={c.name} style={[a.rounded_md]}>
+            {body}
+          </Link>
+        ) : (
+          <View key={i}>{body}</View>
+        )
+      })}
+    </View>
+  )
+}
+
+/** Overlapping avatars, for list items. */
+export function AvatarStack({contributors, size = 20}: {contributors: V[] | undefined; size?: number}) {
+  const t = useTheme()
+  const store = useStore()
+  const list = resolveContributors(contributors, store).slice(0, 4)
+  return (
+    <View style={[a.flex_row]}>
+      {list.map((c, i) => (
+        <View key={i} style={[a.rounded_full, {marginLeft: i ? -size / 3 : 0, borderWidth: 1.5, borderColor: t.atoms.bg.backgroundColor}]}>
+          <Avatar image={c.image} size={size} seed={c.seed} name={c.name} />
+        </View>
+      ))}
+    </View>
+  )
+}

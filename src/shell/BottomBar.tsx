@@ -1,0 +1,64 @@
+/**
+ * The phone tab bar, after Bluesky's `src/view/shell/bottom-bar/` (MIT, see
+ * NOTICE.md): five icon buttons on a hairline-topped bar, above the safe area.
+ */
+import {View} from 'react-native'
+import {useSafeAreaInsets} from 'react-native-safe-area-context'
+import {usePathname} from 'expo-router'
+
+import {atoms as a, tokens, useTheme} from '#/alf'
+import {Avatar} from '#/components/Avatar'
+import {Link} from '#/components/Link'
+import {BOTTOM_BAR_KEYS, navItems} from '#/shell/nav'
+import {useShell} from '#/shell/context'
+import {useStore} from '#/state/store'
+
+export function BottomBar() {
+  const t = useTheme()
+  const store = useStore()
+  const path = usePathname()
+  const {bottom} = useSafeAreaInsets()
+  const {setFooterHeight} = useShell()
+  const items = navItems(store.viewer).filter(i => BOTTOM_BAR_KEYS.includes(i.key))
+  return (
+    <View
+      role="navigation"
+      onLayout={e => setFooterHeight(e.nativeEvent.layout.height)}
+      style={[
+        a.absolute,
+        a.bottom_0,
+        a.left_0,
+        a.right_0,
+        a.flex_row,
+        a.border_t,
+        t.atoms.bg,
+        t.atoms.border_contrast_low,
+        {paddingLeft: tokens.space.sm, paddingRight: tokens.space.sm, paddingBottom: Math.max(bottom, 4)},
+      ]}>
+      {items.map(item => {
+        const selected = item.match(path)
+        const Icon = item.icon
+        return (
+          <Link
+            key={item.key}
+            to={item.href}
+            label={item.label}
+            selected={selected}
+            style={[a.flex_1, a.align_center, a.justify_center, {paddingTop: 13, paddingBottom: 4, height: 54}]}>
+              {item.key === 'profile' ? (
+                <View
+                  style={[
+                    a.rounded_full,
+                    {padding: 1, borderWidth: 1.5, borderColor: selected ? t.atoms.text.color : 'transparent'},
+                  ]}>
+                  <Avatar image={store.profile(store.viewer)?.value.avatar} size={24} seed={store.viewer} name={store.displayName(store.viewer)} />
+                </View>
+              ) : (
+                <Icon width={selected ? 29 : 28} filled={selected} style={selected ? t.atoms.text : t.atoms.text_contrast_medium} />
+              )}
+          </Link>
+        )
+      })}
+    </View>
+  )
+}
