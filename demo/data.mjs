@@ -1075,5 +1075,5 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     createdAt: at('12-03', '11:30'),
   })
 
-  return {hosted: [ken]}
+  return {hosted: [ken], passwords: {[ken]: 'password'}}
 }

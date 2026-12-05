@@ -24,9 +24,10 @@ npm run web          # dev server in the browser
 npm run ios          # or android: open in Expo Go or a simulator
 ```
 
-Sign in with the handle the sign-in screen lists. The demo PDS accepts any
-password. Records you write are kept on the device; Settings can download
-them or discard them.
+Sign in as `@kenhenderson.test` with the password `password`; the sign-in
+screen shows both. Passwords are set in `demo/data.mjs` and kept in
+`src/demo/pds.json`. Records you write are kept on the device; Settings can
+download them or discard them.
 
 ```sh
 npm run check        # types
