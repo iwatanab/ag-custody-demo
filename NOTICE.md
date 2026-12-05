@@ -56,6 +56,19 @@ Lucide Contributors (and, for icons derived from Feather, Cole Bemis).
 [`@hypercerts-org/lexicon`](https://www.npmjs.com/package/@hypercerts-org/lexicon)
 2.1.0, dual-licensed MIT and Apache-2.0.
 
+## Demo pictures
+
+`demo/images/source/`: two photographs supplied by the project's owner for
+the demo, a portrait and a cornfield, with their metadata removed. Ken
+Henderson's avatar and banner (`demo/images/kenhenderson-*.jpg`) are crops of
+them; the portrait's crop leaves out a brand print on the shirt.
+
+The organizations' marks, logos and banners (`demo/images/*.png`) are drawn
+for this repository by `demo/images.py`. Their wordmarks are set as outlines
+in Fira Sans, Poppins and Crimson Text (SIL Open Font License 1.1) and TeX
+Gyre Schola, Bonum and Heros (GUST Font License). The fonts themselves are
+not in this repository.
+
 ## Map imagery
 
 Map imagery is requested at run time from the U.S. Geological Survey's National Map (USGSImageryOnly), and is credited on every map as "USGS The National Map: Orthoimagery". No imagery is stored in this repository.

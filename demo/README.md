@@ -1,7 +1,7 @@
 # Demo data
 
 `data.mjs` is the demo data set: one year (2026) of records about one farm,
-built by `scripts/build-demo.mjs` into `src/demo/` (146 records, 8 repos).
+built by `scripts/build-demo.mjs` into `src/demo/` (147 records, 8 repos).
 This folder is the only place the subject matter lives; the app's code may
 not use its words (see CLAUDE.md, "Vocabulary policy").
 
@@ -44,3 +44,50 @@ reason), badge responses, follows.
 
 Numbers (yields, rates, soil carbon, payments) are plausible but made up.
 Coordinates sit on a section grid and are not anyone's land.
+
+## Pictures
+
+`python3 demo/images.py` draws `images/`, and `npm run demo:build` stores
+each picture as a blob under the CID of its bytes. The script needs
+matplotlib, numpy and Pillow, and the fonts named in its docstring.
+
+Ken's avatar and banner are crops of two photographs supplied for the demo
+(`images/source/`, with their metadata removed): his face, cropped above a
+brand print on his shirt, and a cornfield at 3:1. Maya Ortiz keeps a
+generated avatar.
+
+Each organization has three pictures, as the lexicons ask: its brandmark
+(the symbol alone) as its profile avatar, its full logo (the symbol with its
+name) in its organization record's `logo`, and a banner. Each mark comes from
+a piece of invented history, told in the record's `longDescription` and in
+the function that draws it:
+
+| Organization | Founded | Mark | Story |
+| --- | --- | --- | --- |
+| Parcelmark Clearinghouse | 2019 | a pinwheel floor: four tiles round a small square | the lobby floor of its first office, the old land office. Every inch belongs to one tile, as every acre of every season belongs to one claim |
+| Loamline Analytics | 2015 | three sight lines and the small triangle they leave | the founder's plane table. Three sightings never meet in a point; the true position lies in the "triangle of error", and every estimate is reported with its triangle |
+| Halvard Assurance | 2009 | a tuning fork set in a standing stone | the founder's father, a piano tuner, checked every string against one fork. Halvard means guardian of the rock |
+| Loess & Lime Soil Laboratory | 1962 | an italic ampersand that still shows its E and t | two laboratories, physical and chemical, in one building under a loess bluff, signing joint reports with an ampersand |
+| Willowbend Conservation District | 1938 | a green shield crossed by a wavy band, with a rose thread | the seal the county librarian drew: in heraldry a wavy bend is a river, so a river's bend on green land |
+| Cardinal Valley Grain Cooperative | 1921 | a hinge of two leaves opening from one pin | cardinal comes from the Latin cardo, a hinge: the elevator on the valley floor was the hinge between the farms of both slopes and the railroad |
+
+Colour. Each organization has one dominant hue, spread round the wheel from
+the others', and one accent opposite it on the painter's red–yellow–blue
+wheel: its complement, or a hue beside the complement (split complement).
+
+| Organization | Mark | Accent | Harmony |
+| --- | --- | --- | --- |
+| Parcelmark | indigo | vermilion | complements (blue, orange) |
+| Loamline | deep teal | orange | complements (blue-green, red-orange) |
+| Halvard | plum | chartreuse | complements (red-violet, yellow-green) |
+| Loess & Lime | ochre | navy | complements (yellow-orange, blue-violet) |
+| Willowbend | willow green | rose | complements (green, red) |
+| Cardinal Valley | two cardinal reds | teal | split complement (red, blue-green) |
+
+Backgrounds are pale tints of the dominant hue with a tenth of the mark's
+saturation (chroma about 0.01 in OKLCH, against 0.08 to 0.2 for the marks),
+so the mark carries the colour. Banners are soft gradients of the same hues,
+light and low in saturation, with a faint echo of the story: the floor's
+tiles, the sight lines, a struck fork's rings, the bluff's layers, wavy
+bends, the valley's contours. Every mark stays inside a circle four fifths
+of the image's width across, so a circular crop never cuts it.

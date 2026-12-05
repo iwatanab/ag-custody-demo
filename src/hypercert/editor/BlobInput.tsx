@@ -6,7 +6,7 @@
 import {View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
-import {BlobImage, imageOf} from '#/components/BlobImage'
+import {BlobImage, imageOf, thumbnailSize} from '#/components/BlobImage'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {Close, Upload} from '#/components/icons'
 import {Text} from '#/components/Typography'
@@ -64,7 +64,7 @@ export function BlobInput({label, accept, maxSize, value, onChange}: {label: str
     <View style={[a.gap_sm]}>
       {blob?.ref?.$link ? (
         <View style={[a.flex_row, a.align_center, a.gap_md, a.p_sm, a.rounded_md, a.border, t.atoms.border_contrast_low]}>
-          {img ? <BlobImage image={img} style={[a.rounded_sm, {width: 56, height: 56}]} accessibilityLabel={label} /> : null}
+          {img ? <BlobImage image={img} style={[a.rounded_sm, thumbnailSize(img, 56, 1)]} accessibilityLabel={label} /> : null}
           <View style={[a.flex_1, a.gap_2xs]}>
             <Text style={[a.text_sm, a.font_medium]}>{blob.mimeType}</Text>
             <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{formatNumber(String(blob.size))} bytes</Text>

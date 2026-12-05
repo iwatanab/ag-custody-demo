@@ -9,3 +9,4 @@ expo-env.d.ts
 dist-native/
 shots/
 web-build/
+__pycache__/

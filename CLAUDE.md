@@ -38,6 +38,10 @@ subject; the app must never take it on.
 - Demo data lives in `demo/data.mjs`. `scripts/build-demo.mjs` is the engine
   that turns it into `src/demo/*` and holds no subject matter. Run
   `npm run demo:build`; never edit `src/demo/*` by hand.
+- Profile pictures and logos are drawn by `python3 demo/images.py` into
+  `demo/images/` (see `demo/README.md`); the build reads them as blobs. An
+  organization's avatar is its brandmark, its organization record's `logo`
+  the full logo.
 - Demo accounts and organizations are invented. Handles end in `.test`; URLs
   use `.example` domains. No real organization's name appears in the data.
 - Every demo record must validate against its lexicon, and every strong
@@ -99,4 +103,4 @@ subject; the app must never take it on.
   and device storage.
 - `src/lib`: pure functions with tests (repo index and undo, timeline and
   notification grouping, editor helpers and memory, formatting, series,
-  treemap, search, navigation, scopes, maps).
+  treemap, search, navigation, scopes, maps, image thumbnails).

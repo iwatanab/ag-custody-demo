@@ -16,17 +16,16 @@ import {createHash} from 'node:crypto'
 
 const CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84'
 
-// Four-tone palettes for the generated images.
+// Four-tone palettes for the images the build generates (record images and
+// icons). Profile pictures and logos are drawn by demo/images.py.
 const SOIL = ['#F4EEE6', '#D9C3A5', '#8C6A43', '#4A3520']
 const LEAF = ['#EDF6E4', '#A9D58B', '#4E8F2C', '#24461A']
 const STRAW = ['#FBF4DC', '#EBD28A', '#C79A2E', '#6E5212']
-const SKY = ['#E8F2FB', '#9CC6EC', '#2F7BC0', '#173E62']
 const RUST = ['#FBEAE2', '#EFA889', '#C0532A', '#5E2512']
 const SLATE = ['#F1F3F6', '#C6CFDB', '#5D6C82', '#252F3D']
 const PLUM = ['#F4ECF7', '#CDA9DC', '#7E4A99', '#3D2049']
-const TEAL = ['#E4F4F2', '#93D2CB', '#1F8A80', '#0E4440']
 
-export default function data({actor, put, sref, didObj, text, link, image, smallImage, largeImage, earlier}) {
+export default function data({actor, put, sref, didObj, text, link, image, smallImage, largeImage, smallFile, largeFile, earlier}) {
   // ------------------------------------------------------------- accounts
   const ken = actor('ken', 'kenhenderson.test')
   const clearing = actor('clearing', 'parcelmark.test')
@@ -45,6 +44,13 @@ export default function data({actor, put, sref, didObj, text, link, image, small
   const score = (value, min = '0', max = '100') => ({min, max, value})
   const profile = (repo, v) => put(repo, 'app.certified.actor.profile', v, {rkey: 'self'})
   const organization = (repo, v) => put(repo, 'app.certified.actor.organization', {langs: ['en'], visibility: 'public', ...v}, {rkey: 'self'})
+  // Pictures drawn by demo/images.py: an organization's brandmark is its
+  // avatar, its full logo goes in its organization record, and its banner is a
+  // gradient in the same colours. Ken's are cropped from two photographs.
+  const avatarOf = name => smallFile(`images/${name}-mark.png`)
+  const bannerOf = name => largeFile(`images/${name}-banner.png`)
+  const logoOf = name => smallFile(`images/${name}-logo.png`)
+  const founded = date => `${date}T00:00:00.000Z`
 
   // -------------------------------------------------------------- profiles
   profile(ken, {
@@ -53,8 +59,8 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       'Fourth-generation corn and soybean farmer. Field boundaries, machine data and everything others record about my fields, kept in my own repo.',
     pronouns: 'he/him',
     langs: ['en'],
-    avatar: smallImage('horizon', STRAW, 160, 160),
-    banner: largeImage('stripes', LEAF, 900, 300),
+    avatar: smallFile('images/kenhenderson-avatar.jpg'),
+    banner: largeFile('images/kenhenderson-banner.jpg'),
     createdAt: at('01-05', '07:30'),
   })
   profile(clearing, {
@@ -62,7 +68,8 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     description: 'Checks that each field and season is claimed once, across every program and registry.',
     langs: ['en'],
     website: 'https://parcelmark.example',
-    avatar: smallImage('blocks', SLATE, 160, 160),
+    avatar: avatarOf('parcelmark'),
+    banner: bannerOf('parcelmark'),
     createdAt: at('01-03'),
   })
   organization(clearing, {
@@ -70,8 +77,11 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     organizationType: ['company'],
     publicEmail: 'sources@parcelmark.example',
     urls: [{url: 'https://parcelmark.example/rulebook', label: 'Rulebook'}],
+    foundedDate: founded('2019-03-04'),
+    logo: logoOf('parcelmark'),
     longDescription: text(
-      'A clearinghouse for environmental claims on farmland. Members submit a boundary and a period; the clearinghouse checks it against every other registered source and registry, then monitors it until the claim expires.',
+      'A clearinghouse for environmental claims on farmland. Members submit a boundary and a period; the clearinghouse checks it against every other registered source and registry, then monitors it until the claim expires.\n\n' +
+        'Our first office was the old county land office, whose lobby floor is laid in a pinwheel: four long tiles turning around one small square, wall to wall. Every inch of that floor belongs to exactly one tile, with no gaps and no overlaps, and that became our rule for claims: every acre of every season belongs to exactly one claim. Our mark is one turn of the floor. The small square is the parcel being cleared.',
     ),
     createdAt: at('01-03', '09:05'),
   })
@@ -80,14 +90,20 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     description: 'Quantifies practice outcomes from field records, machine data, soil samples and imagery.',
     langs: ['en'],
     website: 'https://loamline.example',
-    avatar: smallImage('waves', TEAL, 160, 160),
-    banner: largeImage('waves', TEAL, 900, 300),
+    avatar: avatarOf('loamline'),
+    banner: bannerOf('loamline'),
     createdAt: at('01-09'),
   })
   organization(quant, {
     legalName: 'Loamline Analytics LLC',
     organizationType: ['company'],
     urls: [{url: 'https://loamline.example/methods', label: 'Methods'}],
+    foundedDate: founded('2015-09-14'),
+    logo: logoOf('loamline'),
+    longDescription: text(
+      'Loamline quantifies what changed in a field, and how sure anyone can be of it.\n\n' +
+        'Our founder, Ines Vahl, was a land surveyor before she studied soil. She learned to fix a position on her grandmother’s plane table: sight three known points, rule three lines, and see where they cross. Real lines never meet in one point. They leave a small triangle, the triangle of error, and the true position lies inside it. We report every estimate with the triangle it falls in, and our mark is the three sight lines and the triangle they leave.',
+    ),
     createdAt: at('01-09', '09:05'),
   })
   profile(verifier, {
@@ -95,32 +111,58 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     description: 'Independent validation and verification of field-level claims.',
     langs: ['en'],
     website: 'https://halvard.example',
-    avatar: smallImage('rings', SLATE, 160, 160),
+    avatar: avatarOf('halvard'),
+    banner: bannerOf('halvard'),
     createdAt: at('01-14'),
   })
   organization(verifier, {
     legalName: 'Halvard Assurance Partners',
     organizationType: ['company'],
+    foundedDate: founded('2009-05-11'),
+    logo: logoOf('halvard'),
+    longDescription: text(
+      'Siri Lund founded the firm and named it for her father, Halvard, a piano tuner. She grew up watching him check every string against one tuning fork: a reference that does not drift, and does not care whose piano it is held to. Verification should work the same way.\n\n' +
+        'Our mark is his fork set in a standing stone. Halvard means guardian of the rock, and a reference has to stay put.',
+    ),
     createdAt: at('01-14', '09:05'),
   })
   profile(lab, {
     displayName: 'Loess & Lime Soil Laboratory',
     description: 'Soil testing: organic carbon by dry combustion, bulk density, pH and nutrients.',
     langs: ['en'],
-    avatar: smallImage('dots', SOIL, 160, 160),
+    avatar: avatarOf('loessandlime'),
+    banner: bannerOf('loessandlime'),
     createdAt: at('02-02'),
+  })
+  organization(lab, {
+    legalName: 'Loess & Lime Soil Laboratory, Inc.',
+    organizationType: ['company'],
+    foundedDate: founded('1962-04-02'),
+    logo: logoOf('loessandlime'),
+    longDescription: text(
+      'Two laboratories in one building at the foot of a loess bluff: a geologist’s on the ground floor, measuring the soil’s grains and how tightly they pack, and a chemist’s upstairs, measuring its lime, carbon and pH.\n\n' +
+        'Their first joint report was signed with an ampersand drawn where the two signatures met, and every report since has been signed the same way. Our mark is that ampersand, in the old italic form that still shows its letters: E and t, et, and.',
+    ),
+    createdAt: at('02-02', '09:05'),
   })
   profile(district, {
     displayName: 'Willowbend Conservation District',
     description: 'Cost-share for conservation practices in the county.',
     langs: ['en'],
     website: 'https://willowbend.example',
-    avatar: smallImage('arcs', LEAF, 160, 160),
+    avatar: avatarOf('willowbend'),
+    banner: bannerOf('willowbend'),
     createdAt: at('01-20'),
   })
   organization(district, {
     legalName: 'Willowbend Conservation District',
     organizationType: ['government'],
+    foundedDate: founded('1938-06-20'),
+    logo: logoOf('willowbend'),
+    longDescription: text(
+      'When the district was chartered, its first supervisors asked the county librarian, who knew heraldry, to draw it a seal. She drew a green shield crossed by a wavy silver band. In heraldry a diagonal band is called a bend, and a wavy one is a river: a river’s bend on green land, Willowbend.\n\n' +
+        'We still use her shield, with the river’s current running down the middle of the band.',
+    ),
     createdAt: at('01-20', '09:05'),
   })
   profile(coop, {
@@ -128,13 +170,19 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     description: 'Member-owned elevator. Pays a premium for lower-carbon-intensity corn.',
     langs: ['en'],
     website: 'https://cardinalvalley.example',
-    avatar: smallImage('bands', RUST, 160, 160),
-    banner: largeImage('bands', RUST, 900, 300),
+    avatar: avatarOf('cardinalvalley'),
+    banner: bannerOf('cardinalvalley'),
     createdAt: at('01-12'),
   })
   organization(coop, {
     legalName: 'Cardinal Valley Grain Cooperative',
     organizationType: ['cooperative'],
+    foundedDate: founded('1921-02-15'),
+    logo: logoOf('cardinalvalley'),
+    longDescription: text(
+      'A member-owned elevator, founded by the farms on both slopes of the valley. Our first secretary, a Latin teacher, chose the name: cardinal comes from cardo, a hinge. The elevator on the valley floor was the hinge on which the farms of both slopes turned toward the railroad.\n\n' +
+        'Our mark is that hinge: two leaves, the valley’s two slopes, opening from one pin on the valley floor.',
+    ),
     createdAt: at('01-12', '09:05'),
   })
   profile(advisor, {

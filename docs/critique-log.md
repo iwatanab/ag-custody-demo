@@ -3,6 +3,24 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 5: profile pictures and logos (December 2026)
+
+Ken's photographs and the organizations' brandmarks, logos and banners
+replaced the generated profile pictures; each organization record now holds
+its full logo, its founding date and its story.
+
+Automated: 540 screens at four widths and three themes, 0 failures. Smoke: 37 of 37 steps, no page or console
+errors. Tasks: 13 of 13 within budget. iOS and Android bundles compile and
+carry the JPEG pictures.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Organization record, Properties | The logo's thumbnail was a fixed 96 by 64 crop, which cut the 3:1 logo down to its middle: half a name and no mark. | 1 | should fix | Thumbnails keep the image's own shape, from 1:2 to 3:1 (`thumbnailRatio`, tested). |
+| Record editor, image properties | The same crop at 56 px square. | 1 | should fix | The same rule, 56 px tall. |
+| Avatars | Checked at 24, 42 and 90 px in light, dim and dark: every brandmark stays clear of the circular crop. | 7 | note | Marks keep within a circle four fifths of the image across. |
+| Profiles, dim and dark | The organizations' light banners are bright against dark screens. | 6 | note | Banners are record content (`RECORD_CONTENT`) and look the same in every theme, as photographs do; theirs are light and low in saturation by design. |
+| Banners | Random dither kept the soft gradients from banding but made each banner about 480 KB; as JPEG they banded. | 7 | note | A 4 by 4 ordered dither: no banding, 136 to 214 KB each. |
+
 ## Round 4: bug sweep before merging (December 2026)
 
 A new smoke test (`scripts/smoke.py`) did every kind of write and its undo

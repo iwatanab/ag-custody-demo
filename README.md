@@ -117,8 +117,10 @@ records a clearinghouse, a quantification provider, a verification body, a
 soil laboratory, a conservation district, a grain cooperative and a crop
 advisor wrote about them. All are invented; [`demo/README.md`](demo/README.md)
 says what they model. `scripts/build-demo.mjs` builds them into `src/demo/`
-(`npm run demo:build`); the tests check that every record validates and that
-every strong reference carries its target's CID.
+(`npm run demo:build`); the tests check that every record validates, that
+every strong reference carries its target's CID, and that every blob is
+bundled under the CID of its bytes. Profile pictures and the organizations'
+logos are drawn by `python3 demo/images.py`.
 
 ## Layout
 

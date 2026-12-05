@@ -8,6 +8,7 @@ import {RECORD_CONTENT} from '#/alf/tones'
 import {Image, type ImageStyle, type StyleProp} from 'react-native'
 
 import {blobs} from '#/demo/blobs'
+import {thumbnailRatio} from '#/lib/images'
 
 /** Blobs uploaded on this device, by CID, as data URIs. */
 export const localBlobs = new Map<string, {uri: string; width?: number; height?: number}>()
@@ -27,6 +28,9 @@ export function imageOf(v: unknown): ImageRef | undefined {
 }
 
 export const blobDimensions = (img: ImageRef) => (img.kind === 'blob' ? (blobs[img.cid] ?? localBlobs.get(img.cid)) : undefined)
+
+/** A thumbnail `height` tall in the image's own shape (see `thumbnailRatio`). */
+export const thumbnailSize = (img: ImageRef, height: number, fallback = 1.5) => ({width: Math.round(height * thumbnailRatio(blobDimensions(img), fallback)), height})
 
 export function BlobImage({image, style, accessibilityLabel}: {image: ImageRef; style?: StyleProp<ImageStyle>; accessibilityLabel?: string}) {
   const local = image.kind === 'blob' ? localBlobs.get(image.cid) : undefined
