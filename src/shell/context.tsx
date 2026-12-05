@@ -1,11 +1,10 @@
 import {createContext, type ReactNode, useContext, useEffect, useMemo, useState} from 'react'
 
-import {type ThemeName} from '#/alf'
 import {IS_WEB} from '#/env'
+import {type ColorMode, type DarkTheme, DEFAULT_COLOR_MODE, DEFAULT_DARK_THEME} from '#/lib/appearance'
 import {read, readNow, write} from '#/state/storage'
 
-type ColorMode = 'system' | 'light' | 'dark'
-type DarkTheme = 'dim' | 'dark'
+export {themeFor} from '#/lib/appearance'
 
 type ShellState = {
   drawerOpen: boolean
@@ -24,9 +23,9 @@ const Ctx = createContext<ShellState>({
   setDrawerOpen: () => {},
   footerHeight: 0,
   setFooterHeight: () => {},
-  colorMode: 'system',
+  colorMode: DEFAULT_COLOR_MODE,
   setColorMode: () => {},
-  darkTheme: 'dim',
+  darkTheme: DEFAULT_DARK_THEME,
   setDarkTheme: () => {},
 })
 
@@ -46,8 +45,8 @@ function persisted<T extends string>(key: string, fallback: T): [T, (v: T) => vo
 export function ShellProvider({children}: {children: ReactNode}) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [footerHeight, setFooterHeight] = useState(0)
-  const [colorMode, setColorMode] = persisted<ColorMode>('appearance.colorMode', 'system')
-  const [darkTheme, setDarkTheme] = persisted<DarkTheme>('appearance.darkTheme', 'dim')
+  const [colorMode, setColorMode] = persisted<ColorMode>('appearance.colorMode', DEFAULT_COLOR_MODE)
+  const [darkTheme, setDarkTheme] = persisted<DarkTheme>('appearance.darkTheme', DEFAULT_DARK_THEME)
   const value = useMemo(
     () => ({drawerOpen, setDrawerOpen, footerHeight, setFooterHeight, colorMode, setColorMode, darkTheme, setDarkTheme}),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,7 +59,3 @@ export const useShell = () => useContext(Ctx)
 export const useShellLayout = () => ({footerHeight: useContext(Ctx).footerHeight})
 export const useSetDrawerOpen = () => useContext(Ctx).setDrawerOpen
 
-export function themeFor(colorMode: ColorMode, darkTheme: DarkTheme, scheme: 'light' | 'dark' | null | undefined): ThemeName {
-  const mode = colorMode === 'system' ? (scheme ?? 'light') : colorMode
-  return mode === 'dark' ? darkTheme : 'light'
-}
