@@ -17,3 +17,8 @@ export function cidForRecord(value: unknown) {
   const bytes = dagCbor.encode(toIpld(value))
   return CID.createV1(dagCbor.code, Digest.create(0x12, sha256(bytes))).toString()
 }
+
+/** The CID of a blob: SHA-256 over its bytes, with the raw codec, as a PDS computes it. */
+export function cidForBytes(bytes: Uint8Array) {
+  return CID.createV1(0x55, Digest.create(0x12, sha256(bytes))).toString()
+}

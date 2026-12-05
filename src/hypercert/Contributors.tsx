@@ -10,7 +10,7 @@ import {Avatar} from '#/components/Avatar'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {PeriodText} from '#/hypercert/Period'
-import {fieldName} from '#/lexicon'
+import {propertyName} from '#/lexicon'
 import {accountHref, isDid, isStrongRef, recordHref} from '#/lib/at'
 import {percent, shares} from '#/lib/format'
 import {type Store, useStore} from '#/state/store'
@@ -22,7 +22,7 @@ export type ResolvedContributor = {
   secondary?: string
   image?: unknown
   href?: string
-  seed: string
+  colorKey: string
   role?: string
   roleDescription?: string
   period?: {startDate?: string; endDate?: string}
@@ -39,7 +39,7 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
     let secondary: string | undefined
     let image: unknown
     let href: string | undefined
-    let seed = String(i)
+    let colorKey = String(i)
     if (id && isStrongRef(id)) {
       const info = store.get(id.uri)?.value
       const identifier = info?.identifier as string | undefined
@@ -47,9 +47,9 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
       image = info?.image ?? (identifier && isDid(identifier) ? store.profile(identifier)?.value.avatar : undefined)
       secondary = identifier && isDid(identifier) ? `@${store.handle(identifier)}` : identifier
       href = recordHref(id.uri)
-      seed = identifier ?? id.uri
+      colorKey = identifier ?? id.uri
     } else if (id && typeof id.identity === 'string') {
-      seed = id.identity
+      colorKey = id.identity
       if (isDid(id.identity)) {
         name = store.displayName(id.identity)
         secondary = `@${store.handle(id.identity)}`
@@ -71,7 +71,7 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
     } else if (d && typeof d.role === 'string') {
       role = d.role
     }
-    return {name, secondary, image, href, seed, role, roleDescription, period, weight: c.contributionWeight, share: s[i]}
+    return {name, secondary, image, href, colorKey, role, roleDescription, period, weight: c.contributionWeight, share: s[i]}
   })
 }
 
@@ -94,7 +94,7 @@ export function ContributorList({contributors}: {contributors: V[] | undefined})
       {list.map((c, i) => {
         const body = (
           <View style={[a.flex_row, a.gap_md, a.align_start]}>
-            <Avatar image={c.image} size={40} seed={c.seed} name={c.name} />
+            <Avatar image={c.image} size={40} colorKey={c.colorKey} name={c.name} />
             <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
               <View style={[a.flex_row, a.align_baseline, a.gap_xs, a.flex_wrap]}>
                 <Text style={[a.text_md, a.font_semi_bold]} numberOfLines={1}>
@@ -120,8 +120,8 @@ export function ContributorList({contributors}: {contributors: V[] | undefined})
                 </View>
               )}
               {c.weight ? (
-                <Text style={[a.text_2xs, t.atoms.text_contrast_low]}>
-                  {fieldName('contributionWeight')} {c.weight}
+                <Text style={[a.text_2xs, t.atoms.text_contrast_medium]}>
+                  {propertyName('contributionWeight')} {c.weight}
                 </Text>
               ) : null}
             </View>
@@ -148,7 +148,7 @@ export function AvatarStack({contributors, size = 20}: {contributors: V[] | unde
     <View style={[a.flex_row]}>
       {list.map((c, i) => (
         <View key={i} style={[a.rounded_full, {marginLeft: i ? -size / 3 : 0, borderWidth: 1.5, borderColor: t.atoms.bg.backgroundColor}]}>
-          <Avatar image={c.image} size={size} seed={c.seed} name={c.name} />
+          <Avatar image={c.image} size={size} colorKey={c.colorKey} name={c.name} />
         </View>
       ))}
     </View>

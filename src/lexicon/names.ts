@@ -121,7 +121,7 @@ const ACRONYMS = new Set(['uri', 'url', 'cid', 'did', 'evm', 'srs', 'lp', 'id', 
  * A property name as a label: the same words in sentence case, e.g.
  * `shortDescription` becomes "Short description" and `methodURI` "Method URI".
  */
-export function fieldName(property: string) {
+export function propertyName(property: string) {
   const words = property
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')

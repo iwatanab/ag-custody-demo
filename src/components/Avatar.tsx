@@ -17,9 +17,9 @@ export function avatarRadius(shape: AvatarShape, size: number) {
 }
 
 /** A deterministic hue from a string, for placeholder avatars. */
-function hue(seed: string) {
+function hue(colorKey: string) {
   let h = 0
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0
+  for (let i = 0; i < colorKey.length; i++) h = (h * 31 + colorKey.charCodeAt(i)) >>> 0
   return h % 360
 }
 
@@ -27,7 +27,7 @@ export function Avatar({
   image,
   size,
   shape = 'account',
-  seed,
+  colorKey,
   name,
   icon: FallbackIcon,
 }: {
@@ -36,7 +36,7 @@ export function Avatar({
   size: number
   shape?: AvatarShape
   /** Picks the placeholder colour when there is no image. */
-  seed: string
+  colorKey: string
   /** The first letter is shown when there is no image and no icon. */
   name?: string
   icon?: Icon
@@ -51,7 +51,7 @@ export function Avatar({
       </View>
     )
   }
-  const h = hue(seed)
+  const h = hue(colorKey)
   const dark = t.scheme === 'dark'
   const bg = `hsl(${h}, ${dark ? 30 : 55}%, ${dark ? 26 : 90}%)`
   const fg = `hsl(${h}, ${dark ? 60 : 45}%, ${dark ? 78 : 32}%)`

@@ -14,7 +14,7 @@ import {Pill} from '#/hypercert/Pills'
 import {AccountChip, RecordChip} from '#/hypercert/RecordChip'
 import {headline, subline} from '#/hypercert/summary'
 import {ExternalUri} from '#/hypercert/Value'
-import {fieldName} from '#/lexicon'
+import {propertyName} from '#/lexicon'
 import {type AtRecord, isStrongRef} from '#/lib/at'
 import {formatDate, formatNumber} from '#/lib/format'
 import {useStore} from '#/state/store'
@@ -87,7 +87,7 @@ export function RecordBody({record}: {record: AtRecord}) {
           {v.comment ? <Muted>{v.comment}</Muted> : null}
           {v.methodType ? (
             <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-              <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{fieldName('methodType')}</Text>
+              <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{propertyName('methodType')}</Text>
               <Pill label={v.methodType} />
             </View>
           ) : null}
@@ -100,7 +100,7 @@ export function RecordBody({record}: {record: AtRecord}) {
           <Text style={[a.text_md, a.leading_snug]}>{v.summary}</Text>
           {(v.evaluators ?? []).length > 0 && (
             <View style={[a.flex_row, a.flex_wrap, a.align_center, a.gap_sm]}>
-              <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{fieldName('evaluators')}</Text>
+              <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{propertyName('evaluators')}</Text>
               {(v.evaluators as {did: string}[]).map(e => (
                 <AccountChip key={e.did} did={e.did} size={16} />
               ))}
@@ -113,7 +113,7 @@ export function RecordBody({record}: {record: AtRecord}) {
         <View style={[a.gap_xs]}>
           <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
             {v.contentType ? <Pill label={v.contentType} tone="primary" /> : null}
-            {v.capturedAt ? <Muted>{`${fieldName('capturedAt')} ${formatDate(v.capturedAt)}`}</Muted> : null}
+            {v.capturedAt ? <Muted>{`${propertyName('capturedAt')} ${formatDate(v.capturedAt)}`}</Muted> : null}
           </View>
           <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>{v.title}</Text>
           {v.shortDescription ? <Muted>{v.shortDescription}</Muted> : null}
@@ -143,12 +143,12 @@ export function RecordBody({record}: {record: AtRecord}) {
             {v.type ? <Pill label={v.type} tone="primary" /> : null}
           </View>
           <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
-            {v.from ? <Party value={v.from} /> : <Muted>{fieldName('from')} not given</Muted>}
+            {v.from ? <Party value={v.from} /> : <Muted>{propertyName('from')} not given</Muted>}
             <ArrowRight size="sm" style={t.atoms.text_contrast_medium} />
             <Party value={v.to} />
           </View>
           <Muted>
-            {[v.occurredAt ? formatDate(v.occurredAt) : undefined, v.paymentRail, v.netAmount ? `${fieldName('netAmount')} ${formatNumber(v.netAmount)} ${v.netCurrency ?? ''}` : undefined]
+            {[v.occurredAt ? formatDate(v.occurredAt) : undefined, v.paymentRail, v.netAmount ? `${propertyName('netAmount')} ${formatNumber(v.netAmount)} ${v.netCurrency ?? ''}` : undefined]
               .filter(Boolean)
               .join(' · ')}
           </Muted>
@@ -159,7 +159,7 @@ export function RecordBody({record}: {record: AtRecord}) {
       return (
         <View style={[a.gap_sm]}>
           <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-            <Avatar image={def?.icon} size={36} shape="record" seed={v.badge?.uri ?? ''} name={def?.title} />
+            <Avatar image={def?.icon} size={36} shape="record" colorKey={v.badge?.uri ?? ''} name={def?.title} />
             <View style={[a.flex_1]}>
               <Text style={[a.text_md, a.font_semi_bold]}>{def?.title ?? 'Badge'}</Text>
               {def?.badgeType ? <Muted>{def.badgeType}</Muted> : null}

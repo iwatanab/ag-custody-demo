@@ -4,7 +4,8 @@ import {atoms as a, useTheme} from '#/alf'
 import {Location as LocationIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
-import {GeometryPreview, geometryOf} from '#/hypercert/Geometry'
+import {geometryOf, locationShapes} from '#/hypercert/Geometry'
+import {MapPreview} from '#/components/Map'
 import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {ExternalUri} from '#/hypercert/Value'
@@ -37,7 +38,7 @@ export function LocationCard({value}: {value: StrongRef}) {
   const shapes = geometryOf(v.locationType, v.location)
   return (
     <Link to={recordHref(record.uri)} label={v.name ?? 'Location'} style={[a.rounded_md, a.border, t.atoms.border_contrast_low, a.overflow_hidden]} hoverStyle={t.atoms.bg_contrast_25}>
-      {shapes?.length ? <View style={[a.p_xs]}><GeometryPreview shapes={shapes} height={110} /></View> : null}
+      {shapes?.length ? <MapPreview shapes={locationShapes([record])} height={160} /> : null}
       <View style={[a.p_md, a.gap_xs]}>
         <View style={[a.flex_row, a.align_center, a.gap_xs]}>
           <LocationIcon size="sm" style={t.atoms.text_contrast_medium} />
@@ -47,8 +48,55 @@ export function LocationCard({value}: {value: StrongRef}) {
           <Pill label={v.locationType} />
         </View>
         {v.description ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{v.description}</Text> : null}
-        <LocationValue record={record} />
+        {shapes?.length ? null : <LocationValue record={record} />}
       </View>
     </Link>
+  )
+}
+
+/**
+ * Several locations together: one map with every shape that can be drawn,
+ * each labelled with its `name`, then the locations as a list.
+ */
+export function LocationsMap({values, to}: {values: StrongRef[]; to?: string}) {
+  const t = useTheme()
+  const store = useStore()
+  const records = values.map(v => store.get(v.uri))
+  const shapes = locationShapes(records.filter((r): r is AtRecord => !!r))
+  return (
+    <View style={[a.gap_sm]}>
+      {shapes.length ? <MapPreview shapes={shapes} height={260} to={to} /> : null}
+      <View>
+        {values.map((ref, i) => {
+          const r = store.get(ref.uri)
+          if (!r) return <RecordChip key={ref.uri} value={ref} />
+          const drawn = !!geometryOf(r.value.locationType, r.value.location)?.length
+          return (
+            <Link
+              key={ref.uri}
+              to={recordHref(r.uri)}
+              label={r.value.name ?? 'Location'}
+              style={[a.py_sm, a.gap_2xs, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
+              hoverStyle={t.atoms.bg_contrast_25}>
+              <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+                <LocationIcon size="sm" style={t.atoms.text_contrast_medium} />
+                <Text style={[a.text_md, a.font_semi_bold, a.flex_1]} numberOfLines={1}>
+                  {r.value.name ?? 'Location'}
+                </Text>
+                <Pill label={r.value.locationType} />
+              </View>
+              {r.value.description ? (
+                <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium, {paddingLeft: 22}]}>{r.value.description}</Text>
+              ) : null}
+              {drawn ? null : (
+                <View style={{paddingLeft: 22}}>
+                  <LocationValue record={r} />
+                </View>
+              )}
+            </Link>
+          )
+        })}
+      </View>
+    </View>
   )
 }

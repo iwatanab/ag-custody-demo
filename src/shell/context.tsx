@@ -1,7 +1,8 @@
-import {createContext, type ReactNode, useContext, useMemo, useState} from 'react'
+import {createContext, type ReactNode, useContext, useEffect, useMemo, useState} from 'react'
 
 import {type ThemeName} from '#/alf'
 import {IS_WEB} from '#/env'
+import {read, readNow, write} from '#/state/storage'
 
 type ColorMode = 'system' | 'light' | 'dark'
 type DarkTheme = 'dim' | 'dark'
@@ -29,23 +30,15 @@ const Ctx = createContext<ShellState>({
   setDarkTheme: () => {},
 })
 
-/** Appearance choices persist in the browser on web, and for the session on native. */
+/** Appearance choices persist on the device: localStorage on web, AsyncStorage on native. */
 function persisted<T extends string>(key: string, fallback: T): [T, (v: T) => void] {
-  const [v, set] = useState<T>(() => {
-    if (!IS_WEB) return fallback
-    try {
-      return (globalThis.localStorage?.getItem(key) as T | null) ?? fallback
-    } catch {
-      return fallback
-    }
-  })
+  const [v, set] = useState<T>(() => readNow<T>(key) ?? fallback)
+  useEffect(() => {
+    if (!IS_WEB) read<T>(key).then(saved => saved && set(saved))
+  }, [key])
   const save = (next: T) => {
     set(next)
-    if (IS_WEB) {
-      try {
-        globalThis.localStorage?.setItem(key, next)
-      } catch {}
-    }
+    write(key, next)
   }
   return [v, save]
 }

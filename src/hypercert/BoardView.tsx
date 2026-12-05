@@ -2,8 +2,9 @@
  * A hyperboard (`org.hyperboards.board`) drawn as the documentation describes
  * one: a treemap of the subject's contributors, sized by their weights, with
  * the board's own `config` (colours, image shape, aspect ratio) and each
- * contributor's `contributorConfigs` entry applied.
+ * contributor's `contributorConfigs` entry taken into account.
  */
+import {RECORD_CONTENT} from '#/alf/tones'
 import {useState} from 'react'
 import {type LayoutChangeEvent, View} from 'react-native'
 
@@ -39,7 +40,7 @@ export function boardTiles(board: V, store: Store): Tile[] {
   const tiles = new Map<string, Tile>()
   for (const p of parts) {
     for (const c of resolveContributors(p.contributors, store)) {
-      const key = c.seed
+      const key = c.colorKey
       const prev = tiles.get(key)
       const weight = (c.share || 1 / Math.max(p.contributors.length, 1)) * p.scale
       tiles.set(key, {key, name: c.name, image: c.image, weight: (prev?.weight ?? 0) + weight})
@@ -76,6 +77,8 @@ export function BoardPreview({board}: {board: V}) {
       onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
       accessibilityRole="image"
       accessibilityLabel={`Board of ${tiles.length} contributors`}
+      // The board record sets these colours; they are content, not theme.
+      {...RECORD_CONTENT}
       style={[a.w_full, a.rounded_md, a.overflow_hidden, a.border, {aspectRatio: ratio, borderColor: border, backgroundColor: cfg.backgroundColor ?? t.palette.contrast_25}]}>
       {bgImage && cfg.backgroundType !== 'iframe' ? (
         <View style={[a.absolute, a.inset_0, {opacity: (cfg.backgroundOpacity ?? 100) / 100}]}>
@@ -96,7 +99,7 @@ export function BoardPreview({board}: {board: V}) {
               {left: r.x, top: r.y, width: r.w, height: r.h, borderWidth: 1, borderColor: border, padding: 6},
             ]}>
             <View style={[cfg.grayscaleImages && {opacity: 0.85}]}>
-              <Avatar image={r.item.image} size={avatar} shape={cfg.imageShape === 'square' ? 'record' : 'account'} seed={r.item.key} name={r.item.name} />
+              <Avatar image={r.item.image} size={avatar} shape={cfg.imageShape === 'square' ? 'record' : 'account'} colorKey={r.item.key} name={r.item.name} />
             </View>
             {small > 70 && (
               <View style={[a.rounded_sm, a.px_xs, {backgroundColor: 'rgba(255,255,255,0.85)'}]}>

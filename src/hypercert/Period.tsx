@@ -61,7 +61,7 @@ export function PeriodBar({startDate, endDate, span, showScale}: {startDate?: st
       {showScale && years.length > 0 && (
         <View style={[a.w_full, {height: 16, marginTop: 4}]}>
           {years.map(y => (
-            <Text key={y.year} style={[a.absolute, a.text_2xs, t.atoms.text_contrast_low, {left: `${y.at * 100}%`, marginLeft: 3}]}>
+            <Text key={y.year} style={[a.absolute, a.text_2xs, t.atoms.text_contrast_medium, {left: `${y.at * 100}%`, marginLeft: 3}]}>
               {y.year}
             </Text>
           ))}

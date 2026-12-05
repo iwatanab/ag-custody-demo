@@ -15,7 +15,7 @@ import {H1, H2, Text} from '#/components/Typography'
 import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
-import {fieldName, type LexProp, lexiconDoc, recordType, SECTIONS, typeLabel, typeName} from '#/lexicon'
+import {propertyName, type LexProp, lexiconDoc, recordType, SECTIONS, typeLabel, typeName} from '#/lexicon'
 import {lexiconHref} from '#/lib/at'
 import {useStore} from '#/state/store'
 
@@ -86,7 +86,7 @@ function Constraint({children}: {children: string}) {
 }
 
 /** One property of a schema: name, type, whether required, and its description. */
-function PropertyRow({name, prop, required, base, first}: {name: string; prop: LexProp; required: boolean; base: string; first: boolean}) {
+function SchemaPropertyRow({name, prop, required, base, first}: {name: string; prop: LexProp; required: boolean; base: string; first: boolean}) {
   const t = useTheme()
   const {gtPhone} = useBreakpoints()
   const gutters = useGutters([0, 'base'])
@@ -106,7 +106,7 @@ function PropertyRow({name, prop, required, base, first}: {name: string; prop: L
         <Text mono selectable style={[a.text_sm, a.font_semi_bold]}>
           {name}
         </Text>
-        <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{fieldName(name)}</Text>
+        <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{propertyName(name)}</Text>
         {required ? (
           <View style={[a.flex_row, a.pt_2xs]}>
             <Pill label="required" tone="primary" />
@@ -142,7 +142,7 @@ function Schema({nsid}: {nsid: string}) {
   return (
     <View>
       {Object.entries(type.schema.properties).map(([k, p], i) => (
-        <PropertyRow key={k} name={k} prop={p} required={required.has(k)} base={nsid} first={i === 0} />
+        <SchemaPropertyRow key={k} name={k} prop={p} required={required.has(k)} base={nsid} first={i === 0} />
       ))}
       {others.map(([name, def]) => (
         <View key={name} style={[a.border_t, t.atoms.border_contrast_low]}>
@@ -154,7 +154,7 @@ function Schema({nsid}: {nsid: string}) {
             {def.description ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{def.description}</Text> : null}
           </View>
           {Object.entries(def.properties ?? {}).map(([k, p], i) => (
-            <PropertyRow key={k} name={k} prop={p} required={(def.required ?? []).includes(k)} base={`${nsid}#${name}`} first={i === 0} />
+            <SchemaPropertyRow key={k} name={k} prop={p} required={(def.required ?? []).includes(k)} base={`${nsid}#${name}`} first={i === 0} />
           ))}
         </View>
       ))}

@@ -1,3 +1,3 @@
-import {ActivityClaimsScreen} from '#/screens/ActivityClaims'
+import {HomeScreen} from '#/screens/Home'
 
-export default ActivityClaimsScreen
+export default HomeScreen

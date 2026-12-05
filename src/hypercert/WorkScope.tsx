@@ -8,7 +8,7 @@ import {View} from 'react-native'
 import {atoms as a, useTheme} from '#/alf'
 import {Text} from '#/components/Typography'
 import {Pill, TagPill} from '#/hypercert/Pills'
-import {fieldName} from '#/lexicon'
+import {propertyName} from '#/lexicon'
 import {type AtRecord, isStrongRef} from '#/lib/at'
 import {type Store, useStore} from '#/state/store'
 
@@ -55,9 +55,9 @@ export function WorkScopeView({workScope}: {workScope: V | undefined}) {
       </View>
       {workScope.expression ? (
         <View style={[a.gap_2xs]}>
-          <Text style={[a.text_2xs, a.font_medium, t.atoms.text_contrast_low]}>
-            {fieldName('expression')}
-            {workScope.version ? ` · ${fieldName('version').toLowerCase()} ${workScope.version}` : ''}
+          <Text style={[a.text_2xs, a.font_medium, t.atoms.text_contrast_medium]}>
+            {propertyName('expression')}
+            {workScope.version ? ` · ${propertyName('version').toLowerCase()} ${workScope.version}` : ''}
           </Text>
           <Text mono selectable style={[a.text_xs, a.leading_snug, t.atoms.text_contrast_medium]}>
             {workScope.expression}

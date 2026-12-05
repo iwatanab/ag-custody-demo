@@ -10,6 +10,7 @@ import {atoms as a, tokens, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {Link} from '#/components/Link'
 import {BOTTOM_BAR_KEYS, navItems} from '#/shell/nav'
+import {NavBadge} from '#/shell/LeftNav'
 import {useShell} from '#/shell/context'
 import {useStore} from '#/state/store'
 
@@ -19,7 +20,8 @@ export function BottomBar() {
   const path = usePathname()
   const {bottom} = useSafeAreaInsets()
   const {setFooterHeight} = useShell()
-  const items = navItems(store.viewer).filter(i => BOTTOM_BAR_KEYS.includes(i.key))
+  const all = navItems(store.viewer)
+  const items = BOTTOM_BAR_KEYS.map(k => all.find(i => i.key === k)!)
   return (
     <View
       role="navigation"
@@ -42,8 +44,9 @@ export function BottomBar() {
           <Link
             key={item.key}
             to={item.href}
-            label={item.label}
+            label={item.key === 'notifications' && store.unread ? `${item.label}, ${store.unread} new` : item.label}
             selected={selected}
+            here={path === item.href}
             style={[a.flex_1, a.align_center, a.justify_center, {paddingTop: 13, paddingBottom: 4, height: 54}]}>
               {item.key === 'profile' ? (
                 <View
@@ -51,10 +54,13 @@ export function BottomBar() {
                     a.rounded_full,
                     {padding: 1, borderWidth: 1.5, borderColor: selected ? t.atoms.text.color : 'transparent'},
                   ]}>
-                  <Avatar image={store.profile(store.viewer)?.value.avatar} size={24} seed={store.viewer} name={store.displayName(store.viewer)} />
+                  <Avatar image={store.profile(store.viewer)?.value.avatar} size={24} colorKey={store.viewer} name={store.displayName(store.viewer)} />
                 </View>
               ) : (
-                <Icon width={selected ? 29 : 28} filled={selected} style={selected ? t.atoms.text : t.atoms.text_contrast_medium} />
+                <View>
+                  <Icon width={selected ? 29 : 28} filled={selected} style={selected ? t.atoms.text : t.atoms.text_contrast_medium} />
+                  {item.key === 'notifications' && <NavBadge count={store.unread} />}
+                </View>
               )}
           </Link>
         )

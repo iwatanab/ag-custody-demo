@@ -1,0 +1,79 @@
+# Critique log
+
+Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
+fix, should fix, note.
+
+## Round 3: first principles, social patterns, structure by intent (December 2026)
+
+docs/PRINCIPLES.md and docs/UX.md were written first; this round walked each
+job in docs/UX.md with its lenses and rebuilt the structures that did not
+serve them (docs/UX.md, section 4).
+
+Automated: 540 screens at four widths and three themes, 0 failures. Tasks: 13 of 13 within budget (four new: like a
+record, acknowledge a run, unfollow and follow, find by search).
+
+| Screen | Finding | Principle / rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Home | Showed only the account's own activity claims: nothing said what other accounts did, or what they wrote about yours. | P9, P13 | must fix | A timeline (`src/lib/feed.ts`, tested): followed accounts, records about yours, your own; runs grouped, reposts headed, answers threaded. |
+| Navigation | Organised by record type, like a database browser; no Search on phones. | P9, P13 | must fix | Home, Search, Locations, Notifications, Profile on phones; Measurements and Collections beside them on wider screens; Lexicons in Settings, the drawer and the rail. |
+| Every record | A like or repost took a type choice, a form and a review: four presses or more. | P11 | must fix | Action bar under every record: one press, undone by the same press, counts beside each. |
+| Every write | Writes happened silently; deleting asked for confirmation every time. | P12 | must fix | A message for every write, with Undo (`store.checkpoint()`, `store.revert()`, tested). Deleting asks first only when other accounts' records reference the record. |
+| Profiles | One tab per record type, up to 27; no way to follow an account. | P13, P14 | must fix | Follow (or Edit profile), and three tabs: activity claims, collections, all records with type chips. |
+| Lists everywhere | An answer and what it answers were on different pages. | P7 | must fix | Answers are threaded under the record they answer in every row and card. |
+| Notifications | Answer buttons on every record about yours, including those the lexicons do not ask an answer for; six evaluations from one account were six separate answers. | P10, P14 | must fix | Buttons only where an answer is expected; runs grouped, with "Acknowledge all" and Undo; "All answered" when the inbox is empty. |
+| Record editor | Knew the schema but nothing else: no types used before, no values in use, no drafts. | P11 | should fix | Recently used types; values already in use as chips that narrow as you type (`src/lib/suggest.ts`, tested); you first among accounts; Today for dates; drafts kept and offered back. |
+| Search | Records only, one long list per type, and an empty page before typing. | P9, P13 | should fix | Accounts first, three per type until asked; without a query, recent searches, metrics, accounts to follow and ways in. |
+| Activity claim page, phone | The action bar sat under every fact of the claim, off the first screen. | P14 | should fix | Actions under the title and summary; facts follow. |
+| Timeline | Interleaved runs of two metrics by one account were not grouped. | P14 | should fix | Runs are found by account and type, then split by metric and unit. |
+| Timeline, measurement groups | A list repeated each value under the chart that shows them. | P14 | should fix | Chart and map only; the metric links to its page. |
+| Rows and cards, phone | The account name was cut before the handle ("Ken Henders… @kenhenderso…"). | 7 | should fix | The name keeps up to 72% of the line; the handle gives way first. |
+| Rows with account chips | Links inside links: invalid on the web and announced twice. | 8 | must fix | A link inside a link renders as plain content (`useInsideLink`). |
+| Tabs, chips, toggles (web) | Selected and checked states were not exposed: react-native-web 0.21 ignores `accessibilityState`. Caught by a task. | 8 | must fix | ARIA props (`aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`) everywhere. |
+| Bottom bar and left nav | Pressing the current tab stacked a second copy of the screen. | 7 | should fix | The current tab scrolls to the top, as Bluesky's does. |
+| Record editor and type list | Help text stopped at "e.g." ("…related to one or more records (e.g."). | 1 | should fix | First sentences skip abbreviations (`firstSentence`, tested). |
+| Menus | The first item was painted as focused when opened by pointer. | 8 | note | Focus shows the browser's ring, which appears for keyboard use only. |
+| Right rail on Search | A second search box beside the screen's own. | P14 | note | Hidden on the search screen. |
+| Settings | Deleting a record written only on this device kept counting as a device change. | P5 | note | Such a record leaves no trace in the device's writes. |
+
+## Round 2: maps and aggregate views (December 2026)
+
+Automated: 492 screens at four widths and three themes, 0 failures. Tasks:
+7 of 7 within budget.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Every location drawing | Shapes floated on a grid with no ground under them; several locations could not be compared. | 5a | must fix | A tile map with satellite imagery (`src/components/Map`), still inside pages, interactive on Locations. |
+| Whole app | Measurements could be read only one record at a time; no view across a collection or a repo. | 5a | must fix | Scopes (`src/lib/scope.ts`): Measurements and Locations take any record, collection or account; stats link to both. |
+| Locations | Pressing a shape did nothing: SVG press events did not reach shapes under the pan handler. | 4 | must fix | Presses are hit-tested against the shapes (`src/lib/hit.ts`, tested). |
+| Locations | Labels of nearby points were drawn over each other. | 5 | should fix | Labels are placed largest shape first; one that would overlap is left out. |
+| Measurements index | "24.81 in in all" for a unit called "in". | 5 | should fix | "24.81 in total". |
+| Metric page | A metric measured at one location showed a map with only its latest value. | 1 | should fix | The map appears when values sit at two or more locations. |
+| Measurement page, dark | The highlighted bar was a light surface. | 6 | should fix | Highlight uses the next step up, not the lightest. |
+| Tasks | "Measurements" in the bar and "…: all measurements" on the map matched the same name. | 8 | note | Distinct by exact name; both lead to the same data. |
+
+Not verified here: real imagery. The imagery host cannot be reached from
+the build environment, so screenshots use labelled stand-in tiles; tile
+addresses are checked by unit tests and by the requests the map makes.
+
+## Round 1: single-account data wallet (December 2026)
+
+Automated: 148 screens at phone and desktop, light and dark, then 222 with
+dim, then 444 at all four widths and three themes. Final run: 0 failures in
+every check.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Every screen, dark themes | React Navigation drew its default light grey (rgb 242, 242, 242) behind each screen. | 6 | must fix | The navigator takes the app's theme (`_layout.tsx`). |
+| Web, any theme | The page canvas, scrollbars and form controls followed the operating system, not the app's theme. | 6 | must fix | `public/index.html` sets the theme before load; the app keeps `html` in step. |
+| Native | Appearance choices were not saved between launches; Android ignored the system theme. | 6 | must fix | Stored with AsyncStorage; expo-system-ui added. |
+| Dim theme | White on primary_500 is 4.27:1, primary_500 text on the background 3.97:1. | 8 | must fix | `src/alf/tones.ts` picks the passing step per theme. |
+| Light theme | Positive text 4.12:1; lowest-contrast grey text 2.94:1 (DIDs, CIDs, axis years, "required"). | 8 | must fix | positive_700 in light; text never uses contrast_low. |
+| Record pages, phone | One-line links 17–23 px tall. | 8 | must fix | Links are at least 24 px; URL and NSID links take a 24 px line. |
+| Left nav | Items centred after the target-size change. | 7 | must fix | Links no longer set `justifyContent`. |
+| Notifications | Each card repeated the record's title above a body that shows it. | 5 | should fix | Body only, for types whose body says more than the headline. |
+| New record form | "Must have the property title" shown before anything was typed. | 9 | should fix | Property errors wait for an edit or a review attempt. |
+| Activity claim, locations | Six cards, each printing its GeoJSON under a drawing of it. | 5 | should fix | One map with every shape labelled by `name`, then a list. |
+| Measurement charts | Values in a ratio unit (bu/ac) were summed ("177.3 bu/ac across 3"); bars sharing one period were labelled by that period. | 1 | must fix | Ratios and shares show their range; bars sharing a period are labelled by location. |
+| Notifications | A funding receipt to the account and for its claim read "about you". | 5 | should fix | The account's records are preferred over its DID as what a record is about. |
+| New record form, phone | The header's "Review" button was cut off by the 33px header slot. | 7 | must fix | Shown from tablet width up; the form ends with "Review record". |
+| Board preview, dark themes | Flagged as a light surface. | 6 | note | It draws the board record's own `backgroundColor`: marked as record content. |

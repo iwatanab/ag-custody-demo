@@ -6,7 +6,8 @@ import {recordTitle} from '#/hypercert/title'
 import {prune, validateRecord} from '#/lexicon/validate'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
-import {buildIndex, mentions, type Store} from '#/state/store'
+import {buildIndex, mentions} from '#/lib/repo'
+import {type Store} from '#/state/store'
 
 const all = records as AtRecord[]
 const index = buildIndex(all)
@@ -92,5 +93,22 @@ describe('validateRecord', () => {
 
   it('prunes empty values before validation', () => {
     expect(prune({$type: 'x', a: '', b: [], c: {$type: 'y'}, d: 'kept'})).toEqual({$type: 'x', d: 'kept'})
+  })
+})
+
+import {revertWrites} from '#/lib/repo'
+
+describe('undo', () => {
+  const rec = (uri: string, cid: string) => ({uri, cid, value: {$type: 'x'}})
+  it('returns only the named records to the checkpoint, and drops the versions their writes kept', () => {
+    const before = {records: {'at://a/x/1': rec('at://a/x/1', 'c1')}, history: [], blobs: {}}
+    const after = {
+      records: {'at://a/x/1': null, 'at://a/x/2': rec('at://a/x/2', 'c2'), 'at://a/x/3': rec('at://a/x/3', 'c3')},
+      history: [rec('at://a/x/1', 'c1')],
+      blobs: {},
+    }
+    const undone = revertWrites(after, before, ['at://a/x/1', 'at://a/x/2'])
+    expect(undone.records).toEqual({'at://a/x/1': rec('at://a/x/1', 'c1'), 'at://a/x/3': rec('at://a/x/3', 'c3')})
+    expect(undone.history).toEqual([])
   })
 })

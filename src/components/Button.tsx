@@ -6,6 +6,7 @@ import {createContext, type ReactNode, useContext, useMemo, useState} from 'reac
 import {Pressable, type PressableProps, type StyleProp, type TextStyle, View, type ViewStyle} from 'react-native'
 
 import {atoms as a, select, useAlf, useTheme} from '#/alf'
+import {tones} from '#/alf/tones'
 import {type Icon, ICON_SIZES, type IconSize} from '#/components/icons'
 import {Text, type TextProps} from '#/components/Typography'
 
@@ -54,8 +55,8 @@ export function Button({
     const hover: StyleProp<ViewStyle>[] = []
     if (variant === 'solid') {
       if (color === 'primary') {
-        base.push({backgroundColor: isDisabled ? t.palette.primary_200 : t.palette.primary_500})
-        hover.push({backgroundColor: t.palette.primary_600})
+        base.push({backgroundColor: isDisabled ? t.palette.primary_200 : tones(t).primarySolid})
+        hover.push({backgroundColor: tones(t).primarySolidHover})
       } else if (color === 'secondary') {
         base.push(t.atoms.bg_contrast_50)
         hover.push(t.atoms.bg_contrast_100)
@@ -63,8 +64,8 @@ export function Button({
         base.push({backgroundColor: isDisabled ? t.palette.contrast_600 : t.palette.contrast_900})
         hover.push({backgroundColor: t.palette.contrast_975})
       } else if (color === 'negative') {
-        base.push({backgroundColor: isDisabled ? t.palette.negative_700 : t.palette.negative_500})
-        hover.push({backgroundColor: t.palette.negative_600})
+        base.push({backgroundColor: isDisabled ? t.palette.negative_700 : tones(t).negativeSolid})
+        hover.push({backgroundColor: tones(t).negativeSolidHover})
       } else if (color === 'primary_subtle') {
         base.push({backgroundColor: t.palette.primary_50})
         hover.push({backgroundColor: t.palette.primary_100})
@@ -112,7 +113,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{disabled: isDisabled}}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}

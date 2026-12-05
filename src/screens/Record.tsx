@@ -6,6 +6,8 @@ import {View} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
+import {History} from '#/components/icons'
+import {InlineLink} from '#/components/Link'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {ActivityClaimView} from '#/hypercert/ActivityClaimView'
@@ -19,15 +21,20 @@ export function RecordScreen() {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
-  const params = useLocalSearchParams<{repo: string; collection: string; rkey: string}>()
+  const params = useLocalSearchParams<{repo: string; collection: string; rkey: string; cid?: string}>()
   const repo = decodeURIComponent(String(params.repo))
   const collection = String(params.collection)
   const rkey = decodeURIComponent(String(params.rkey))
   const uri = `at://${repo}/${collection}/${rkey}`
-  const record = store.get(uri)
+  const current = store.get(uri)
+  const cid = params.cid ? String(params.cid) : undefined
+  // `?cid=` asks for one version: the current one, or an earlier one the
+  // repo's history keeps.
+  const record = cid ? store.version(uri, cid) : current
+  const earlier = !!record && record.cid !== current?.cid
 
   // A profile record is the account it belongs to.
-  if (record && collection === 'app.certified.actor.profile') return <AccountScreen did={repo} />
+  if (record && !earlier && collection === 'app.certified.actor.profile') return <AccountScreen did={repo} />
 
   return (
     <Layout.Screen>
@@ -40,6 +47,21 @@ export function RecordScreen() {
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content>
+        {earlier && (
+          <View style={[gutters, a.py_md, a.flex_row, a.gap_sm, a.border_b, t.atoms.border_contrast_low, t.atoms.bg_contrast_25]}>
+            <History size="md" style={t.atoms.text_contrast_medium} />
+            <Text style={[a.flex_1, a.text_sm, a.leading_snug]}>
+              {current ? 'An earlier version of this record. It has been updated since; ' : 'This record has been deleted. This is the last version; '}
+              strong references pinned to CID <Text mono style={[a.text_xs]}>{record!.cid.slice(0, 12)}…</Text> still point here.
+              {current ? (
+                <>
+                  {' '}
+                  <InlineLink to={`/at/${repo}/${collection}/${encodeURIComponent(rkey)}`}>See the current version</InlineLink>.
+                </>
+              ) : null}
+            </Text>
+          </View>
+        )}
         {!record ? (
           <View style={[gutters, a.py_2xl, a.gap_sm]}>
             <Text style={[a.text_lg, a.font_semi_bold]}>Record not found</Text>

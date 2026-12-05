@@ -6,16 +6,33 @@
     "scheme": "hypercerts",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "ios": {"supportsTablet": true, "bundleIdentifier": "org.example.hypercertsapp"},
-    "android": {"package": "org.example.hypercertsapp"},
-    "web": {"output": "single", "bundler": "metro"},
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.example.hypercertsapp",
+      "icon": "./assets/brand/icon.png"
+    },
+    "android": {
+      "package": "org.example.hypercertsapp",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#006AFF"
+      }
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/brand/favicon.png"
+    },
     "plugins": [
       "expo-router",
       [
         "expo-font",
         {
           "ios": {
-            "fonts": ["./assets/fonts/inter/InterVariable.ttf", "./assets/fonts/inter/InterVariable-Italic.ttf"]
+            "fonts": [
+              "./assets/fonts/inter/InterVariable.ttf",
+              "./assets/fonts/inter/InterVariable-Italic.ttf"
+            ]
           },
           "android": {
             "fonts": [
@@ -32,6 +49,18 @@
         }
       ]
     ],
-    "experiments": {"typedRoutes": false}
+    "experiments": {
+      "typedRoutes": false
+    },
+    "icon": "./assets/brand/icon.png",
+    "splash": {
+      "image": "./assets/brand/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF",
+      "dark": {
+        "image": "./assets/brand/splash-icon.png",
+        "backgroundColor": "#000000"
+      }
+    }
   }
 }

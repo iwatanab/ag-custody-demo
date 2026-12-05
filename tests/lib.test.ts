@@ -80,16 +80,16 @@ describe('squarify', () => {
 })
 
 describe('search', () => {
-  const value = {$type: 'x', title: 'Plant street trees', subject: {uri: 'at://did:plc:abc/x/1', cid: 'bafy'}, createdAt: '2026-01-01T00:00:00Z'}
+  const value = {$type: 'x', title: 'Alpha beta gamma', subject: {uri: 'at://did:plc:abc/x/1', cid: 'bafy'}, createdAt: '2026-01-01T00:00:00Z'}
 
   it('reads text, not identifiers or timestamps', () => {
-    expect(textOf(value)).toEqual(['Plant street trees'])
+    expect(textOf(value)).toEqual(['Alpha beta gamma'])
   })
 
   it('matches every word, in any case', () => {
-    expect(matches(value, 'street PLANT')).toBe(true)
-    expect(matches(value, 'street river')).toBe(false)
-    expect(matches(value, 'crew', 'Street Tree Crew')).toBe(true)
+    expect(matches(value, 'beta ALPHA')).toBe(true)
+    expect(matches(value, 'beta delta')).toBe(false)
+    expect(matches(value, 'omega', 'Epsilon Omega')).toBe(true)
     expect(matches(value, '   ')).toBe(false)
   })
 })
@@ -98,15 +98,15 @@ describe('measurement series', () => {
   const m = (metric: string, value: string, startDate?: string, endDate?: string) => ({
     uri: `at://did:plc:a/org.hypercerts.context.measurement/${metric}${value}`,
     cid: 'c',
-    value: {$type: 'org.hypercerts.context.measurement', metric, unit: 'trees', value, startDate, endDate},
+    value: {$type: 'org.hypercerts.context.measurement', metric, unit: 'units', value, startDate, endDate},
   })
 
   it('groups dated values of one metric and unit, in time order', () => {
     const s = seriesOf([
-      m('Planted', '9', '2025-03-01T00:00:00Z', '2025-05-15T00:00:00Z'),
-      m('Planted', '8', '2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z'),
+      m('Count', '9', '2025-03-01T00:00:00Z', '2025-05-15T00:00:00Z'),
+      m('Count', '8', '2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z'),
       m('Alive', '92', '2026-09-15T00:00:00Z'),
-      m('Planted', '7'),
+      m('Count', '7'),
     ])
     expect(s).toHaveLength(1)
     expect(s[0].points.map(p => p.value.value)).toEqual(['8', '9'])
@@ -116,5 +116,69 @@ describe('measurement series', () => {
     expect(shortPeriod('2024-10-01T00:00:00Z', '2024-12-15T00:00:00Z')).toBe('Oct–Dec 2024')
     expect(shortPeriod('2025-03-01T00:00:00Z', '2025-03-31T00:00:00Z')).toBe('Mar 2025')
     expect(shortPeriod('2024-12-01T00:00:00Z', '2025-02-01T00:00:00Z')).toBe('Dec 2024–Feb 2025')
+  })
+})
+
+import {isRatio} from '#/lib/series'
+
+describe('measurement units', () => {
+  it('tells ratios and shares, which do not add up, from counts', () => {
+    for (const u of ['bu/ac', '%', 'g/cm³', 'items per day', 't CO₂e/ac']) expect(isRatio(u)).toBe(true)
+    for (const u of ['bu', 'in', 'readings', 'USD']) expect(isRatio(u)).toBe(false)
+  })
+})
+
+import {formatRelative} from '#/lib/format'
+
+describe('relative time', () => {
+  const now = Date.parse('2026-12-05T12:00:00Z')
+  it('counts minutes, hours and days, then gives the date', () => {
+    expect(formatRelative('2026-12-05T11:59:30Z', now)).toBe('now')
+    expect(formatRelative('2026-12-05T11:55:00Z', now)).toBe('5m')
+    expect(formatRelative('2026-12-05T09:00:00Z', now)).toBe('3h')
+    expect(formatRelative('2026-12-03T12:00:00Z', now)).toBe('2d')
+    expect(formatRelative('2026-11-20T12:00:00Z', now)).toBe('20 Nov')
+    expect(formatRelative('2025-11-20T12:00:00Z', now)).toBe('20 Nov 2025')
+    expect(formatRelative('2027-01-01T00:00:00Z', now)).toBe('1 Jan 2027')
+  })
+})
+
+import records from '../src/demo/records.json'
+import {matching, recentTypes, valuesInUse} from '#/lib/suggest'
+import {type AtRecord} from '#/lib/at'
+
+describe('editor memory', () => {
+  const all = records as AtRecord[]
+  it('suggests the values a property already holds, most used first, and none for free text', () => {
+    const units = valuesInUse(all, 'org.hypercerts.context.measurement', 'unit')
+    expect(units.length).toBeGreaterThan(1)
+    const count = (u: string) => all.filter(r => r.value.unit === u).length
+    expect(count(units[0])).toBeGreaterThanOrEqual(count(units[units.length - 1]))
+    expect(valuesInUse(all, 'org.hypercerts.claim.activity', 'title')).toEqual([])
+    expect(valuesInUse(all, 'org.hypercerts.context.measurement', 'value')).toEqual([])
+  })
+  it('narrows suggestions to what has been typed', () => {
+    expect(matching(['abc', 'abd', 'xyz'], 'AB')).toEqual(['abc', 'abd'])
+    expect(matching(['abc'], 'abc')).toEqual([])
+    expect(matching(['abc', 'xyz'], ' ')).toEqual(['abc', 'xyz'])
+  })
+  it('lists the types an account wrote most recently, each once', () => {
+    const repo = [
+      {uri: 'at://d/a.b.c/1', cid: '', value: {$type: 'a.b.c', createdAt: '2026-01-01'}},
+      {uri: 'at://d/a.b.d/2', cid: '', value: {$type: 'a.b.d', createdAt: '2026-03-01'}},
+      {uri: 'at://d/a.b.c/3', cid: '', value: {$type: 'a.b.c', createdAt: '2026-02-01'}},
+      {uri: 'at://d/a.b.e/4', cid: '', value: {$type: 'a.b.e', createdAt: '2026-04-01'}},
+    ]
+    expect(recentTypes(repo, new Set(['a.b.e']))).toEqual(['a.b.d', 'a.b.c'])
+  })
+})
+
+import {firstSentence} from '#/lib/format'
+
+describe('first sentence', () => {
+  it('does not stop at abbreviations', () => {
+    expect(firstSentence('Data about records (e.g. claims, etc.). More here.')).toBe('Data about records (e.g. claims, etc.).')
+    expect(firstSentence('The metric, e.g. a count. Second.')).toBe('The metric, e.g. a count.')
+    expect(firstSentence('One sentence without a stop')).toBe('One sentence without a stop')
   })
 })

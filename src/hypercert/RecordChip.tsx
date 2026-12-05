@@ -18,18 +18,21 @@ import {useStore} from '#/state/store'
 export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: string}}) {
   const t = useTheme()
   const store = useStore()
-  const record = store.get(value.uri)
+  const current = store.get(value.uri)
+  const pinned = value.cid ? store.version(value.uri, value.cid) : undefined
+  const record = pinned ?? current
   const {collection} = parseAtUri(value.uri)
   const Icon = typeIcon(collection)
-  const stale = record && value.cid && record.cid !== value.cid
+  const stale = !!(current && value.cid && current.cid !== value.cid)
+  const gone = !current
   return (
     <Link
-      to={recordHref(value.uri)}
+      to={stale || (gone && pinned) ? `${recordHref(value.uri)}?cid=${value.cid}` : recordHref(value.uri)}
       label={`${typeName(collection)}: ${record ? headline(record) : value.uri}`}
       style={[a.flex_row, a.align_center, a.gap_sm, a.rounded_md, a.border, t.atoms.border_contrast_low, a.px_sm, a.py_xs, {alignSelf: 'flex-start', maxWidth: '100%'}]}
       hoverStyle={t.atoms.bg_contrast_25}>
       {record && imageProperty(record.value) ? (
-        <Avatar image={imageProperty(record.value)} size={20} shape={collection === 'app.certified.actor.profile' ? 'account' : 'record'} seed={value.uri} />
+        <Avatar image={imageProperty(record.value)} size={20} shape={collection === 'app.certified.actor.profile' ? 'account' : 'record'} colorKey={value.uri} />
       ) : (
         <Icon size="sm" style={t.atoms.text_contrast_medium} />
       )}
@@ -42,10 +45,10 @@ export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: stri
           {record ? headline(record) : shorten(value.uri, 24, 12)}
         </Text>
       </View>
-      {(stale || !record) && (
+      {(stale || gone) && (
         <View style={[a.flex_row, a.align_center, a.gap_2xs]}>
-          <Warning size="xs" style={{color: t.palette.yellow ?? t.palette.contrast_600}} />
-          <Text style={[a.text_2xs, t.atoms.text_contrast_medium]}>{record ? 'Earlier version' : 'Not found'}</Text>
+          <Warning size="xs" style={t.atoms.text_contrast_medium} />
+          <Text style={[a.text_2xs, t.atoms.text_contrast_medium]}>{gone ? (pinned ? 'Deleted' : 'Not found') : 'Earlier version'}</Text>
         </View>
       )}
     </Link>
@@ -61,7 +64,7 @@ export function AccountChip({did, size = 20}: {did: string; size?: number}) {
     <Link to={accountHref(did)} label={store.displayName(did)} style={[a.flex_row, a.align_center, a.gap_xs, {alignSelf: 'flex-start', maxWidth: '100%'}]}>
       {({hovered}) => (
         <>
-          <Avatar image={store.profile(did)?.value.avatar} size={size} seed={did} name={store.displayName(did)} />
+          <Avatar image={store.profile(did)?.value.avatar} size={size} colorKey={did} name={store.displayName(did)} />
           <Text style={[a.text_sm, a.font_semi_bold, hovered && a.underline, a.flex_shrink]} numberOfLines={1}>
             {store.displayName(did)}
           </Text>

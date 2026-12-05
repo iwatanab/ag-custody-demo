@@ -28,24 +28,21 @@ export type IconProps = {
   fill?: string
   /** Bluesky's "filled" variants mark the current place; here the stroke thickens. */
   filled?: boolean
+  /** Fill the glyph's shape with its colour, e.g. a liked heart. */
+  solid?: boolean
   'aria-hidden'?: boolean
 }
 export type Icon = ComponentType<IconProps>
 
 type LucideIcon = ComponentType<{size?: number; color?: string; strokeWidth?: number; fill?: string}>
 
+
 function make(Glyph: LucideIcon, name: string): Icon {
-  function Wrapped({size = 'md', width, style, fill, filled}: IconProps) {
+  function Wrapped({size = 'md', width, style, fill, filled, solid}: IconProps) {
     const px = width ?? ICON_SIZES[size]
     const color = (utils.flatten(style) as TextStyle | undefined)?.color as string | undefined
-    return (
-      <Glyph
-        size={px}
-        color={fill ?? color ?? 'currentColor'}
-        strokeWidth={filled ? 2.5 : 2}
-        aria-hidden
-      />
-    )
+    const ink = fill ?? color ?? 'currentColor'
+    return <Glyph size={px} color={ink} strokeWidth={filled ? 2.5 : 2} fill={solid ? ink : 'none'} aria-hidden />
   }
   Wrapped.displayName = `Icon(${name})`
   return Wrapped
@@ -105,6 +102,28 @@ export const Languages = make(L.Languages, 'Languages')
 export const Blob = make(L.File, 'Blob')
 export const LinkIcon = make(L.Link, 'Link')
 export const Warning = make(L.TriangleAlert, 'Warning')
+export const Bell = make(L.Bell, 'Bell')
+export const Pencil = make(L.Pencil, 'Pencil')
+export const Trash = make(L.Trash2, 'Trash')
+export const Download = make(L.Download, 'Download')
+export const SignOut = make(L.LogOut, 'SignOut')
+export const CircleX = make(L.CircleX, 'CircleX')
+export const CircleCheck = make(L.CircleCheck, 'CircleCheck')
+export const History = make(L.History, 'History')
+export const Eye = make(L.Eye, 'Eye')
+export const EyeOff = make(L.EyeOff, 'EyeOff')
+export const At = make(L.AtSign, 'At')
+export const Lock = make(L.Lock, 'Lock')
+export const Upload = make(L.Upload, 'Upload')
+export const Reply = make(L.MessageCircle, 'Reply')
+export const More = make(L.Ellipsis, 'More')
+export const Following = make(L.UserCheck, 'Following')
+export const Home = make(L.House, 'Home')
+export const Thread = make(L.CornerDownRight, 'Thread')
+export const Inbox = make(L.Inbox, 'Inbox')
+export const Minus = make(L.Minus, 'Minus')
+export const Fit = make(L.Scan, 'Fit')
+export const Expand = make(L.Maximize2, 'Expand')
 
 export const TYPE_ICONS: Record<string, Icon> = {
   'org.hypercerts.claim.activity': ActivityClaim,
