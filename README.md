@@ -36,6 +36,8 @@ npm run vocab        # the vocabulary policy alone
 npm run build:web    # static export to dist/
 node scripts/serve.mjs 8081           # serve dist/ with deep links
 python3 scripts/critique.py           # screenshots and automated UI checks
+python3 scripts/tasks.py              # tasks, with a press budget each
+python3 scripts/smoke.py              # every write and its undo, no page errors
 ```
 
 ## What the app does

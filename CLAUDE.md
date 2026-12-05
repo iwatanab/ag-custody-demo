@@ -79,6 +79,9 @@ subject; the app must never take it on.
   --all-themes` before a pull request).
 - `python3 scripts/tasks.py` walks the task list at phone width and counts
   presses against each task's budget.
+- `python3 scripts/smoke.py` does every kind of write and its undo in a
+  browser at phone and desktop width, and fails on any page error. Run it
+  before merging.
 - `python3 scripts/icons.py` redraws the app icons from the mark.
 
 ## Where things go

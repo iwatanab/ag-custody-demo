@@ -69,6 +69,17 @@ data set.
 Add a task when a new kind of view or action is added; lower a budget when
 a shortcut is found, never raise one to make a change pass.
 
+## Smoke test (scripts/smoke.py)
+
+`python3 scripts/smoke.py` does every kind of write once, in a browser at
+phone and then desktop width: sign in (a wrong password, then the right
+one), like, repost, follow a record, copy, answer one record and a run,
+withdraw, edit, delete (with and without other accounts' records citing
+it), drafts, values in use, Today, search and recent searches, keyboard
+shortcuts, menus and the CSV download. Each write's Undo is pressed and its
+result checked. Any failed step, page error or console error fails the run.
+Run it before merging, and add a step when a new kind of write is added.
+
 ## Rubric (reviewed by eye)
 
 Rate each finding **must fix**, **should fix** or **note**.

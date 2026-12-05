@@ -94,7 +94,10 @@ export function ActionBar({record}: {record: AtRecord}) {
     }
     toast.show(`${typeName(collection)} deleted`, {label: 'Undo', onPress: () => store.revert(cp, [record.uri])})
   }
-  const copy = (text: string, what: string) => Clipboard.setStringAsync(text).then(() => toast.show(`${what} copied`))
+  const copy = (text: string, what: string) =>
+    Clipboard.setStringAsync(text)
+      .then(() => toast.show(`${what} copied`))
+      .catch(() => toast.show(`This browser did not allow copying the ${what.toLowerCase()}`))
 
   const items: MenuItem[] = []
   if (own) items.push({label: `Edit ${type}`, icon: Pencil, onPress: () => router.push(`${recordHref(record.uri)}/edit` as never)})
