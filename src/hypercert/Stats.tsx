@@ -10,7 +10,7 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {typeName} from '#/lexicon'
 import {formatNumber} from '#/lib/format'
-import {fundingTotals, locationsIn, measurementsIn, metricGroups, receiptsIn} from '#/lib/scope'
+import {fundingTotals, locationsIn, timelineIn, measurementsIn, metricGroups, receiptsIn} from '#/lib/scope'
 import {useStore} from '#/state/store'
 
 export type Stat = {value: string; unit?: string; label: string; to?: string}
@@ -59,6 +59,8 @@ export function useScopeStats(target: string): {stats: Stat[]; locations: Return
   const receipts = receiptsIn(target, store)
   const of = encodeURIComponent(target)
   const stats: Stat[] = []
+  const happened = timelineIn(target, store).reduce((n, m) => n + m.records.length, 0)
+  if (happened) stats.push({value: String(happened), label: 'Records, by date', to: `/timeline?of=${of}`})
   if (locations.length) stats.push({value: String(locations.length), label: typeName('app.certified.location', locations.length), to: `/locations?of=${of}`})
   if (measurements.length) stats.push({value: String(measurements.length), label: typeName('org.hypercerts.context.measurement', measurements.length), to: `/measurements?of=${of}`})
   for (const total of fundingTotals(receipts).slice(0, 1))

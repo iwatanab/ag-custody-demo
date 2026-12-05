@@ -50,7 +50,7 @@ def default_routes():
     records = demo('records.json')
     viewer = demo('pds.json')['accounts'][0]
     routes = ['/', '/notifications', '/locations', '/measurements', '/collections', '/lexicons', '/lexicons/org.hypercerts.claim.activity',
-              '/settings', '/new', '/new/org.hypercerts.claim.activity', f'/at/{viewer}']
+              '/settings', '/timeline', '/notifications?show=unanswered', '/search', '/new', '/new/org.hypercerts.claim.activity', f'/at/{viewer}']
     seen = set()
     for r in records:
         _, _, repo, collection, rkey = r['uri'].split('/', 4)
@@ -66,6 +66,7 @@ def default_routes():
         routes.append(f"/locations?metric={quote(m['metric'])}&unit={quote(m['unit'])}")
     claims = [r for r in records if r['value']['$type'] == 'org.hypercerts.claim.activity']
     if claims:
+        routes.append(f"/new?about={claims[0]['uri']}")
         word = re.findall(r'[A-Za-z]{4,}', claims[0]['value']['title'])
         if word:
             routes.append(f'/search?q={word[0].lower()}')

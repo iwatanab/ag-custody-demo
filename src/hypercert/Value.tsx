@@ -10,7 +10,7 @@ import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {tones} from '#/alf/tones'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Blob as BlobIcon, ExternalLink} from '#/components/icons'
-import {InlineLink} from '#/components/Link'
+import {InlineLink, useInsideLink} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
 import {AccountChip, RecordChip} from '#/hypercert/RecordChip'
@@ -81,14 +81,15 @@ function StringValue({prop, value}: {prop: LexProp; value: string}) {
 
 export function ExternalUri({uri}: {uri: string}) {
   const t = useTheme()
+  const inside = useInsideLink()
   return (
     <View style={[a.flex_row, a.align_center, a.gap_xs, {maxWidth: '100%'}]}>
       <ExternalLink size="xs" style={t.atoms.text_contrast_medium} />
       <Text
         selectable
         numberOfLines={1}
-        style={[a.text_sm, {color: tones(t).link, lineHeight: 24}, a.flex_shrink]}
-        {...(web({href: uri, hrefAttrs: {target: '_blank', rel: 'noopener noreferrer'}}) ?? {})}>
+        style={[a.text_sm, {color: inside ? (t.atoms.text_contrast_medium.color as string) : tones(t).link, lineHeight: 24}, a.flex_shrink]}
+        {...(inside ? {} : (web({href: uri, hrefAttrs: {target: '_blank', rel: 'noopener noreferrer'}}) ?? {}))}>
         {uri.replace(/^https?:\/\//, '')}
       </Text>
     </View>

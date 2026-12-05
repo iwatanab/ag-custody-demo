@@ -127,3 +127,58 @@ describe('measurement units', () => {
     for (const u of ['bu', 'in', 'readings', 'USD']) expect(isRatio(u)).toBe(false)
   })
 })
+
+import {formatRelative} from '#/lib/format'
+
+describe('relative time', () => {
+  const now = Date.parse('2026-12-05T12:00:00Z')
+  it('counts minutes, hours and days, then gives the date', () => {
+    expect(formatRelative('2026-12-05T11:59:30Z', now)).toBe('now')
+    expect(formatRelative('2026-12-05T11:55:00Z', now)).toBe('5m')
+    expect(formatRelative('2026-12-05T09:00:00Z', now)).toBe('3h')
+    expect(formatRelative('2026-12-03T12:00:00Z', now)).toBe('2d')
+    expect(formatRelative('2026-11-20T12:00:00Z', now)).toBe('20 Nov')
+    expect(formatRelative('2025-11-20T12:00:00Z', now)).toBe('20 Nov 2025')
+    expect(formatRelative('2027-01-01T00:00:00Z', now)).toBe('1 Jan 2027')
+  })
+})
+
+import records from '../src/demo/records.json'
+import {matching, recentTypes, valuesInUse} from '#/lib/suggest'
+import {type AtRecord} from '#/lib/at'
+
+describe('editor memory', () => {
+  const all = records as AtRecord[]
+  it('suggests the values a property already holds, most used first, and none for free text', () => {
+    const units = valuesInUse(all, 'org.hypercerts.context.measurement', 'unit')
+    expect(units.length).toBeGreaterThan(1)
+    const count = (u: string) => all.filter(r => r.value.unit === u).length
+    expect(count(units[0])).toBeGreaterThanOrEqual(count(units[units.length - 1]))
+    expect(valuesInUse(all, 'org.hypercerts.claim.activity', 'title')).toEqual([])
+    expect(valuesInUse(all, 'org.hypercerts.context.measurement', 'value')).toEqual([])
+  })
+  it('narrows suggestions to what has been typed', () => {
+    expect(matching(['abc', 'abd', 'xyz'], 'AB')).toEqual(['abc', 'abd'])
+    expect(matching(['abc'], 'abc')).toEqual([])
+    expect(matching(['abc', 'xyz'], ' ')).toEqual(['abc', 'xyz'])
+  })
+  it('lists the types an account wrote most recently, each once', () => {
+    const repo = [
+      {uri: 'at://d/a.b.c/1', cid: '', value: {$type: 'a.b.c', createdAt: '2026-01-01'}},
+      {uri: 'at://d/a.b.d/2', cid: '', value: {$type: 'a.b.d', createdAt: '2026-03-01'}},
+      {uri: 'at://d/a.b.c/3', cid: '', value: {$type: 'a.b.c', createdAt: '2026-02-01'}},
+      {uri: 'at://d/a.b.e/4', cid: '', value: {$type: 'a.b.e', createdAt: '2026-04-01'}},
+    ]
+    expect(recentTypes(repo, new Set(['a.b.e']))).toEqual(['a.b.d', 'a.b.c'])
+  })
+})
+
+import {firstSentence} from '#/lib/format'
+
+describe('first sentence', () => {
+  it('does not stop at abbreviations', () => {
+    expect(firstSentence('Data about records (e.g. claims, etc.). More here.')).toBe('Data about records (e.g. claims, etc.).')
+    expect(firstSentence('The metric, e.g. a count. Second.')).toBe('The metric, e.g. a count.')
+    expect(firstSentence('One sentence without a stop')).toBe('One sentence without a stop')
+  })
+})

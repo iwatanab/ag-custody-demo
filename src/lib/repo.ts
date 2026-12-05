@@ -68,3 +68,19 @@ export function applyWrites(base: AtRecord[], writes: Writes): AtRecord[] {
   return out.sort(newest)
 }
 
+
+/**
+ * Undo: the given records go back to how a checkpoint had them, and the
+ * earlier versions their later writes kept are dropped. Other writes made
+ * since the checkpoint stay.
+ */
+export function revertWrites(current: Writes, checkpoint: Writes, uris: string[]): Writes {
+  const records = {...current.records}
+  for (const uri of uris) {
+    if (uri in checkpoint.records) records[uri] = checkpoint.records[uri]
+    else delete records[uri]
+  }
+  const kept = new Set(checkpoint.history.map(h => `${h.uri} ${h.cid}`))
+  const history = current.history.filter(h => !uris.includes(h.uri) || kept.has(`${h.uri} ${h.cid}`))
+  return {...current, records, history}
+}

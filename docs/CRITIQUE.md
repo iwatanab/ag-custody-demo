@@ -4,6 +4,11 @@ How this app's interface is judged and improved. Every change to the
 interface goes through this loop, and the vocabulary check runs on every
 change of any kind.
 
+This document checks that what exists is right. What should exist is decided
+by docs/UX.md (jobs, lenses, social patterns, scored backlog), and both
+answer to docs/PRINCIPLES.md: when a finding and a principle disagree, the
+principle wins.
+
 ## The loop
 
 1. Build and serve: `npm run build:web`, then `node scripts/serve.mjs 8081`.
@@ -48,10 +53,16 @@ data set.
 | Task | Budget |
 | --- | --- |
 | Sign in | 2 |
+| Find what is waiting for an answer | 1 |
+| See everything about your records in date order | 2 |
 | See what is recorded at one location | 2 |
 | Compare a metric across locations on the map | 1 |
 | See every value of one metric | 2 |
 | Answer a record someone wrote about yours | 2 |
+| Like a record | 2 |
+| Acknowledge every waiting record from one account | 2 |
+| Stop following an account, and follow it again | 3 |
+| Find a record by searching | 2 |
 | Write a measurement about an activity claim | 6 |
 | Open the map of one activity claim | 3 |
 
@@ -131,3 +142,14 @@ Rate each finding **must fix**, **should fix** or **note**.
 - Every list says what it would hold and how to add to it when it is empty.
 - Errors say what is wrong and how to fix it, in the interface's voice, and
   wait until the person has had a chance to act.
+
+### 10. Interaction (docs/PRINCIPLES.md, 10 to 14)
+- Records that only point (like, repost, follow) take one press and are
+  undone by the same press; their state shows in place, by icon and label.
+- Every other write shows a short message saying what was written, with
+  Undo where it can be undone. Deleting asks first only when other accounts'
+  records reference what is deleted.
+- Answers appear under the record they answer, wherever it is listed.
+- Secondary actions live in the "⋯" menu: a sheet on phones, a panel on
+  wider screens; Escape and a press outside close it.
+- Links never nest: a link inside a link renders as plain content.

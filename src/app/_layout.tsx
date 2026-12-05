@@ -6,6 +6,8 @@ import {DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider
 import {StatusBar} from 'expo-status-bar'
 
 import {atoms as a, ThemeProvider, themes, useTheme} from '#/alf'
+import {MenuProvider} from '#/components/Menu'
+import {ToastProvider} from '#/components/Toast'
 import {IS_ANDROID, IS_WEB} from '#/env'
 import {Shell} from '#/shell/Shell'
 import {ShellProvider, themeFor, useShell} from '#/shell/context'
@@ -81,9 +83,13 @@ function Frame() {
   return (
     <StoreProvider key={session.did} viewer={session.did}>
       <NavigationThemeProvider value={navigationTheme}>
-        <Shell>
-          <Stack screenOptions={{headerShown: false, contentStyle: t.atoms.bg, animation: IS_WEB ? 'none' : 'default'}} />
-        </Shell>
+        <ToastProvider>
+          <MenuProvider>
+            <Shell>
+              <Stack screenOptions={{headerShown: false, contentStyle: t.atoms.bg, animation: IS_WEB ? 'none' : 'default'}} />
+            </Shell>
+          </MenuProvider>
+        </ToastProvider>
       </NavigationThemeProvider>
     </StoreProvider>
   )

@@ -17,6 +17,7 @@ import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
 import {isDid, parseAtUri, type StrongRef} from '#/lib/at'
 import {matches, textOf} from '#/lib/search'
+import {following} from '#/hypercert/social'
 import {useStore} from '#/state/store'
 
 const LIMIT = 40
@@ -146,7 +147,10 @@ export function AccountPicker({label, value, multiple, onChange}: {label: string
     setEntry('')
     if (!multiple) setOpen(false)
   }
-  const others = store.accounts.filter(d => !value.includes(d))
+  // You first, then the accounts you follow, then the rest.
+  const follows = following(store)
+  const rank = (d: string) => (d === store.viewer ? 0 : follows.has(d) ? 1 : 2)
+  const others = store.accounts.filter(d => !value.includes(d)).sort((x, y) => rank(x) - rank(y) || store.displayName(x).localeCompare(store.displayName(y)))
   return (
     <View style={[a.gap_sm]}>
       {value.map(did => (
@@ -177,13 +181,14 @@ export function AccountPicker({label, value, multiple, onChange}: {label: string
             <Pressable
               key={did}
               accessibilityRole="button"
-              accessibilityLabel={`${store.displayName(did)}, @${store.handle(did)}`}
+              accessibilityLabel={`${store.displayName(did)}${did === store.viewer ? ' (you)' : ''}, @${store.handle(did)}`}
               onPress={() => add(did)}
               style={({hovered, pressed}: any) => [a.flex_row, a.align_center, a.gap_sm, a.px_md, a.py_sm, (hovered || pressed) && t.atoms.bg_contrast_25]}>
               <Avatar image={store.profile(did)?.value.avatar} size={28} colorKey={did} name={store.displayName(did)} />
               <View style={[a.flex_1, {minWidth: 0}]}>
                 <Text style={[a.text_sm, a.font_medium]} numberOfLines={1}>
                   {store.displayName(did)}
+                  {did === store.viewer ? <Text style={[a.text_sm, t.atoms.text_contrast_medium]}> (you)</Text> : null}
                 </Text>
                 <Text style={[a.text_xs, t.atoms.text_contrast_medium]} numberOfLines={1}>
                   @{store.handle(did)}

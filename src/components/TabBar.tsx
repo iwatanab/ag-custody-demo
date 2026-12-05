@@ -31,7 +31,7 @@ function TabItem({tab, selected, onPress}: {tab: Tab; selected: boolean; onPress
     <Pressable
       role="tab"
       accessibilityRole="tab"
-      accessibilityState={{selected}}
+      aria-selected={selected}
       accessibilityLabel={tab.count !== undefined ? `${tab.label}, ${tab.count}` : tab.label}
       onPress={onPress}
       onHoverIn={() => setHovered(true)}

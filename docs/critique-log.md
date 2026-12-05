@@ -3,6 +3,38 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 3: first principles, social patterns, structure by intent (December 2026)
+
+docs/PRINCIPLES.md and docs/UX.md were written first; this round walked each
+job in docs/UX.md with its lenses and rebuilt the structures that did not
+serve them (docs/UX.md, section 4).
+
+Automated: 540 screens at four widths and three themes, 0 failures. Tasks: 13 of 13 within budget (four new: like a
+record, acknowledge a run, unfollow and follow, find by search).
+
+| Screen | Finding | Principle / rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Home | Showed only the account's own activity claims: nothing said what other accounts did, or what they wrote about yours. | P9, P13 | must fix | A timeline (`src/lib/feed.ts`, tested): followed accounts, records about yours, your own; runs grouped, reposts headed, answers threaded. |
+| Navigation | Organised by record type, like a database browser; no Search on phones. | P9, P13 | must fix | Home, Search, Locations, Notifications, Profile on phones; Measurements and Collections beside them on wider screens; Lexicons in Settings, the drawer and the rail. |
+| Every record | A like or repost took a type choice, a form and a review: four presses or more. | P11 | must fix | Action bar under every record: one press, undone by the same press, counts beside each. |
+| Every write | Writes happened silently; deleting asked for confirmation every time. | P12 | must fix | A message for every write, with Undo (`store.checkpoint()`, `store.revert()`, tested). Deleting asks first only when other accounts' records reference the record. |
+| Profiles | One tab per record type, up to 27; no way to follow an account. | P13, P14 | must fix | Follow (or Edit profile), and three tabs: activity claims, collections, all records with type chips. |
+| Lists everywhere | An answer and what it answers were on different pages. | P7 | must fix | Answers are threaded under the record they answer in every row and card. |
+| Notifications | Answer buttons on every record about yours, including those the lexicons do not ask an answer for; six evaluations from one account were six separate answers. | P10, P14 | must fix | Buttons only where an answer is expected; runs grouped, with "Acknowledge all" and Undo; "All answered" when the inbox is empty. |
+| Record editor | Knew the schema but nothing else: no types used before, no values in use, no drafts. | P11 | should fix | Recently used types; values already in use as chips that narrow as you type (`src/lib/suggest.ts`, tested); you first among accounts; Today for dates; drafts kept and offered back. |
+| Search | Records only, one long list per type, and an empty page before typing. | P9, P13 | should fix | Accounts first, three per type until asked; without a query, recent searches, metrics, accounts to follow and ways in. |
+| Activity claim page, phone | The action bar sat under every fact of the claim, off the first screen. | P14 | should fix | Actions under the title and summary; facts follow. |
+| Timeline | Interleaved runs of two metrics by one account were not grouped. | P14 | should fix | Runs are found by account and type, then split by metric and unit. |
+| Timeline, measurement groups | A list repeated each value under the chart that shows them. | P14 | should fix | Chart and map only; the metric links to its page. |
+| Rows and cards, phone | The account name was cut before the handle ("Ken Henders… @kenhenderso…"). | 7 | should fix | The name keeps up to 72% of the line; the handle gives way first. |
+| Rows with account chips | Links inside links: invalid on the web and announced twice. | 8 | must fix | A link inside a link renders as plain content (`useInsideLink`). |
+| Tabs, chips, toggles (web) | Selected and checked states were not exposed: react-native-web 0.21 ignores `accessibilityState`. Caught by a task. | 8 | must fix | ARIA props (`aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`) everywhere. |
+| Bottom bar and left nav | Pressing the current tab stacked a second copy of the screen. | 7 | should fix | The current tab scrolls to the top, as Bluesky's does. |
+| Record editor and type list | Help text stopped at "e.g." ("…related to one or more records (e.g."). | 1 | should fix | First sentences skip abbreviations (`firstSentence`, tested). |
+| Menus | The first item was painted as focused when opened by pointer. | 8 | note | Focus shows the browser's ring, which appears for keyboard use only. |
+| Right rail on Search | A second search box beside the screen's own. | P14 | note | Hidden on the search screen. |
+| Settings | Deleting a record written only on this device kept counting as a device change. | P5 | note | Such a record leaves no trace in the device's writes. |
+
 ## Round 2: maps and aggregate views (December 2026)
 
 Automated: 492 screens at four widths and three themes, 0 failures. Tasks:

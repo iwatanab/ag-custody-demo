@@ -117,3 +117,24 @@ export function fundingTotals(receipts: AtRecord[]): {currency: string; amount: 
 
 /** A short name for a scope's kind of target. */
 export const scopeRepo = (target: string) => (isDid(target) ? target : parseAtUri(target).repo)
+
+/**
+ * Everything that happened in a scope: its records and the records written
+ * about them, newest first, grouped by the month of `createdAt` (UTC).
+ */
+export function timelineIn(target: string, store: Reader): {month: string; records: AtRecord[]}[] {
+  const all = new Map<string, AtRecord>()
+  for (const r of scopeRecords(target, store)) {
+    all.set(r.uri, r)
+    for (const b of store.backlinks(r.uri)) all.set(b.record.uri, b.record)
+  }
+  if (isDid(target)) for (const b of store.backlinks(target)) all.set(b.record.uri, b.record)
+  const sorted = [...all.values()].filter(r => typeof r.value.createdAt === 'string').sort((x, y) => String(y.value.createdAt).localeCompare(String(x.value.createdAt)))
+  const out: {month: string; records: AtRecord[]}[] = []
+  for (const r of sorted) {
+    const month = String(r.value.createdAt).slice(0, 7)
+    if (out[out.length - 1]?.month !== month) out.push({month, records: []})
+    out[out.length - 1].records.push(r)
+  }
+  return out
+}

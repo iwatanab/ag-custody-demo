@@ -222,7 +222,7 @@ export function InteractiveMap({
           <Pressable
             key={l}
             accessibilityRole="radio"
-            accessibilityState={{checked: layer === l}}
+            aria-checked={layer === l}
             accessibilityLabel={l === 'satellite' ? 'Satellite' : 'Plain'}
             onPress={() => setLayer(l)}
             style={[a.rounded_sm, {paddingHorizontal: 10, paddingVertical: 6}, layer === l && t.atoms.bg_contrast_100]}>

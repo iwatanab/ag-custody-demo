@@ -1,29 +1,35 @@
 /**
  * An account and its repo, after Bluesky's profile screen: banner, avatar,
- * name and handle from `app.certified.actor.profile`, the organization record
- * if there is one, then one tab per collection the repo holds.
+ * name and handle from `app.certified.actor.profile`, Follow (or Edit profile
+ * for the signed-in account), the organization record if there is one, what
+ * the repo sums to, then three tabs: activity claims (its own and those
+ * naming it), collections (its own and those including its records), and
+ * every record, narrowed by type.
  */
 import {useMemo, useState} from 'react'
-import {View} from 'react-native'
-import {useLocalSearchParams} from 'expo-router'
+import {ScrollView, View} from 'react-native'
+import {useLocalSearchParams, useRouter} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {BlobImage, imageOf} from '#/components/BlobImage'
-import {Globe} from '#/components/icons'
+import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Globe, Pencil} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {MapPreview} from '#/components/Map'
 import {locationShapes} from '#/hypercert/Geometry'
 import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {TabBar} from '#/components/TabBar'
 import {H1, Text} from '#/components/Typography'
-import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
+import {ActivityClaimList, claimsOf, FilterChip} from '#/hypercert/ActivityClaimList'
+import {FollowButton} from '#/hypercert/FollowButton'
+import {CollectionItem, collectionsOf} from '#/screens/Lists'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {ExternalUri} from '#/hypercert/Value'
 import {propertyName, TYPE_ORDER, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
-import {formatDate, spanOf} from '#/lib/format'
+import {formatDate} from '#/lib/format'
 import {useStore} from '#/state/store'
 
 export function AccountRoute() {
@@ -51,16 +57,22 @@ export function AccountScreen({did}: {did: string}) {
     const order = (c: string) => (TYPE_ORDER.indexOf(c) < 0 ? 999 : TYPE_ORDER.indexOf(c))
     return [...by.entries()].sort((x, y) => order(x[0]) - order(y[0]))
   }, [records])
+  const router = useRouter()
+  const claims = useMemo(() => claimsOf(did, store), [did, store])
+  const collections = useMemo(() => collectionsOf(did, store), [did, store])
   const {collection: wanted} = useLocalSearchParams<{collection?: string}>()
-  const [tab, setTab] = useState<string | undefined>(wanted ? String(wanted) : undefined)
-  const selected = tab && groups.some(g => g[0] === tab) ? tab : groups[0]?.[0]
-  const list = groups.find(g => g[0] === selected)?.[1] ?? []
-  const span = useMemo(() => {
-    const s = spanOf(list.map(r => r.value))
-    return s && {min: Date.UTC(new Date(s.min).getUTCFullYear(), 0, 1), max: Date.UTC(new Date(s.max).getUTCFullYear() + 1, 0, 1)}
-  }, [list])
+  const initial = wanted === 'org.hypercerts.claim.activity' ? 'claims' : wanted === 'org.hypercerts.collection' ? 'collections' : wanted ? 'records' : claims.length ? 'claims' : 'records'
+  const [tab, setTab] = useState(initial)
+  const [type, setType] = useState<string | null>(wanted && initial === 'records' ? String(wanted) : null)
+  const list = type ? (groups.find(g => g[0] === type)?.[1] ?? []) : records
   const banner = imageOf(profile?.banner)
   const scope = useScopeStats(did)
+  const own = did === store.viewer
+  const tabs = [
+    ...(claims.length ? [{key: 'claims', label: typeName('org.hypercerts.claim.activity', 2), count: claims.length}] : []),
+    ...(collections.length ? [{key: 'collections', label: typeName('org.hypercerts.collection', 2), count: collections.length}] : []),
+    {key: 'records', label: 'All records', count: records.length},
+  ]
 
   return (
     <Layout.Screen>
@@ -77,9 +89,23 @@ export function AccountScreen({did}: {did: string}) {
           {banner ? <BlobImage image={banner} style={{width: '100%', height: '100%'}} /> : null}
         </View>
         <View style={[gutters, a.pb_lg, a.gap_sm]}>
-          <View style={[{marginTop: -48}]}>
+          <View style={[a.flex_row, a.justify_between, a.align_end, {marginTop: -48}]}>
             <View style={[a.rounded_full, {padding: 2, alignSelf: 'flex-start', backgroundColor: t.atoms.bg.backgroundColor}]}>
               <Avatar image={profile?.avatar} size={90} colorKey={did} name={store.displayName(did)} />
+            </View>
+            <View style={[a.pb_xs]}>
+              {own ? (
+                <Button
+                  label={store.profile(did) ? 'Edit profile' : 'New profile'}
+                  size="small"
+                  color="secondary"
+                  onPress={() => router.push((store.profile(did) ? `/at/${did}/app.certified.actor.profile/self/edit` : '/new/app.certified.actor.profile') as never)}>
+                  <ButtonIcon icon={Pencil} />
+                  <ButtonText>{store.profile(did) ? 'Edit profile' : 'New profile'}</ButtonText>
+                </Button>
+              ) : (
+                <FollowButton did={did} />
+              )}
             </View>
           </View>
           <View style={[a.gap_2xs, a.pt_xs]}>
@@ -136,22 +162,36 @@ export function AccountScreen({did}: {did: string}) {
             <MapPreview shapes={locationShapes(scope.locations)} height={220} to={`/locations?of=${encodeURIComponent(did)}`} />
           </View>
         )}
-        {groups.length > 0 && (
+        <TabBar tabs={tabs} selected={tabs.some(x => x.key === tab) ? tab : tabs[0].key} onSelect={setTab} />
+        {tab === 'claims' && claims.length ? <ActivityClaimList did={did} /> : null}
+        {tab === 'collections' && collections.length
+          ? collections.map((r, i) => <CollectionItem key={r.uri} record={r} first={i === 0} />)
+          : null}
+        {tab === 'records' || !tabs.some(x => x.key === tab) ? (
           <>
-            <TabBar
-              tabs={groups.map(([c, rs]) => ({key: c, label: typeName(c, rs.length), count: rs.length}))}
-              selected={selected ?? ''}
-              onSelect={setTab}
-            />
-            {list.map((r, i) =>
-              selected === 'org.hypercerts.claim.activity' ? (
-                <ActivityClaimItem key={r.uri} record={r} span={span} first={i === 0} />
-              ) : (
-                <RecordRow key={r.uri} record={r} first={i === 0} showType={false} />
-              ),
-            )}
+            {groups.length > 1 ? (
+              <View style={[a.border_b, t.atoms.border_contrast_low, a.py_md]}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={[gutters, a.gap_xs]}
+                  accessibilityRole="radiogroup"
+                  accessibilityLabel="Record type">
+                  <FilterChip role="radio" label={`All ${records.length}`} selected={!type} onPress={() => setType(null)} />
+                  {groups.map(([c, rs]) => (
+                    <FilterChip key={c} role="radio" label={`${typeName(c, rs.length)} ${rs.length}`} selected={type === c} onPress={() => setType(type === c ? null : c)} />
+                  ))}
+                </ScrollView>
+              </View>
+            ) : null}
+            {list.map((r, i) => (
+              <RecordRow key={r.uri} record={r} first={i === 0} showType={!type} />
+            ))}
+            {records.length === 0 ? (
+              <Text style={[gutters, a.py_2xl, a.text_md, t.atoms.text_contrast_medium]}>This repo holds no records yet.</Text>
+            ) : null}
           </>
-        )}
+        ) : null}
       </Layout.Content>
     </Layout.Screen>
   )

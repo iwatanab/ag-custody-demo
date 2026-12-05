@@ -92,3 +92,27 @@ describe('pressing the map', () => {
     expect(shapeAt([inner], view, 400, 400, 40, 40)).toBeUndefined()
   })
 })
+
+import {measurementsCsv, toCsv} from '#/lib/csv'
+import {timelineIn} from '#/lib/scope'
+
+describe('taking records away and reading them by date', () => {
+  it('quotes CSV cells that need it', () => {
+    expect(toCsv(['a', 'b'], [['x, y', 'say "hi"'], [1, ['p', 'q']]])).toBe('a,b\r\n"x, y","say ""hi"""\r\n1,p; q\r\n')
+  })
+  it('writes one row per measurement with the lexicon property names', () => {
+    const ms = ofType('org.hypercerts.context.measurement').slice(0, 3)
+    const lines = measurementsCsv(ms, () => undefined).trim().split('\r\n')
+    expect(lines[0].split(',').slice(0, 3)).toEqual(['metric', 'unit', 'value'])
+    expect(lines.length).toBe(4)
+  })
+  it('orders a scope by date, newest first, with each record once', () => {
+    const months = timelineIn(viewer, store)
+    const flat = months.flatMap(m => m.records)
+    expect(new Set(flat.map(r => r.uri)).size).toBe(flat.length)
+    expect(flat.length).toBeGreaterThan(store.repo(viewer).length)
+    const dates = flat.map(r => String(r.value.createdAt))
+    expect(dates).toEqual(dates.slice().sort().reverse())
+    expect(months.map(m => m.month)).toEqual(months.map(m => m.month).slice().sort().reverse())
+  })
+})

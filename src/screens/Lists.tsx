@@ -11,7 +11,7 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
 import {propertyName, typeName} from '#/lexicon'
-import {accountHref, parseAtUri, recordHref} from '#/lib/at'
+import {accountHref, type AtRecord, parseAtUri, recordHref} from '#/lib/at'
 import {useStore} from '#/state/store'
 
 function TopHeader({title, subtitle}: {title: string; subtitle?: string}) {
@@ -27,55 +27,66 @@ function TopHeader({title, subtitle}: {title: string; subtitle?: string}) {
   )
 }
 
-export function CollectionsScreen() {
+/** A collection in a list: its avatar, title, type, author, description and what it holds. */
+export function CollectionItem({record, first}: {record: AtRecord; first?: boolean}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
+  const v = record.value
+  const {repo} = parseAtUri(record.uri)
+  const items = (v.items ?? []) as {itemIdentifier: {uri: string}}[]
+  const kinds = new Map<string, number>()
+  for (const it of items) {
+    const c = parseAtUri(it.itemIdentifier.uri).collection
+    kinds.set(c, (kinds.get(c) ?? 0) + 1)
+  }
+  return (
+    <Link
+      to={recordHref(record.uri)}
+      label={`${typeName(v.$type)}: ${v.title}`}
+      style={[gutters, a.py_lg, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
+      hoverStyle={t.atoms.bg_contrast_25}>
+      <Avatar image={v.avatar} size={56} shape="record" colorKey={record.uri} icon={CollectionIcon} />
+      <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
+        <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
+          <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug, a.flex_shrink]} numberOfLines={2}>
+            {v.title}
+          </Text>
+          {v.type ? <Pill label={v.type} tone="primary" /> : null}
+        </View>
+        <Text style={[a.text_sm, t.atoms.text_contrast_medium]} numberOfLines={1}>
+          {store.displayName(repo)} · @{store.handle(repo)}
+        </Text>
+        {v.shortDescription ? (
+          <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]} numberOfLines={3}>
+            {v.shortDescription}
+          </Text>
+        ) : null}
+        <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
+          {propertyName('items')}: {[...kinds.entries()].map(([c, n]) => `${n} ${typeName(c, n).toLowerCase()}`).join(', ') || 'none'}
+        </Text>
+      </View>
+    </Link>
+  )
+}
+
+/** Collections an account wrote, or that include one of its records. */
+export function collectionsOf(did: string, store: ReturnType<typeof useStore>) {
+  return store
+    .list('org.hypercerts.collection')
+    .filter(r => parseAtUri(r.uri).repo === did || (r.value.items ?? []).some((i: {itemIdentifier?: {uri?: string}}) => typeof i.itemIdentifier?.uri === 'string' && parseAtUri(i.itemIdentifier.uri).repo === did))
+}
+
+export function CollectionsScreen() {
+  const store = useStore()
   const list = store.list('org.hypercerts.collection')
   return (
     <Layout.Screen>
       <TopHeader title={typeName('org.hypercerts.collection', 2)} subtitle={`${list.length} records`} />
       <Layout.Content>
-        {list.map((r, i) => {
-          const v = r.value
-          const {repo} = parseAtUri(r.uri)
-          const items = (v.items ?? []) as {itemIdentifier: {uri: string}}[]
-          const kinds = new Map<string, number>()
-          for (const it of items) {
-            const c = parseAtUri(it.itemIdentifier.uri).collection
-            kinds.set(c, (kinds.get(c) ?? 0) + 1)
-          }
-          return (
-            <Link
-              key={r.uri}
-              to={recordHref(r.uri)}
-              label={`${typeName(v.$type)}: ${v.title}`}
-              style={[gutters, a.py_lg, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
-              hoverStyle={t.atoms.bg_contrast_25}>
-              <Avatar image={v.avatar} size={56} shape="record" colorKey={r.uri} icon={CollectionIcon} />
-              <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
-                <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
-                  <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug, a.flex_shrink]} numberOfLines={2}>
-                    {v.title}
-                  </Text>
-                  {v.type ? <Pill label={v.type} tone="primary" /> : null}
-                </View>
-                <Text style={[a.text_sm, t.atoms.text_contrast_medium]} numberOfLines={1}>
-                  {store.displayName(repo)} · @{store.handle(repo)}
-                </Text>
-                {v.shortDescription ? (
-                  <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]} numberOfLines={3}>
-                    {v.shortDescription}
-                  </Text>
-                ) : null}
-                <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-                  {propertyName('items')}:{' '}
-                  {[...kinds.entries()].map(([c, n]) => `${n} ${typeName(c, n).toLowerCase()}`).join(', ') || 'none'}
-                </Text>
-              </View>
-            </Link>
-          )
-        })}
+        {list.map((r, i) => (
+          <CollectionItem key={r.uri} record={r} first={i === 0} />
+        ))}
       </Layout.Content>
     </Layout.Screen>
   )

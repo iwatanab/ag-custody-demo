@@ -10,7 +10,13 @@ import {View} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
-import {ChevronRight} from '#/components/icons'
+import {Button, ButtonIcon} from '#/components/Button'
+import {ChevronRight, Download} from '#/components/icons'
+import {IS_WEB} from '#/env'
+import {headline} from '#/hypercert/summary'
+import {type AtRecord} from '#/lib/at'
+import {measurementsCsv} from '#/lib/csv'
+import {download, fileName} from '#/lib/download'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {MapPreview} from '#/components/Map'
@@ -25,6 +31,21 @@ import {useStore} from '#/state/store'
 import {ScopeLine} from '#/screens/Locations'
 
 const NSID = 'org.hypercerts.context.measurement'
+
+/** Takes the listed measurements away as CSV. */
+function DownloadButton({records, name}: {records: AtRecord[]; name: string}) {
+  const store = useStore()
+  if (!IS_WEB || !records.length) return null
+  const nameOf = (uri: string) => {
+    const r = store.get(uri)
+    return r ? headline(r) : undefined
+  }
+  return (
+    <Button label={`Download ${records.length} measurements as CSV`} size="small" variant="ghost" color="secondary" shape="round" onPress={() => download(`${fileName(name)}.csv`, measurementsCsv(records, nameOf), 'text/csv')}>
+      <ButtonIcon icon={Download} size="lg" />
+    </Button>
+  )
+}
 
 export function MeasurementsScreen() {
   const t = useTheme()
@@ -54,7 +75,9 @@ export function MeasurementsScreen() {
             <Layout.Header.TitleText>{String(params.metric)}</Layout.Header.TitleText>
             <Layout.Header.SubtitleText>{typeName(NSID, 2)}</Layout.Header.SubtitleText>
           </Layout.Header.Content>
-          <Layout.Header.Slot />
+          <Layout.Header.Slot>
+            <DownloadButton records={group?.records ?? []} name={String(params.metric)} />
+          </Layout.Header.Slot>
         </Layout.Header.Outer>
         <Layout.Content>
           {params.of ? <ScopeLine target={target} /> : null}
@@ -99,7 +122,9 @@ export function MeasurementsScreen() {
         <Layout.Header.Content>
           <Layout.Header.TitleText>{typeName(NSID, 2)}</Layout.Header.TitleText>
         </Layout.Header.Content>
-        <Layout.Header.Slot />
+        <Layout.Header.Slot>
+          <DownloadButton records={groups.flatMap(g => g.records)} name={typeName(NSID, 2)} />
+        </Layout.Header.Slot>
       </Layout.Header.Outer>
       <Layout.Content>
         {params.of ? <ScopeLine target={target} /> : null}

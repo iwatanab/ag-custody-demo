@@ -23,7 +23,7 @@ import {
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {typeName} from '#/lexicon'
-import {badgeText, navItems, type NavItem as Item} from '#/shell/nav'
+import {badgeText, DRAWER_ONLY, navItems, type NavItem as Item} from '#/shell/nav'
 import {useStore} from '#/state/store'
 
 /** A count on a nav icon, as Bluesky draws it: a number in a primary pill. */
@@ -54,6 +54,7 @@ function NavItem({item, minimal, count = 0}: {item: Item; minimal: boolean; coun
       to={item.href}
       label={count ? `${item.label}, ${count} new` : item.label}
       selected={selected}
+      here={path === item.href}
       style={[a.flex_row, a.align_center, a.p_md, a.rounded_full, a.gap_sm]}
       hoverStyle={t.atoms.bg_contrast_25}>
       <View style={[a.align_center, a.justify_center, {width: 24, height: 24}]}>
@@ -113,7 +114,7 @@ export function LeftNav() {
   const store = useStore()
   const insets = useSafeAreaInsets()
   const {leftNavMinimal, centerColumnOffset} = useLayoutBreakpoints()
-  const items = navItems(store.viewer)
+  const items = navItems(store.viewer).filter(i => !DRAWER_ONLY.includes(i.key))
   const content = (
     <>
       <Link to="/" label="Hypercerts, home" style={[a.pb_lg, a.pt_xs, !leftNavMinimal && a.pl_sm, a.self_start]}>

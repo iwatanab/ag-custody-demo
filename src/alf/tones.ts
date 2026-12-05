@@ -23,6 +23,10 @@ export function tones(t: Theme) {
     /** Positive and negative words. */
     positiveText: light ? p.positive_700 : p.positive_500,
     negativeText: p.negative_600,
+    /** A liked heart and its count: Bluesky's pink, at the step that passes. */
+    like: light ? '#D61F69' : dim ? '#F472B6' : '#EC4899',
+    /** A reposted record's icon and count. */
+    repost: light ? p.positive_700 : p.positive_500,
   }
 }
 

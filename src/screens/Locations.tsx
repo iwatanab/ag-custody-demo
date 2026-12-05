@@ -37,7 +37,7 @@ function Chip({label, selected, onPress}: {label: string; selected: boolean; onP
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{checked: selected}}
+      aria-checked={selected}
       accessibilityLabel={label}
       onPress={onPress}
       style={[a.rounded_full, a.border, {paddingHorizontal: 12, paddingVertical: 6}, selected ? {backgroundColor: t.palette.contrast_900, borderColor: t.palette.contrast_900} : t.atoms.border_contrast_low]}>
@@ -219,7 +219,7 @@ export function LocationsScreen() {
           )
           const style = [gutters, a.py_sm, i > 0 && [a.border_t, t.atoms.border_contrast_low], on && t.atoms.bg_contrast_25]
           return onMap ? (
-            <Pressable key={r.uri} accessibilityRole="button" accessibilityState={{selected: on}} accessibilityLabel={`Show ${r.value.name ?? 'location'} on the map`} onPress={() => setSelected(on ? undefined : r.uri)} style={({hovered}: any) => [style, hovered && t.atoms.bg_contrast_25]}>
+            <Pressable key={r.uri} accessibilityRole="button" aria-selected={on} accessibilityLabel={`Show ${r.value.name ?? 'location'} on the map`} onPress={() => setSelected(on ? undefined : r.uri)} style={({hovered}: any) => [style, hovered && t.atoms.bg_contrast_25]}>
               {row}
             </Pressable>
           ) : (

@@ -42,15 +42,17 @@ python3 scripts/critique.py           # screenshots and automated UI checks
 | Screen | Route | What it presents |
 | --- | --- | --- |
 | Sign in | any, signed out | Sign in to an account the demo PDS hosts |
-| Activity claims | `/` | The account's activity claims and claims naming it as a contributor, on a shared time scale, filtered by work scope tag |
-| Notifications | `/notifications` | Records other accounts wrote about the account's records or account, newest first, each with the answer the lexicons provide: an acknowledgement (acknowledged or rejected, with a comment) or a badge response |
-| Any record | `/at/{did}/{collection}/{rkey}` | The record, the records that reference it grouped by type with the property they reference it through, and the raw record. `?cid=` shows an earlier version that a strong reference is pinned to |
-| New record | `/new`, `/new/{nsid}` | Every record type in the documentation's sections; `?about=` lists only the types that can point at a record or account. The editor is generated from the lexicon, checks the record as it is written and shows it exactly as stored before writing |
+| Home | `/` | The timeline: records by the accounts the account follows, records anyone wrote about its records, and its own, newest first. Runs of records by one account are one card with their chart or map; reposts show who reposted; answers sit under what they answer. Like, repost, write about and the "⋯" menu under every record |
+| Search | `/search` | Accounts first, then records by type, three of each until asked for all. Without a query: recent searches, the metrics measured, every account (with Follow) and the other ways in |
+| Notifications | `/notifications` | Records other accounts wrote about the account's records or account, grouped as social apps group them. Records the lexicons expect an answer to offer it in place (acknowledgement or badge response); the Unanswered tab holds only those, with "Acknowledge all" for a run |
+| Any record | `/at/{did}/{collection}/{rkey}` | The record, its answer controls and action bar, the records that reference it grouped by type with their answers under them, and the raw record (folded). `?cid=` shows an earlier version that a strong reference is pinned to |
+| New record | `/new`, `/new/{nsid}` | Recently used types, then every record type in the documentation's sections; `?about=` lists only the types that can point at a record or account. The editor is generated from the lexicon, suggests the values already in use for a property, keeps drafts, checks the record as it is written and shows it exactly as stored before writing |
 | Edit record | `/at/{did}/{collection}/{rkey}/edit` | Updates a record in place (same AT-URI, new CID) |
 | Locations | `/locations` | A map with satellite imagery of every location in a scope (`?of=` a record, a collection or an account; the signed-in account by default). Shade shapes by any measurement metric; press one to see what is recorded there |
 | Measurements | `/measurements` | Every metric in a scope with its values at a glance; a metric's page charts every value, maps the located ones and lists the records |
 | Collections | `/collections` | Collections with their items, weights and boards |
-| Profile | `/at/{did}` | An account's profile and its repo, one tab per collection |
+| Profile | `/at/{did}` | An account's profile (Follow, or Edit profile for your own), what its repo sums to, and three tabs: activity claims, collections, and every record by type |
+| Records, by date | `/timeline` | Every record of a scope and every record about them, by month |
 | Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type with its records and its schema |
 | Settings | `/settings` | The account, its repo (download, discard device changes), appearance |
 
@@ -87,6 +89,14 @@ metre per pixel in the United States). Set `EXPO_PUBLIC_IMAGERY_URL`,
 `EXPO_PUBLIC_IMAGERY_MAX_ZOOM` and `EXPO_PUBLIC_IMAGERY_ATTRIBUTION` to use
 another provider (`src/lib/tiles.ts`).
 
+## Principles and UX framework
+
+[`docs/PRINCIPLES.md`](docs/PRINCIPLES.md) lists the app's first principles,
+each with a test. [`docs/UX.md`](docs/UX.md) is the framework for finding what
+to change: the jobs any account comes to do, the lenses to walk them with,
+the social-app patterns translated into Hypercerts terms, a review of the
+app's foundational structures, and a scored backlog.
+
 ## Critique
 
 [`docs/CRITIQUE.md`](docs/CRITIQUE.md) is the loop every interface change
@@ -120,5 +130,5 @@ src/lexicon      lexicon documents, documented names, validation
 src/state        session, store and device storage
 src/lib          pure functions with tests
 tests            unit tests, demo data validity, vocabulary policy
-docs             critique rubric and log
+docs             principles, UX framework, critique rubric and log
 ```

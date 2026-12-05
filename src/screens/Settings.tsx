@@ -8,23 +8,15 @@ import {Pressable, View} from 'react-native'
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {tones} from '#/alf/tones'
 import {Download, SignOut, Trash} from '#/components/icons'
 import * as Layout from '#/components/Layout'
+import {Link} from '#/components/Link'
 import {H2, Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
+import {download} from '#/lib/download'
 import {useShell} from '#/shell/context'
 import {useSession, useStore} from '#/state/store'
-
-/** Downloads the repo's records as JSON: one object per record, as getRecord returns them. */
-function download(name: string, data: unknown) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'})
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 
 function Segmented<T extends string>({label, options, value, onChange}: {label: string; options: {value: T; label: string}[]; value: T; onChange: (v: T) => void}) {
   const t = useTheme()
@@ -38,7 +30,7 @@ function Segmented<T extends string>({label, options, value, onChange}: {label: 
             <Pressable
               key={o.value}
               accessibilityRole="radio"
-              accessibilityState={{checked: selected}}
+              aria-checked={selected}
               accessibilityLabel={o.label}
               onPress={() => onChange(o.value)}
               style={[a.flex_1, a.align_center, a.rounded_full, a.py_sm, selected && [t.atoms.bg, t.atoms.shadow_sm]]}>
@@ -104,7 +96,7 @@ export function SettingsScreen() {
                 label="Download your records as JSON"
                 size="small"
                 color="secondary"
-                onPress={() => download(`${store.handle(did)}-records.json`, repo.map(r => ({uri: r.uri, cid: r.cid, value: r.value})))}>
+                onPress={() => download(`${store.handle(did)}-records.json`, JSON.stringify(repo.map(r => ({uri: r.uri, cid: r.cid, value: r.value})), null, 2))}>
                 <ButtonIcon icon={Download} />
                 <ButtonText>Download records</ButtonText>
               </Button>
@@ -170,6 +162,11 @@ export function SettingsScreen() {
           <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
             The design system is ported from Bluesky&apos;s open-source app (MIT). Text is set in Inter (SIL Open Font License). Icons are Lucide (ISC).
           </Text>
+          <View style={[a.flex_row]}>
+            <Link to="/lexicons" label="Lexicons: every record type and property">
+              {({hovered}) => <Text style={[a.text_md, {color: tones(t).link, lineHeight: 24}, hovered && a.underline]}>Lexicons: every record type and property</Text>}
+            </Link>
+          </View>
         </View>
       </Layout.Content>
     </Layout.Screen>

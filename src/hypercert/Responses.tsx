@@ -18,6 +18,7 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {CircleCheck, CircleX} from '#/components/icons'
 import {Input} from '#/components/Input'
 import {Link} from '#/components/Link'
+import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {propertyName, typeName} from '#/lexicon'
 import {type AtRecord, isStrongRef, parseAtUri, recordHref, type StrongRef} from '#/lib/at'
@@ -92,9 +93,10 @@ export function AnswerPill({answer}: {answer: AtRecord}) {
 }
 
 /** Shows the viewer's answer, or the buttons to give one. */
-export function ResponseControls({record, compact}: {record: AtRecord; compact?: boolean}) {
+export function ResponseControls({record, compact, comment: offerComment = true}: {record: AtRecord; compact?: boolean; comment?: boolean}) {
   const t = useTheme()
   const store = useStore()
+  const toast = useToast()
   const [commenting, setCommenting] = useState(false)
   const [comment, setComment] = useState('')
   const ask = askOf(record, store)
@@ -111,7 +113,16 @@ export function ResponseControls({record, compact}: {record: AtRecord; compact?:
             “{answer.value.comment}”
           </Text>
         ) : null}
-        <Button label="Withdraw your answer" variant="ghost" color="secondary" size="tiny" onPress={() => store.deleteRecord(answer.uri)}>
+        <Button
+          label="Withdraw your answer"
+          variant="ghost"
+          color="secondary"
+          size="tiny"
+          onPress={() => {
+            const cp = store.checkpoint()
+            store.deleteRecord(answer.uri)
+            toast.show('Answer withdrawn', {label: 'Undo', onPress: () => store.revert(cp, [answer.uri])})
+          }}>
           <ButtonText>Withdraw</ButtonText>
         </Button>
       </View>
@@ -119,10 +130,12 @@ export function ResponseControls({record, compact}: {record: AtRecord; compact?:
   }
 
   const answerWith = (yes: boolean) => {
+    const cp = store.checkpoint()
+    let written: AtRecord
     if (ask.kind === 'badge') {
-      store.createRecord(BADGE_RESPONSE, {badgeAward: ask.award, response: yes ? 'accepted' : 'rejected', createdAt: now()})
+      written = store.createRecord(BADGE_RESPONSE, {badgeAward: ask.award, response: yes ? 'accepted' : 'rejected', createdAt: now()})
     } else {
-      store.createRecord(ACK, {
+      written = store.createRecord(ACK, {
         subject: ask.subject,
         ...(ask.context ? {context: {$type: 'com.atproto.repo.strongRef', ...ask.context}} : {}),
         acknowledged: yes,
@@ -130,6 +143,10 @@ export function ResponseControls({record, compact}: {record: AtRecord; compact?:
         createdAt: now(),
       })
     }
+    toast.show(ask.kind === 'badge' ? (yes ? 'Accepted' : 'Rejected') : yes ? 'Acknowledged' : 'Rejected', {
+      label: 'Undo',
+      onPress: () => store.revert(cp, [written.uri]),
+    })
     setCommenting(false)
     setComment('')
   }
@@ -148,7 +165,7 @@ export function ResponseControls({record, compact}: {record: AtRecord; compact?:
           <ButtonIcon icon={CircleX} />
           <ButtonText>{noWord}</ButtonText>
         </Button>
-        {ask.kind === 'acknowledgement' && !commenting && (
+        {ask.kind === 'acknowledgement' && !commenting && offerComment && (
           <Button label="Add a comment" size="small" variant="ghost" color="secondary" onPress={() => setCommenting(true)}>
             <ButtonText>Add a comment</ButtonText>
           </Button>
@@ -156,4 +173,26 @@ export function ResponseControls({record, compact}: {record: AtRecord; compact?:
       </View>
     </View>
   )
+}
+
+/**
+ * The cases the lexicons name as calling for an answer: an evaluation of your
+ * record, your record's inclusion in a collection, being named in an activity
+ * claim, and a badge award. Other records about yours can still be answered,
+ * but do not wait for one.
+ */
+const AWAITED = new Set(['org.hypercerts.context.evaluation', 'org.hypercerts.collection', 'org.hypercerts.claim.activity', 'app.certified.badge.award'])
+
+/** Whether a record is one the lexicons expect the viewer to answer. */
+export function awaits(record: AtRecord, store: Store) {
+  return AWAITED.has(record.value.$type) && !!askOf(record, store)
+}
+
+/** Records about the viewer's that wait for an answer and have none, newest first. */
+export function unanswered(store: Store) {
+  return store.inbound().filter(n => {
+    if (!AWAITED.has(n.record.value.$type)) return false
+    const ask = askOf(n.record, store)
+    return !!ask && !answerOf(ask, store)
+  })
 }

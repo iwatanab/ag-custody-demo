@@ -6,7 +6,7 @@
  * the property names (propertyName) and the help text is the lexicon's own
  * description.
  */
-import {useState} from 'react'
+import {createContext, useContext, useState} from 'react'
 import {Pressable, View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
@@ -19,8 +19,14 @@ import {BlobInput} from '#/hypercert/editor/BlobInput'
 import {AccountPicker, RecordPicker} from '#/hypercert/editor/Pickers'
 import {absoluteRef, type LexProp, propertyName, recordType, resolveRef, STRONG_REF} from '#/lexicon'
 import {DID_REF, fromDatetime, objectDef, refTargets, toDatetime} from '#/lib/compose'
+import {firstSentence} from '#/lib/format'
+import {matching, valuesInUse} from '#/lib/suggest'
+import {useStore} from '#/state/store'
 
 type Change = (v: unknown) => void
+
+/** The record type being edited, so a property's editor can offer the values already in use for it. */
+const EditingType = createContext<string | undefined>(undefined)
 
 /** Properties set by the app rather than by hand. */
 const AUTOMATIC = new Set(['createdAt'])
@@ -35,11 +41,7 @@ const unsupported = (p: LexProp, base: string): boolean => {
 }
 
 /** The first sentence of a description, for help text under a label. */
-const brief = (d?: string) => {
-  if (!d) return undefined
-  const m = d.match(/^.*?[.!?](\s|$)/)
-  return (m ? m[0] : d).trim()
-}
+const brief = (d?: string) => (d ? firstSentence(d) : undefined)
 
 export function RecordEditor({
   nsid,
@@ -90,6 +92,7 @@ export function RecordEditor({
   )
 
   return (
+    <EditingType.Provider value={nsid}>
     <View style={[a.gap_xl]}>
       {req.map(row)}
       {opt.length > 0 && (
@@ -97,7 +100,7 @@ export function RecordEditor({
           {opt.length > 3 && (
             <Pressable
               accessibilityRole="button"
-              accessibilityState={{expanded: showOptional}}
+              aria-expanded={showOptional}
               accessibilityLabel={`Optional properties, ${optionalSet} of ${opt.length} set`}
               onPress={() => setMore(!more)}
               style={[a.flex_row, a.align_center, a.gap_sm, a.py_sm, a.border_t, t.atoms.border_contrast_low]}>
@@ -112,6 +115,7 @@ export function RecordEditor({
         </View>
       )}
     </View>
+    </EditingType.Provider>
   )
 }
 
@@ -137,15 +141,15 @@ export function PropertyEditor({
   const label = propertyName(name)
   return (
     <Labeled label={label} hint={nested ? undefined : brief(prop.description)} error={error} required={required}>
-      <ValueEditor label={label} prop={prop} base={base} value={value} onChange={onChange} />
+      <ValueEditor label={label} prop={prop} base={base} value={value} onChange={onChange} property={nested ? undefined : name} />
     </Labeled>
   )
 }
 
-function ValueEditor({label, prop, base, value, onChange}: {label: string; prop: LexProp; base: string; value: unknown; onChange: Change}) {
+function ValueEditor({label, prop, base, value, onChange, property}: {label: string; prop: LexProp; base: string; value: unknown; onChange: Change; property?: string}) {
   switch (prop.type) {
     case 'string':
-      return <StringEditor label={label} prop={prop} value={value} onChange={onChange} />
+      return <StringEditor label={label} prop={prop} value={value} onChange={onChange} property={property} />
     case 'integer':
       return (
         <Input
@@ -178,7 +182,39 @@ function Unsupported() {
   return <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>This app does not edit this kind of value.</Text>
 }
 
-function StringEditor({label, prop, value, onChange}: {label: string; prop: LexProp; value: unknown; onChange: Change}) {
+/** Chips that fill a property with a value: "Today" for dates, values in use for text. */
+function Suggestions({label, values, onPick, describe}: {label: string; values: string[]; onPick: (v: string) => void; describe?: (v: string) => string}) {
+  const t = useTheme()
+  if (!values.length) return null
+  return (
+    <View accessibilityLabel={label} style={[a.flex_row, a.flex_wrap, a.gap_xs, a.align_center]}>
+      {values.map(v => (
+        <Pressable
+          key={v}
+          accessibilityRole="button"
+          accessibilityLabel={describe ? describe(v) : `Use ${v}`}
+          onPress={() => onPick(v)}
+          style={({hovered, pressed}: any) => [
+            a.rounded_full,
+            a.border,
+            t.atoms.border_contrast_low,
+            {paddingHorizontal: 10, paddingVertical: 5},
+            (hovered || pressed) && t.atoms.bg_contrast_50,
+          ]}>
+          <Text style={[a.text_sm, t.atoms.text_contrast_high]} numberOfLines={1}>
+            {v}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  )
+}
+
+const today = () => new Date().toISOString().slice(0, 10)
+
+function StringEditor({label, prop, value, onChange, property}: {label: string; prop: LexProp; value: unknown; onChange: Change; property?: string}) {
+  const store = useStore()
+  const nsid = useContext(EditingType)
   const text = typeof value === 'string' ? value : ''
   const set = (s: string) => onChange(s === '' ? undefined : s)
   if (prop.enum || prop.knownValues) {
@@ -193,30 +229,41 @@ function StringEditor({label, prop, value, onChange}: {label: string; prop: LexP
     )
   }
   if (prop.format === 'datetime') {
+    const date = fromDatetime(value)
     return (
-      <Input
-        label={label}
-        value={fromDatetime(value)}
-        onChangeText={s => onChange(s.trim() === '' ? undefined : toDatetime(s))}
-        placeholder="YYYY-MM-DD"
-        mono
-        autoCapitalize="none"
-      />
+      <View style={[a.gap_sm]}>
+        <Input
+          label={label}
+          value={date}
+          onChangeText={s => onChange(s.trim() === '' ? undefined : toDatetime(s))}
+          placeholder="YYYY-MM-DD"
+          mono
+          autoCapitalize="none"
+        />
+        {date !== today() ? (
+          <Suggestions label={`${label}: quick values`} values={['Today']} describe={() => `${label}: today`} onPick={() => onChange(toDatetime(today()))} />
+        ) : null}
+      </View>
     )
   }
   const long = (prop.maxGraphemes ?? 0) > 300 || (prop.maxLength ?? 0) > 3000
   const mono = ['uri', 'at-uri', 'did', 'cid', 'nsid', 'tid', 'record-key', 'handle', 'at-identifier'].includes(prop.format ?? '')
+  // The network's own values for this property, narrowed by what is typed.
+  const inUse = nsid && property && !prop.format && !long ? matching(valuesInUse(store.records, nsid, property), text) : []
   return (
-    <Input
-      label={label}
-      value={text}
-      onChangeText={set}
-      multiline={long}
-      mono={mono}
-      autoCapitalize={mono ? 'none' : 'sentences'}
-      keyboardType={prop.format === 'uri' ? 'url' : 'default'}
-      placeholder={prop.format === 'uri' ? 'https://' : prop.format === 'language' ? 'en' : undefined}
-    />
+    <View style={[a.gap_sm]}>
+      <Input
+        label={label}
+        value={text}
+        onChangeText={set}
+        multiline={long}
+        mono={mono}
+        autoCapitalize={mono ? 'none' : 'sentences'}
+        keyboardType={prop.format === 'uri' ? 'url' : 'default'}
+        placeholder={prop.format === 'uri' ? 'https://' : prop.format === 'language' ? 'en' : undefined}
+      />
+      <Suggestions label={`${label}: values in use`} values={inUse} onPick={set} />
+    </View>
   )
 }
 
@@ -231,7 +278,7 @@ export function Choices({label, options, labels, value, onChange}: {label: strin
           <Pressable
             key={o}
             accessibilityRole="radio"
-            accessibilityState={{checked: selected}}
+            aria-checked={selected}
             accessibilityLabel={labels?.[o] ?? o}
             onPress={() => onChange(selected ? undefined : o)}
             style={[

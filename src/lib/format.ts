@@ -17,6 +17,25 @@ export function formatDate(iso: string, withTime = false) {
   return `${date}, ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
 }
 
+/**
+ * How long ago, as social apps write it: "now", "5m", "3h", "2d", then the
+ * date ("3 Dec", or "3 Dec 2025" in another year). Future times get the date.
+ */
+export function formatRelative(iso: string, now = Date.now()) {
+  const d = parse(iso)
+  if (!d) return iso
+  const seconds = Math.floor((now - d.getTime()) / 1000)
+  if (seconds >= 0 && seconds < 60) return 'now'
+  const minutes = Math.floor(seconds / 60)
+  if (seconds >= 0 && minutes < 60) return `${minutes}m`
+  const hours = Math.floor(minutes / 60)
+  if (seconds >= 0 && hours < 24) return `${hours}h`
+  const days = Math.floor(hours / 24)
+  if (seconds >= 0 && days < 7) return `${days}d`
+  const date = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
+  return d.getUTCFullYear() === new Date(now).getUTCFullYear() ? date : `${date} ${d.getUTCFullYear()}`
+}
+
 /** A compact range: "1 Jan – 31 Dec 2026", "10 Jan 2025 – 2 Mar 2026". */
 export function formatPeriod(start?: string, end?: string) {
   const s = start ? parse(start) : undefined
@@ -90,3 +109,10 @@ export function placeOn(span: {min: number; max: number}, start?: string, end?: 
 }
 
 export const yearOf = (ms: number) => new Date(ms).getUTCFullYear()
+
+/** The first sentence of a description, for help text. "e.g.", "i.e." and "etc." do not end it. */
+export function firstSentence(text: string) {
+  const masked = text.replace(/\b(e\.g|i\.e|etc|vs|cf)\./gi, m => m.replace(/\./g, '\u0001'))
+  const m = masked.match(/^.*?[.!?](\s|$)/)
+  return (m ? m[0] : masked).trim().replace(/\u0001/g, '.')
+}

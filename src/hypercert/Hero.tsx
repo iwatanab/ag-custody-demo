@@ -56,7 +56,12 @@ export function Banner({image, maxRatio = 3, minRatio = 1.5}: {image: unknown; m
   )
 }
 
-/** The top of a record screen: type, image, title, text and author. */
+/**
+ * The top of a record screen: type, image, title, text and author, then the
+ * record's body (children), then its actions, as a post's action bar sits
+ * under the post. Facts that are details (`after`) follow the actions, so the
+ * actions stay in reach on a phone.
+ */
 export function Hero({
   record,
   title,
@@ -64,6 +69,7 @@ export function Hero({
   image,
   icon,
   children,
+  after,
 }: {
   record: AtRecord
   title: string
@@ -71,6 +77,7 @@ export function Hero({
   image?: unknown
   icon?: Icon
   children?: ReactNode
+  after?: ReactNode
 }) {
   const t = useTheme()
   const gutters = useGutters([0, 'base'])
@@ -91,6 +98,7 @@ export function Hero({
       <Byline record={record} />
       {children}
       <RecordActions record={record} />
+      {after}
     </View>
   )
 }

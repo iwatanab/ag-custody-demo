@@ -57,8 +57,15 @@ subject; the app must never take it on.
   attribution. Maps inside pages are `MapPreview`; only the Locations screen
   uses `InteractiveMap`.
 - Status never relies on colour alone. Only data moves.
+- Design decisions trace to `docs/PRINCIPLES.md` (first principles, lower
+  number wins). New interface work is found and scored with `docs/UX.md`
+  (jobs, lenses, social patterns, backlog).
 - Interface changes follow `docs/CRITIQUE.md`; log findings in
   `docs/critique-log.md`.
+- Use the shared interaction layer: `useToast` for what a write did (with
+  Undo through `store.checkpoint()`/`store.revert()`), `MenuButton` for
+  secondary actions, `ActionBar` under records, `FollowButton` for accounts.
+  Pointer records (like, repost, follow) go through `src/hypercert/social.ts`.
 - Work on a feature branch and open a pull request. Do not push to `main`.
 
 ## Commands
@@ -87,5 +94,6 @@ subject; the app must never take it on.
   `/edit` to update one.
 - `src/state`: the session, the store (demo records plus the account's writes)
   and device storage.
-- `src/lib`: pure functions with tests (repo index, editor helpers, formatting,
-  series, treemap, search, navigation).
+- `src/lib`: pure functions with tests (repo index and undo, timeline and
+  notification grouping, editor helpers and memory, formatting, series,
+  treemap, search, navigation, scopes, maps).

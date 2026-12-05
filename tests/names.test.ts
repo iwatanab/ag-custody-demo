@@ -73,9 +73,11 @@ import {placeOf} from '#/lib/nav'
 describe('navigation', () => {
   const viewer = 'did:plc:viewer'
   it('puts each page in exactly one place', () => {
-    expect(placeOf('/', viewer)).toBe('activity')
-    expect(placeOf('/at/did:plc:other/org.hypercerts.claim.activity/3abc', viewer)).toBe('activity')
-    expect(placeOf(`/at/${viewer}/org.hypercerts.claim.activity/3abc`, viewer)).toBe('activity')
+    expect(placeOf('/', viewer)).toBe('home')
+    expect(placeOf('/at/did:plc:other/org.hypercerts.claim.activity/3abc', viewer)).toBeUndefined()
+    expect(placeOf(`/at/${viewer}/org.hypercerts.claim.activity/3abc`, viewer)).toBe('profile')
+    expect(placeOf('/search', viewer)).toBe('search')
+    expect(placeOf('/timeline', viewer)).toBe('profile')
     expect(placeOf('/at/did:plc:other/org.hypercerts.collection/3abc', viewer)).toBe('collections')
     expect(placeOf('/notifications', viewer)).toBe('notifications')
     expect(placeOf(`/at/${viewer}`, viewer)).toBe('profile')

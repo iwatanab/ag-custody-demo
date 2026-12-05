@@ -20,7 +20,8 @@ export function BottomBar() {
   const path = usePathname()
   const {bottom} = useSafeAreaInsets()
   const {setFooterHeight} = useShell()
-  const items = navItems(store.viewer).filter(i => BOTTOM_BAR_KEYS.includes(i.key))
+  const all = navItems(store.viewer)
+  const items = BOTTOM_BAR_KEYS.map(k => all.find(i => i.key === k)!)
   return (
     <View
       role="navigation"
@@ -45,6 +46,7 @@ export function BottomBar() {
             to={item.href}
             label={item.key === 'notifications' && store.unread ? `${item.label}, ${store.unread} new` : item.label}
             selected={selected}
+            here={path === item.href}
             style={[a.flex_1, a.align_center, a.justify_center, {paddingTop: 13, paddingBottom: 4, height: 54}]}>
               {item.key === 'profile' ? (
                 <View

@@ -26,9 +26,13 @@ import {prune, validateRecord} from '#/lexicon/validate'
 import {isDid, parseAtUri, recordHref, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
 import {errorPath, finishValue, startValue, typesAbout} from '#/lib/compose'
+import {firstSentence} from '#/lib/format'
+import {recentTypes} from '#/lib/suggest'
+import {POINTERS} from '#/hypercert/social'
 import {useStore} from '#/state/store'
+import {read, readNow, write} from '#/state/storage'
+import {useToast} from '#/components/Toast'
 
-const firstSentence = (d: string) => (d.match(/^.*?[.!?](\s|$)/)?.[0] ?? d).trim()
 const literalKey = (nsid: string) => {
   const k = recordType(nsid)?.key ?? 'tid'
   return k.startsWith('literal:') ? k.slice('literal:'.length) : undefined
@@ -41,8 +45,15 @@ export function NewRecordScreen() {
   const gutters = useGutters([0, 'base'])
   const {about} = useLocalSearchParams<{about?: string}>()
   const target = about ? String(about) : undefined
-  const allowed = useMemo(() => (target ? new Set(typesAbout(target).map(x => x.nsid)) : undefined), [target])
+  // Likes, reposts and follows are one press from the action bar, not forms.
+  const allowed = useMemo(() => (target ? new Set(typesAbout(target).map(x => x.nsid).filter(n => !POINTERS.has(n))) : undefined), [target])
   const targetRecord = target && !isDid(target) ? store.get(target) : undefined
+  // What this account writes most, learned from its repo (never from a role).
+  const recent = useMemo(
+    () => recentTypes(store.repo(store.viewer), new Set([...POINTERS, 'org.hypercerts.context.acknowledgement', 'app.certified.badge.response'])).filter(n => !allowed || allowed.has(n)),
+    [store, allowed],
+  )
+  const sections = recent.length ? [{title: 'Recently used', types: recent}, ...SECTIONS] : SECTIONS
 
   return (
     <Layout.Screen>
@@ -69,7 +80,7 @@ export function NewRecordScreen() {
             </View>
           ) : null}
         </View>
-        {SECTIONS.map(section => {
+        {sections.map(section => {
           const types = section.types.filter(nsid => !allowed || allowed.has(nsid))
           if (!types.length) return null
           return (
@@ -120,7 +131,7 @@ export function NewRecordOfTypeScreen() {
   const target = about ? String(about) : undefined
   const targetCid = cid ? String(cid) : target && !isDid(target) ? store.get(target)?.cid : undefined
   const initial = useMemo(() => startValue(String(nsid), target ? {target, cid: targetCid} : undefined), [nsid, target, targetCid])
-  return <ComposeScreen nsid={String(nsid)} initial={initial} />
+  return <ComposeScreen nsid={String(nsid)} initial={initial} draftKey={`draft:${nsid}:${target ?? ''}`} />
 }
 
 /** `/at/{repo}/{collection}/{rkey}/edit` */
@@ -150,7 +161,39 @@ export function EditRecordScreen() {
   return <ComposeScreen nsid={String(params.collection)} initial={value} editing={record.uri} />
 }
 
-function ComposeScreen({nsid, initial, editing}: {nsid: string; initial: Record<string, unknown>; editing?: string}) {
+/**
+ * Keeps an unfinished new record on the device as it is typed, and offers it
+ * back when the same form is opened again, as social apps keep drafts.
+ */
+function useDraft(key: string | undefined, initial: Record<string, unknown>, value: Record<string, unknown>, setValue: (v: Record<string, unknown>) => void) {
+  const toast = useToast()
+  const restored = useRef(false)
+  useEffect(() => {
+    if (!key || restored.current) return
+    restored.current = true
+    const offer = (saved: Record<string, unknown> | null | undefined) => {
+      if (!saved || JSON.stringify(saved) === JSON.stringify(initial)) return
+      setValue(saved)
+      toast.show('Draft restored', {
+        label: 'Discard',
+        onPress: () => {
+          setValue(initial)
+          write(key, null)
+        },
+      })
+    }
+    if (IS_WEB) offer(readNow<Record<string, unknown> | null>(key))
+    else read<Record<string, unknown> | null>(key).then(offer)
+  }, [key, initial, setValue, toast])
+  useEffect(() => {
+    if (!key || !restored.current) return
+    const id = setTimeout(() => write(key, JSON.stringify(value) === JSON.stringify(initial) ? null : value), 400)
+    return () => clearTimeout(id)
+  }, [key, value, initial])
+  return () => key && write(key, null)
+}
+
+function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initial: Record<string, unknown>; editing?: string; draftKey?: string}) {
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
   const store = useStore()
@@ -158,6 +201,8 @@ function ComposeScreen({nsid, initial, editing}: {nsid: string; initial: Record<
   const gutters = useGutters([0, 'base'])
   const type = recordType(nsid)
   const [value, setValue] = useState<Record<string, unknown>>(initial)
+  const clearDraft = useDraft(draftKey, initial, value, setValue)
+  const toast = useToast()
   const [reviewing, setReviewing] = useState(false)
   const [attempted, setAttempted] = useState(false)
   const [rkey] = useState(() => (editing ? parseAtUri(editing).rkey : literalKey(nsid) ?? tid()))
@@ -182,7 +227,9 @@ function ComposeScreen({nsid, initial, editing}: {nsid: string; initial: Record<
   const save = () => {
     const {$type: _t, ...v} = full
     const record = editing ? store.putRecord(editing, v) : store.createRecord(nsid, v, rkey)
+    clearDraft()
     router.replace(recordHref(record.uri) as never)
+    toast.show(`${typeName(nsid)} ${editing ? 'updated' : 'created'}`)
   }
 
   if (!type) {

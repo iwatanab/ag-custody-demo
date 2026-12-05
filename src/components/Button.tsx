@@ -113,7 +113,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{disabled: isDisabled}}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}

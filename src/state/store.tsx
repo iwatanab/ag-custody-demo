@@ -20,7 +20,7 @@ import {IS_WEB} from '#/env'
 import {recordType} from '#/lexicon'
 import {type AtRecord, isAtUri, isDid, parseAtUri, type StrongRef, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
-import {applyWrites, type Backlink, buildIndex, type LocalBlob, newest, type Writes} from '#/lib/repo'
+import {applyWrites, type Backlink, buildIndex, type LocalBlob, newest, revertWrites, type Writes} from '#/lib/repo'
 import {localBlobs} from '#/components/BlobImage'
 import {read, readNow, write} from '#/state/storage'
 
@@ -33,7 +33,7 @@ export type Resolved =
   | {state: 'found'; record: AtRecord; cidMatches: boolean; earlier?: AtRecord}
   | {state: 'missing'; uri: string}
 
-export type {LocalBlob} from '#/lib/repo'
+export type {LocalBlob, Writes} from '#/lib/repo'
 
 const EMPTY: Writes = {records: {}, history: [], blobs: {}}
 
@@ -64,10 +64,15 @@ export type Store = {
   localBlob: (cid: string) => LocalBlob | undefined
   /** How many records the viewer has written on this device. */
   writeCount: number
+  /** The device's writes as they are now, to return to with `revert`. */
+  checkpoint: () => Writes
+  /** Puts the given records back as a checkpoint had them: undo. */
+  revert: (checkpoint: Writes, uris: string[]) => void
   resetWrites: () => void
 }
 
 const identities = demoIdentities as Record<string, {handle: string}>
+const DEMO_URIS = new Set((demoRecords as AtRecord[]).map(r => r.uri))
 const Ctx = createContext<Store | null>(null)
 
 const WRITES_KEY = 'repo.writes'
@@ -177,7 +182,14 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
     (uri: string) => {
       update(w => {
         const previous = index.byUri.get(uri)
-        return {...w, records: {...w.records, [uri]: null}, history: previous ? [...w.history, previous] : w.history}
+        const history = previous ? [...w.history, previous] : w.history
+        // A record only this device wrote leaves no trace; a demo record is
+        // marked deleted over the demo data.
+        if (!DEMO_URIS.has(uri)) {
+          const {[uri]: _, ...records} = w.records
+          return {...w, records, history}
+        }
+        return {...w, records: {...w.records, [uri]: null}, history}
       })
     },
     [update, index],
@@ -250,6 +262,8 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       addBlob: (blob, cid) => update(w => ({...w, blobs: {...w.blobs, [cid]: blob}})),
       localBlob: cid => writes.blobs[cid],
       writeCount: Object.keys(writes.records).length,
+      checkpoint: () => writes,
+      revert: (cp, uris) => update(w => revertWrites(w, cp, uris)),
       resetWrites: () => update(() => EMPTY),
     }
   }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList, seenAt, seenAtOrDefault])
