@@ -1,9 +1,11 @@
 node_modules/
-build/
-.svelte-kit/
-.env
-.env.*
-!.env.example
+dist/
+.expo/
+expo-env.d.ts
 *.log
 .DS_Store
-demo/demo-state.json
+.env
+.env.*
+dist-native/
+shots/
+web-build/

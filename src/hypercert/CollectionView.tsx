@@ -1,0 +1,158 @@
+/**
+ * A collection: its banner and avatar, then its `items` with their weights as
+ * shares, the activity claims among them placed on one time scale, and the
+ * collections nested inside it.
+ */
+import {View} from 'react-native'
+
+import {atoms as a, useGutters, useTheme} from '#/alf'
+import {Avatar} from '#/components/Avatar'
+import {BlobImage, imageOf} from '#/components/BlobImage'
+import {Collection as CollectionIcon, Location, typeIcon, VocabularyTag} from '#/components/icons'
+import {Link} from '#/components/Link'
+import {H1, Text} from '#/components/Typography'
+import {BacklinkSections} from '#/hypercert/Backlinks'
+import {Fields, hasFields} from '#/hypercert/Fields'
+import {Byline} from '#/hypercert/Hero'
+import {LocationCard} from '#/hypercert/LocationCard'
+import {PeriodBar, PeriodText} from '#/hypercert/Period'
+import {Pill, TagPill, TypePill} from '#/hypercert/Pills'
+import {RecordPanel} from '#/hypercert/RecordPanel'
+import {Section} from '#/hypercert/Section'
+import {headline, subline} from '#/hypercert/summary'
+import {fieldName, typeName} from '#/lexicon'
+import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
+import {percent, shares, spanOf} from '#/lib/format'
+import {useStore} from '#/state/store'
+
+const SHOWN = ['type', 'title', 'shortDescription', 'shortDescriptionFacets', 'description', 'avatar', 'banner', 'items', 'location', 'tags']
+
+export function CollectionView({record}: {record: AtRecord}) {
+  const t = useTheme()
+  const store = useStore()
+  const gutters = useGutters([0, 'base'])
+  const v = record.value
+  const items = ((v.items ?? []) as {itemIdentifier: {uri: string; cid: string}; itemWeight?: string}[]).filter(i => isStrongRef(i.itemIdentifier))
+  const s = shares(items.map(i => i.itemWeight))
+  const weighted = items.some(i => i.itemWeight)
+  const resolved = items.map((i, n) => ({item: i, share: s[n], record: store.get(i.itemIdentifier.uri)}))
+  const activities = resolved.filter(r => r.record?.value.$type === 'org.hypercerts.claim.activity')
+  const span = (() => {
+    const sp = spanOf(activities.map(r => r.record!.value))
+    if (!sp) return undefined
+    return {min: Date.UTC(new Date(sp.min).getUTCFullYear(), 0, 1), max: Date.UTC(new Date(sp.max).getUTCFullYear() + 1, 0, 1)}
+  })()
+  const tags = ((v.tags ?? []) as {uri: string}[]).map(r => store.get(r.uri)).filter(Boolean) as AtRecord[]
+  const banner = imageOf(v.banner)
+
+  return (
+    <View>
+      <View style={[a.w_full, {aspectRatio: 3}, t.atoms.bg_contrast_25]}>
+        {banner ? <BlobImage image={banner} style={{width: '100%', height: '100%'}} /> : null}
+      </View>
+      <View style={[gutters, a.pb_lg, a.gap_md]}>
+        <View style={[a.flex_row, a.justify_between, a.align_end, {marginTop: -36}]}>
+          <View style={[a.rounded_md, {padding: 3, backgroundColor: t.atoms.bg.backgroundColor}]}>
+            <Avatar image={v.avatar} size={72} shape="record" seed={record.uri} icon={CollectionIcon} />
+          </View>
+        </View>
+        <View style={[a.flex_row, a.gap_xs, a.flex_wrap]}>
+          <TypePill nsid="org.hypercerts.collection" />
+          {v.type ? <Pill label={v.type} tone="primary" /> : null}
+        </View>
+        <H1 style={[a.text_2xl, a.font_bold, a.leading_tight]}>{v.title}</H1>
+        {v.shortDescription ? <Text style={[a.text_lg, a.leading_snug, t.atoms.text_contrast_high]}>{v.shortDescription}</Text> : null}
+        <Byline record={record} />
+        {typeof v.description?.value === 'string' ? (
+          <Text style={[a.text_md, a.leading_relaxed, t.atoms.text_contrast_medium]}>{v.description.value}</Text>
+        ) : null}
+      </View>
+
+      <Section
+        title={fieldName('items')}
+        count={items.length}
+        icon={CollectionIcon}
+        caption={weighted ? `by ${fieldName('itemWeight').toLowerCase()}` : undefined}
+        flush>
+        <View>
+          {resolved.map(({item, share, record: r}, i) => {
+            const collection = parseAtUri(item.itemIdentifier.uri).collection
+            const Icon = typeIcon(collection)
+            const label = r ? headline(r) : item.itemIdentifier.uri
+            return (
+              <Link
+                key={item.itemIdentifier.uri + i}
+                to={recordHref(item.itemIdentifier.uri)}
+                label={`${typeName(collection)}: ${label}`}
+                style={[gutters, a.py_md, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
+                hoverStyle={t.atoms.bg_contrast_25}>
+                <Avatar image={r?.value.image ?? r?.value.avatar} size={44} shape="record" seed={item.itemIdentifier.uri} icon={Icon} />
+                <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
+                  <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+                    <Icon size="xs" style={t.atoms.text_contrast_medium} />
+                    <Text style={[a.text_xs, a.font_medium, t.atoms.text_contrast_medium]} numberOfLines={1}>
+                      {typeName(collection)}
+                      {r ? ` · @${store.handle(parseAtUri(r.uri).repo)}` : ''}
+                    </Text>
+                  </View>
+                  <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]} numberOfLines={2}>
+                    {label}
+                  </Text>
+                  {r && subline(r) ? (
+                    <Text style={[a.text_sm, t.atoms.text_contrast_medium]} numberOfLines={2}>
+                      {subline(r)}
+                    </Text>
+                  ) : null}
+                  {r?.value.$type === 'org.hypercerts.claim.activity' && (
+                    <View style={[a.gap_xs, a.pt_2xs]}>
+                      <PeriodText startDate={r.value.startDate} endDate={r.value.endDate} />
+                      {span && <PeriodBar startDate={r.value.startDate} endDate={r.value.endDate} span={span} />}
+                    </View>
+                  )}
+                </View>
+                {weighted && (
+                  <View style={[a.align_end, a.gap_xs, {width: 64}]} accessible accessibilityLabel={`${fieldName('itemWeight')} ${item.itemWeight ?? 'not set'}`}>
+                    <Text style={[a.text_lg, a.font_semi_bold, {fontVariant: ['tabular-nums']}]}>{item.itemWeight ? percent(share) : '—'}</Text>
+                    <View style={[a.w_full, a.rounded_full, a.overflow_hidden, {height: 4, backgroundColor: t.palette.contrast_50}]}>
+                      <View style={[a.rounded_full, {height: 4, width: `${share * 100}%`, backgroundColor: t.palette.contrast_700}]} />
+                    </View>
+                    {item.itemWeight ? (
+                      <Text style={[a.text_2xs, t.atoms.text_contrast_medium, {fontVariant: ['tabular-nums']}]}>
+                        {fieldName('itemWeight').toLowerCase()} {item.itemWeight}
+                      </Text>
+                    ) : null}
+                  </View>
+                )}
+              </Link>
+            )
+          })}
+        </View>
+      </Section>
+
+      {tags.length > 0 && (
+        <Section title={fieldName('tags')} count={tags.length} icon={VocabularyTag}>
+          <View style={[a.flex_row, a.flex_wrap, a.gap_xs]}>
+            {tags.map(tag => (
+              <TagPill key={tag.uri} tag={tag} />
+            ))}
+          </View>
+        </Section>
+      )}
+
+      {isStrongRef(v.location) && (
+        <Section title={fieldName('location')} icon={Location}>
+          <LocationCard value={v.location} />
+        </Section>
+      )}
+
+      <BacklinkSections target={record.uri} />
+
+      {hasFields(record, SHOWN) && (
+        <Section title="Other properties">
+          <Fields record={record} omit={SHOWN} />
+        </Section>
+      )}
+      <RecordPanel record={record} />
+    </View>
+  )
+}

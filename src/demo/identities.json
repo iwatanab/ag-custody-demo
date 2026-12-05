@@ -1,0 +1,38 @@
+{
+ "did:plc:faxuws5fdwdgcsbfgw4hplnq": {
+  "handle": "maintainers.test"
+ },
+ "did:plc:jw343y5bo6cec4efft3phyug": {
+  "handle": "translators.test"
+ },
+ "did:plc:4zpsgw2h7467noukr4fa37v5": {
+  "handle": "workshops.test"
+ },
+ "did:plc:3hxljfhtvl3tztqc6osj6hyl": {
+  "handle": "datalab.test"
+ },
+ "did:plc:rofoqvv55w5zpw2lrjpahxwb": {
+  "handle": "reviewer.test"
+ },
+ "did:plc:nljcozclekox3z55g6gwcdcw": {
+  "handle": "funder.test"
+ },
+ "did:plc:q7nrcmjy3ichpbqixku3okdd": {
+  "handle": "volunteer.test"
+ },
+ "did:plc:t25coscthfwc42wkouv2or3x": {
+  "handle": "taxhelp.test"
+ },
+ "did:plc:cwvzmaefxaro3okqbfvbdjgv": {
+  "handle": "treecrew.test"
+ },
+ "did:plc:u3p6qiwstasjaolgfaksij6a": {
+  "handle": "oralhistory.test"
+ },
+ "did:plc:gvanjvxk3coeak4k4j62ytqq": {
+  "handle": "access.test"
+ },
+ "did:plc:fr3ctvrqwu5aw3hhbmk65mkm": {
+  "handle": "classes.test"
+ }
+}

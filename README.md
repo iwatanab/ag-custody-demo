@@ -1,126 +1,80 @@
-# Custody Lab
+# Hypercerts
 
-A web app that shows a closed AT Protocol network live, and lets you work as
-any party on it, in that party's own app.
+A React Native app (Expo, with react-native-web) that presents the
+[Hypercerts lexicons](https://github.com/hypercerts-org/hypercerts-lexicon) as
+an app: activity claims, and every record other accounts write about them.
+It runs on web, iOS and Android from one codebase.
 
-The case it uses: tracking a low-carbon grain attribute from field to claim.
-Eleven parties (farms, a data agent, a clearinghouse, an accreditor, a
-verifier, a registry, an elevator, a processor, a brand) each sign their own
-statements as Hypercerts records and five custom `com.marnalun.custody.*`
-records. Nobody holds anyone else's data, and the ledger is recomputed from the
-records by whoever reads them.
+The app is not connected to any network. It reads demo data kept in this repo,
+and every demo record validates against `@hypercerts-org/lexicon` 2.1.0. It
+uses only the record type and property names that the lexicons and the
+Hypercerts documentation use, and it is not tied to any one kind of work.
 
-## What you can do in it
+The previous app in this repo, Custody Lab, is archived unchanged in
+[`archive/custody-lab/`](archive/custody-lab/).
 
-- **Launch apps.** One per account, grouped by user type. Each is signed in as
-  that account. Every action shows the exact record before it is signed, then
-  writes it to that account's repo on the PDS.
-- **Watch the network.** The PLC directory, PDS, Relay, Jetstream, Tap and
-  Hyperindex are drawn as stations. A signed record travels between them as
-  each service reports it. Nothing moves unless a service said so.
-- **Explore everything.** Every repo, collection, record, DID document, Lexicon
-  and event. Each record shows what it points at, what points at it, and
-  whether those seals are intact.
-- **Read the ledger.** Status per field-season, who holds what, and flags for
-  conflicts, over-allocation, rejected retirements and broken seals. Every line
-  opens to the records behind it.
-- **Run the demo.** Create the eleven accounts, publish the 46-statement
-  storyline one at a time or all at once, and reset, all from the Storyline tab.
+## Run it
 
-All data is synthetic. No real farm, boundary, person or company is described.
-
-## Run it locally
-
-Needs Node 22.17 or later.
-
-```
+```sh
 npm install
-npm run dev:net
+npm run web          # dev server in the browser
+npm run ios          # or android: open in Expo Go or a simulator
 ```
 
-That starts a PDS on port 2583 and a PLC directory on port 2582, in memory. In
-a second terminal:
-
-```
-PDS_URL=http://localhost:2583 PLC_URL=http://localhost:2582 \
-DEMO_PASSWORD=local-demo-password SIMULATE_DOWNSTREAM=1 npm run dev
-```
-
-In Windows PowerShell:
-
-```powershell
-$env:PDS_URL = 'http://localhost:2583'
-$env:PLC_URL = 'http://localhost:2582'
-$env:DEMO_PASSWORD = 'local-demo-password'
-$env:SIMULATE_DOWNSTREAM = '1'
-npm run dev
+```sh
+npm run check        # types
+npm test             # unit tests, including lexicon validation of the demo data
+npm run build:web    # static export to dist/
+node scripts/serve.mjs 8081   # serve dist/ with deep links
 ```
 
-Open the address it prints. On the Storyline tab choose "Create the demo
-accounts", then "Publish next statement".
+## What the screens show
 
-`SIMULATE_DOWNSTREAM=1` stands in for the Relay, Jetstream, Tap and Hyperindex,
-and the interface labels every such hop as simulated. To exercise the real
-adapters instead, see "Local development" in `docs/architecture.md`.
+| Screen | Route | What it presents |
+| --- | --- | --- |
+| Activity claims | `/` | Every `org.hypercerts.claim.activity`, newest first, with its period on a shared time scale and counts of the records written about it |
+| Activity claim | `/at/{did}/org.hypercerts.claim.activity/{rkey}` | The claim's work scope, contributors, start and end dates, locations and rights, then the records that reference it, grouped by type, with the property each one references it through |
+| Collection | `/at/{did}/org.hypercerts.collection/{rkey}` | Items with their weights, nested collections, and any board drawn from the collection |
+| Any other record | `/at/{did}/{collection}/{rkey}` | The record's body, its properties as the lexicon defines them, and its inbound references |
+| Account | `/at/{did}` | The account's profile and its records, one tab per collection |
+| Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type, grouped as the Hypercerts documentation groups them, with its records and its schema |
+| New activity claim | `/new` | A form that follows the lexicon's property order, checks the record against the lexicon as it is written, and shows it exactly as it will be stored before it is created (in memory only) |
 
-## Deploy it on Render
+Record routes mirror AT-URIs, so any `at://` URI maps to a page by replacing
+`at://` with `/at/`.
 
-The app deploys from the `Dockerfile` at the root of the repository.
+## Design system
 
-1. In Render choose New, then Web Service, and connect this repository. Use
-   the same workspace and region as the network's other services.
-2. Set the Language field to Docker. Leave Dockerfile Path as it is: the file
-   is at the root of the repository. There is no build command or start command
-   to enter, because the image carries both.
-3. Set the health check path to `/health`.
-4. Set the environment variables listed in `docs/architecture.md`. At least
-   `PDS_URL`, `DEMO_PASSWORD` and `ACCESS_CODE`. `TAP_URL` is the private
-   address Hyperindex already uses to reach Tap.
-5. If `demo/seed-demo.ps1` was run on this network before, set `DEMO_PASSWORD`
-   to the password given to it. The app then opens the existing accounts and
-   recognises the statements already published.
+The layout, type scale, spacing, breakpoints and primitives are Bluesky's ALF
+design system, ported from
+[bluesky-social/social-app](https://github.com/bluesky-social/social-app)
+(MIT) into `src/alf` and `src/components`. As in Bluesky's app:
 
-`render.yaml` describes the same service as a Blueprint, if you prefer to
-create it that way.
+- Desktop web has a left nav, a 600px centre column and a right rail; narrower
+  windows collapse the nav to icons, then move it into a bottom bar and drawer.
+- The web page scrolls as a document; iOS and Android scroll inside the screen.
+- Inter is the typeface on every platform.
 
-Because the app can sign records on the network, set `ACCESS_CODE` on any copy
-others can reach. `READ_ONLY=1` turns it into a viewer.
+Bluesky's icons, logos and images are not copied. Icons are
+[Lucide](https://lucide.dev) (ISC). See [`NOTICE.md`](NOTICE.md).
 
-For custom records to reach the index, Tap's `TAP_COLLECTION_FILTERS` must
-include `com.marnalun.*` and Hyperindex must have the Lexicons in
-`demo/lexicon-bundle.zip`. If either is missing the app shows it: as a hop
-where events stop, or as records marked "unknown schema".
+## Demo data
 
-To run the same image anywhere else:
+`scripts/build-demo.mjs` writes `src/demo/*`: 133 records across 12 repos,
+with images drawn by the script. All names, handles and URLs are made up:
+handles end in `.test` and URLs use `.example` domains. To change the data,
+edit the script and run `npm run demo:build`; the tests check that every
+record validates and that every strong reference carries its target's CID.
 
-```
-docker build -t custody-lab .
-docker run --rm -p 10000:10000 -e PDS_URL=https://pds.example.com -e DEMO_PASSWORD=choose-one custody-lab
-```
-
-Nothing secret is built into the image. Every setting is read from the
-environment when the container starts.
-
-## Check it
+## Layout
 
 ```
-npm run check    # types
-npm test         # 85 unit tests
-npm run build
+src/alf          tokens, themes, breakpoints, fonts
+src/components   Layout, Button, Text, TextField, TabBar, Avatar, icons
+src/shell        left nav, right rail, bottom bar, drawer
+src/hypercert    views of records, driven by the lexicons
+src/screens      screens; src/app holds their routes
+src/lexicon      lexicon documents, documented names, validation
+src/lib          pure functions with tests
+src/state        the in-memory record store and its reference index
 ```
-
-The tests include one per storyline statement proving that its signer can
-produce the same record from a form in their own app.
-
-## Where things are
-
-| Path | What is in it |
-| --- | --- |
-| `docs/design.md` | What the app is, how the screen is laid out, how it moves |
-| `docs/architecture.md` | Services, the event model, writing, security, configuration, deployment |
-| `docs/terminology.md` | The official terms the interface uses, with sources |
-| `docs/critique-framework.md` | How to judge the app; `critique-v1.md` and `critique-v2.md` are two runs of it |
-| `demo/` | The storyline (`demo-plan.txt`), PowerShell scripts that do the same from a terminal, synthetic private files |
-| `lexicons/` | The five `com.marnalun.custody` Lexicons |
-| `src/` | The app |
-| `tools/` | A local network, and stand-ins for the downstream services |

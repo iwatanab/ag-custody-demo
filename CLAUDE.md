@@ -1,53 +1,44 @@
-# ag-custody-demo
+# Hypercerts app
 
-A demo app for a closed AT Protocol network that tracks a low-carbon grain
-attribute from field to claim, using Hypercerts record types plus five custom
-`com.marnalun.custody.*` Lexicons. Read `docs/design.md` first, then
-`docs/architecture.md` and `docs/terminology.md`.
+A React Native app (Expo, with react-native-web) that presents the Hypercerts
+lexicons as an app: activity claims and every record other accounts write about
+them. It runs on in-repo demo data that is valid against
+`@hypercerts-org/lexicon` 2.1.0. It is not connected to any network.
+
+The previous app, Custody Lab, is archived unchanged in `archive/custody-lab/`.
 
 ## Rules
 
-- Synthetic data only. No real farm, boundary, person or company in code, docs
-  or fixtures. Accounts use role names (`willow-farm`, `parcel-clearing`).
-- No secrets in the repository. Passwords, admin keys and access codes come
-  from environment variables.
-- No confidential third-party material, and nothing quoted from it.
-- Labels use the official term where one exists (`docs/terminology.md`).
-  Domain words and protocol words appear together. Custom types are marked.
-- Only data moves. No decorative animation. Status never relies on colour
-  alone.
-- Every profile action signs exactly one record, and shows it before signing.
-- The app never connects to Tap's `/channel`. Hyperindex is its consumer.
-- `demo/private/*` is hashed byte for byte. Never reformat those files.
+- Pure Hypercerts and AT Protocol. Record types and properties are named only
+  as the lexicons and the Hypercerts documentation name them: type names come
+  from `src/lexicon/names.ts`, property labels from `fieldName()`. No
+  use-case or brand words in the interface.
+- Topic-agnostic. Nothing in the app is specific to one kind of work.
+- Synthetic data only. No real person, organization or place in the demo data.
+  Handles end in `.test`; URLs use `.example` domains.
+- Demo data comes from `scripts/build-demo.mjs`. Edit the script and run
+  `npm run demo:build`; never edit `src/demo/*` by hand.
+- Every demo record must validate against its lexicon, and every strong
+  reference must carry its target's CID (`tests/demo.test.ts`).
+- The design system is Bluesky's (ported in `src/alf` and `src/components`).
+  Do not copy Bluesky's icons, logos or images: see `NOTICE.md`.
+- Status never relies on colour alone. Only data moves.
 - Work on a feature branch and open a pull request. Do not push to `main`.
-
-## Stack
-
-SvelteKit 3 with Svelte 5 and TypeScript, the Node adapter, deployed as a
-Render Web Service built from the `Dockerfile`. Colours and type are in
-`docs/design.md`.
-
-SvelteKit 3 differs from older versions: configuration lives in
-`vite.config.ts`, the alias is `#lib/` with the file extension written out, and
-`$app/state` replaces `$app/stores`.
 
 ## Commands
 
-- `npm run check` types, `npm test` unit tests, `npm run build` production build.
-- `npm run dev:net` starts a local PDS and PLC directory. Then run `npm run dev`
-  with `PDS_URL`, `PLC_URL`, `DEMO_PASSWORD` and `SIMULATE_DOWNSTREAM=1`.
-- `npm run dev:standins` starts protocol stand-ins for Relay, Jetstream, Tap
-  and Hyperindex, to exercise the real adapters.
-- `docker build -t custody-lab .` builds the image Render deploys. The
-  Dockerfile copies only what the build reads; a new top-level folder the build
-  needs must be added to it.
+- `npm run check` types, `npm test` unit tests.
+- `npm run web` starts the dev server; `npm run build:web` exports to `dist/`.
+- `node scripts/serve.mjs 8081` serves `dist/` with deep links;
+  `python3 scripts/screenshots.py / --full` photographs routes at phone,
+  tablet and desktop widths.
 
-## Where logic goes
+## Where things go
 
-- Anything derived from records is a pure function in `src/lib/shared/` with a
-  test. The server, the browser and the tests share it.
-- `src/lib/server/writer.ts` is the only code that writes to the network.
-- A new thing a user type can sign is one entry in `ACTIONS`
-  (`src/lib/shared/actions.ts`), plus a prompt in `tasks.ts` if it answers
-  something.
-- Judge changes with `docs/critique-framework.md`.
+- `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF).
+- `src/components`: Bluesky-style primitives (Layout, Button, Text, TabBar…).
+- `src/shell`: left nav, right rail, bottom bar, drawer.
+- `src/hypercert`: views of records, driven by the lexicons.
+- `src/screens` and `src/app`: screens and their routes. Record routes mirror
+  AT-URIs: `/at/{did}/{collection}/{rkey}`.
+- `src/lib`: pure functions with tests (formatting, treemap, search).

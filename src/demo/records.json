@@ -1,0 +1,3489 @@
+[
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/app.certified.actor.profile/self",
+  "cid": "bafyreicg3l5d7ury3nakcr5vhw6nhubxgzuc3ue3ekb75kwmdxnelwnsga",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Parser Maintainers",
+   "description": "A small group that maintains an open-source parsing library.",
+   "langs": [
+    "en"
+   ],
+   "website": "https://maintainers.example",
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibgjbehxzj2hbhwwumiowtpxexxwidieqlialoxuq3v565d64nehm"
+     },
+     "mimeType": "image/png",
+     "size": 1203
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibzukjmoko6xc7hgmvn7b2kppwg2cd2ickp3gofypoys6pkmydi3q"
+     },
+     "mimeType": "image/png",
+     "size": 2766
+    }
+   },
+   "createdAt": "2025-11-03T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/app.certified.actor.profile/self",
+  "cid": "bafyreidl2nvbe23vkxng7neq3c443g7kittixnk3qxkv2qclcndrad7glu",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Guide Translators",
+   "description": "Volunteers who translate technical documentation.",
+   "langs": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiahd6u4m42lsl2cjzhuh6x3fd2ds4qprrj2oj522sq3ume2ewtpu4"
+     },
+     "mimeType": "image/png",
+     "size": 1789
+    }
+   },
+   "createdAt": "2025-11-10T10:30:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.actor.profile/self",
+  "cid": "bafyreib5yoapqg6kt2sbceeqpzoak3kx7xydzg4wgirxc7bppr6jt6md2a",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Repair Workshop Collective",
+   "description": "Runs free public workshops where people repair household items.",
+   "langs": [
+    "en"
+   ],
+   "website": "https://workshops.example",
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreicgqt7lnpi7f5eh4zljd5oa2n7bmb7a2lhc4gn777s547babd4iae"
+     },
+     "mimeType": "image/png",
+     "size": 935
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiaqnpbcercofy3a3dtfv43srzehqgx3ywyt6sjippyjwuf6gfpopq"
+     },
+     "mimeType": "image/png",
+     "size": 11513
+    }
+   },
+   "createdAt": "2025-11-12T08:15:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.actor.profile/self",
+  "cid": "bafyreidym4zb6ohwwfke7af3ea6nk52knnodgw4hcov222w6toln7fyosi",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "River Data Lab",
+   "description": "Publishes open measurement datasets.",
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreihibkcdiguzluydfku4dvlqybehfw4qo3nwrk3tl7uphniaj36muu"
+     },
+     "mimeType": "image/png",
+     "size": 1075
+    }
+   },
+   "createdAt": "2025-11-20T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.actor.profile/self",
+  "cid": "bafyreifbp72ebg646nh2qno62b52zqj7b63ftmcprmfxbiegtaq4vhyaee",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Independent Review Panel",
+   "description": "Reviews claims of work on request and publishes what it finds.",
+   "pronouns": "they/them",
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiepzkiktz533tbiyfjlezolb73rfjunn2j63pbe3vyuihky3745lm"
+     },
+     "mimeType": "image/png",
+     "size": 1262
+    }
+   },
+   "createdAt": "2025-12-01T12:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.actor.profile/self",
+  "cid": "bafyreiatutdkjmdbdkr6fx3qyf32gzenugsgpweflxfotpr5sto6joh4dq",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Commons Fund",
+   "description": "Funds work that stays open for anyone to use.",
+   "langs": [
+    "en"
+   ],
+   "website": "https://funder.example",
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreichl3ndq64jiqiaa46z2vyhljaquao5ogvymf765oau3i2pf3aeau"
+     },
+     "mimeType": "image/png",
+     "size": 944
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreifmneutgfmewegplitssbiwdhcnjoasgxkfukwlyzbkylzqfittou"
+     },
+     "mimeType": "image/png",
+     "size": 2785
+    }
+   },
+   "createdAt": "2025-12-05T16:45:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/app.certified.actor.profile/self",
+  "cid": "bafyreiemtbfbt44zmkbp5mxlwcswxgptyhenapy2fiu7sbvgwi7bu7my3m",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Workshop Volunteer",
+   "description": "Fixes things on Saturdays.",
+   "langs": [
+    "en"
+   ],
+   "createdAt": "2026-01-08T18:20:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+  "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "address",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "12 Example Street, Sampletown"
+   },
+   "name": "Community hall",
+   "description": "Where the workshops are held.",
+   "createdAt": "2026-01-05T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlncft2223",
+  "cid": "bafyreigyj33o7xyg5id7ghb5vuadly3arveautyiko7jrmhe5bejo6qfxq",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "coordinate-decimal",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "10.0000, 20.0000"
+   },
+   "name": "Gauge station 1",
+   "createdAt": "2026-01-06T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlwaj3s224",
+  "cid": "bafyreiefpgogbz3dfausdakla26k44vlvov3s4ci25b3f3ptuxsle2ufni",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "geojson",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "{\"type\":\"LineString\",\"coordinates\":[[20.0,10.0],[20.01,10.004],[20.02,10.006]]}"
+   },
+   "name": "Monitored reach",
+   "description": "The stretch of river the readings cover.",
+   "createdAt": "2026-01-06T09:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.vocab.tag/release-notes",
+  "cid": "bafyreicoafysbifkvho7ksdwag2zmsd2dr3fabptfmrbk67jaezdmr6day",
+  "value": {
+   "$type": "org.hypercerts.vocab.tag",
+   "key": "release-notes",
+   "name": "Release notes",
+   "category": "evidence-type",
+   "description": "A published list of the changes in a release.",
+   "status": "accepted",
+   "aliases": [
+    "changelog"
+   ],
+   "createdAt": "2025-12-10T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.vocab.tag/spot-check",
+  "cid": "bafyreifiw7li324wfjteglu5tuvssyply6j5tweif4dmrxyx74pvf42g2a",
+  "value": {
+   "$type": "org.hypercerts.vocab.tag",
+   "key": "spot-check",
+   "name": "Spot check",
+   "category": "methodology",
+   "description": "A reviewer inspects a random sample of the work.",
+   "status": "accepted",
+   "createdAt": "2025-12-10T10:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.vocab.tag/monitoring-zone",
+  "cid": "bafyreia5jyqfscs36fntnkutvrow6342mo7p5jr5g2jhh5ufk6joqykx3e",
+  "value": {
+   "$type": "org.hypercerts.vocab.tag",
+   "key": "monitoring-zone",
+   "name": "Monitoring zone",
+   "category": "zone-role",
+   "description": "An area inside which measurements are taken.",
+   "status": "proposed",
+   "createdAt": "2025-12-12T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbf2bd2225",
+  "cid": "bafyreiaisypxn5nuydviehwhjcnthxf3slyzz2z3rdeqofsnph5rsovivq",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "open_source",
+   "name": "Open source",
+   "category": "domain",
+   "status": "accepted",
+   "createdAt": "2025-12-15T09:00:00.000Z",
+   "description": "Work released under an open-source licence."
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbgties226",
+  "cid": "bafyreiag3knpgntmsq3vc6htxca5nkath26vv2z7qf37gvja3aw2pfdxh4",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "maintenance",
+   "name": "Maintenance",
+   "category": "method",
+   "status": "accepted",
+   "createdAt": "2025-12-15T09:01:00.000Z",
+   "description": "Keeping existing software working.",
+   "parent": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbf2bd2225",
+    "cid": "bafyreiaisypxn5nuydviehwhjcnthxf3slyzz2z3rdeqofsnph5rsovivq"
+   }
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbimpgk227",
+  "cid": "bafyreianf27w4fnfv2x47g63tq2csqewpwlghz6xae3wlcbcbgedyvtr5y",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "testing",
+   "name": "Testing",
+   "category": "method",
+   "status": "accepted",
+   "createdAt": "2025-12-15T09:02:00.000Z",
+   "aliases": [
+    "quality-assurance"
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.workscope.tag/3ma3rtxq3222a",
+  "cid": "bafyreicmurqbcqzzhdkora66276w743vhnmyuehtpmx7h44z2eeq4ae5xu",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "translation",
+   "name": "Translation",
+   "category": "language",
+   "status": "accepted",
+   "createdAt": "2025-12-16T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.entity.feature/3mbt447ul222b",
+  "cid": "bafyreifcg7jxorpe4qoa2dmf3wkwltzvttwyleh7ishj4fd24jpk7wghvu",
+  "value": {
+   "$type": "org.hypercerts.entity.feature",
+   "type": "zone",
+   "title": "Monitored reach",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "The part of the river where the gauge stations sit."
+   },
+   "langs": [
+    "en"
+   ],
+   "locations": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlwaj3s224",
+     "cid": "bafyreiefpgogbz3dfausdakla26k44vlvov3s4ci25b3f3ptuxsle2ufni"
+    },
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlncft2223",
+     "cid": "bafyreigyj33o7xyg5id7ghb5vuadly3arveautyiko7jrmhe5bejo6qfxq"
+    }
+   ],
+   "tags": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.vocab.tag/monitoring-zone",
+     "cid": "bafyreia5jyqfscs36fntnkutvrow6342mo7p5jr5g2jhh5ufk6joqykx3e"
+    }
+   ],
+   "createdAt": "2026-01-07T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.rights/3mbgjrmkt222c",
+  "cid": "bafyreih5xnjjganfshgimqiektznl426w3ssgnd43e5exvpetefeqmlabe",
+  "value": {
+   "$type": "org.hypercerts.claim.rights",
+   "rightsName": "Public display",
+   "rightsType": "DISPLAY",
+   "rightsDescription": "Anyone may display this claim and say who contributed to it.",
+   "createdAt": "2026-01-02T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.rights/3mbt7hj3u222d",
+  "cid": "bafyreihelwdcp3uv3pvklnk3dp4ag5ckndp7pftk4glls622vf2gyvyuya",
+  "value": {
+   "$type": "org.hypercerts.claim.rights",
+   "rightsName": "Creative Commons Attribution 4.0",
+   "rightsType": "CC-BY-4.0",
+   "rightsDescription": "Reuse is allowed if the contributors are named.",
+   "attachment": {
+    "$type": "org.hypercerts.defs#uri",
+    "uri": "https://datalab.example/terms"
+   },
+   "createdAt": "2026-01-07T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contributorInformation/3mbgkdirek22e",
+  "cid": "bafyreicx22m6nnnae62pflvcsp72mkbwsgb2q3bjn7lv6hhzistqz2dwva",
+  "value": {
+   "$type": "org.hypercerts.claim.contributorInformation",
+   "identifier": "did:plc:faxuws5fdwdgcsbfgw4hplnq",
+   "displayName": "Parser Maintainers",
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibgjbehxzj2hbhwwumiowtpxexxwidieqlialoxuq3v565d64nehm"
+     },
+     "mimeType": "image/png",
+     "size": 1203
+    }
+   },
+   "createdAt": "2026-01-02T09:10:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contributorInformation/3mbgkfbygc22f",
+  "cid": "bafyreifdygde5ppytaxjhb7p74ll3wdkswvirs7mv3wp2iffsolv7uodem",
+  "value": {
+   "$type": "org.hypercerts.claim.contributorInformation",
+   "identifier": "https://maintainers.example/people/patch-reviewer",
+   "displayName": "Patch reviewer",
+   "createdAt": "2026-01-02T09:11:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.contributorInformation/3mby522s3222g",
+  "cid": "bafyreiax2prcdfvkuao5sy7oadula3jnythedfzohqp7guicvue3ceq2pu",
+  "value": {
+   "$type": "org.hypercerts.claim.contributorInformation",
+   "identifier": "did:plc:q7nrcmjy3ichpbqixku3okdd",
+   "displayName": "Workshop Volunteer",
+   "createdAt": "2026-01-09T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contribution/3mbgkvexw222h",
+  "cid": "bafyreiblaroujc4zou4so3ok6bqvyasu5mfeiaiqlel2i6wzjifjuujw4e",
+  "value": {
+   "$type": "org.hypercerts.claim.contribution",
+   "role": "Release manager",
+   "contributionDescription": "Cut and published each release.",
+   "startDate": "2026-01-01T00:00:00.000Z",
+   "endDate": "2026-12-31T00:00:00.000Z",
+   "createdAt": "2026-01-02T09:20:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contribution/3mbgkx66xs22i",
+  "cid": "bafyreig6ksvqo3wyq2xcsvdeuqgiehliqwnzsugkmupau4goo2mzwsiaxe",
+  "value": {
+   "$type": "org.hypercerts.claim.contribution",
+   "role": "Reviewer",
+   "contributionDescription": "Reviewed incoming patches.",
+   "createdAt": "2026-01-02T09:21:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.contribution/3mby5cyvds22j",
+  "cid": "bafyreiec3x4qavmyteccac7bus6ejdvjrvdlkzx3xv3qgjeydvkw7kpysa",
+  "value": {
+   "$type": "org.hypercerts.claim.contribution",
+   "role": "Repairer",
+   "contributionDescription": "Repaired items brought in by visitors.",
+   "createdAt": "2026-01-09T09:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+  "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Maintain the parser library through 2026",
+   "shortDescription": "Triage issues, review patches and ship four releases of an open-source parsing library.",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "The library is used by other projects to read structured text. This claim covers one year of keeping it working: answering reports, reviewing contributed patches and publishing releases on a fixed schedule."
+   },
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreif67s25ic6fm2nb6a2wntwhhdmirsftxwrbjv5avsxpdhgmplf44i"
+     },
+     "mimeType": "image/png",
+     "size": 3586
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contributorInformation/3mbgkdirek22e",
+      "cid": "bafyreicx22m6nnnae62pflvcsp72mkbwsgb2q3bjn7lv6hhzistqz2dwva"
+     },
+     "contributionWeight": "60",
+     "contributionDetails": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contribution/3mbgkvexw222h",
+      "cid": "bafyreiblaroujc4zou4so3ok6bqvyasu5mfeiaiqlel2i6wzjifjuujw4e"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contributorInformation/3mbgkfbygc22f",
+      "cid": "bafyreifdygde5ppytaxjhb7p74ll3wdkswvirs7mv3wp2iffsolv7uodem"
+     },
+     "contributionWeight": "40",
+     "contributionDetails": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contribution/3mbgkx66xs22i",
+      "cid": "bafyreig6ksvqo3wyq2xcsvdeuqgiehliqwnzsugkmupau4goo2mzwsiaxe"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"open_source\", \"maintenance\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbf2bd2225",
+      "cid": "bafyreiaisypxn5nuydviehwhjcnthxf3slyzz2z3rdeqofsnph5rsovivq"
+     },
+     {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbgties226",
+      "cid": "bafyreiag3knpgntmsq3vc6htxca5nkath26vv2z7qf37gvja3aw2pfdxh4"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2026-01-02T10:00:00.000Z"
+   },
+   "startDate": "2026-01-01T00:00:00.000Z",
+   "endDate": "2026-12-31T00:00:00.000Z",
+   "rights": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.rights/3mbgjrmkt222c",
+    "cid": "bafyreih5xnjjganfshgimqiektznl426w3ssgnd43e5exvpetefeqmlabe"
+   },
+   "createdAt": "2026-01-02T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mfyi6cjm222l",
+  "cid": "bafyreigpk7cz4i2fuydzlt7uwopp4ko5i3f4rhcxh75cb7t63mcbkytuge",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Write a conformance test suite for the parser",
+   "shortDescription": "Add 1,200 test cases that any implementation of the format can run.",
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreicxxei6poazjneonkm4dq5g2c6ha2hdnrv3pkvd6vxs36q2u7ujcq"
+     },
+     "mimeType": "image/png",
+     "size": 2844
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+     },
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Author"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"open_source\", \"testing\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbf2bd2225",
+      "cid": "bafyreiaisypxn5nuydviehwhjcnthxf3slyzz2z3rdeqofsnph5rsovivq"
+     },
+     {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbimpgk227",
+      "cid": "bafyreianf27w4fnfv2x47g63tq2csqewpwlghz6xae3wlcbcbgedyvtr5y"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2026-03-01T10:00:00.000Z"
+   },
+   "startDate": "2026-03-01T00:00:00.000Z",
+   "endDate": "2026-06-30T00:00:00.000Z",
+   "rights": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.rights/3mbgjrmkt222c",
+    "cid": "bafyreih5xnjjganfshgimqiektznl426w3ssgnd43e5exvpetefeqmlabe"
+   },
+   "createdAt": "2026-03-01T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.claim.activity/3mdrxrafd222m",
+  "cid": "bafyreiaojnjh3pr6k3rh5a35erdxi2hiqy2voiy6uurndtwzshmlvtjtnq",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Translate the user guide into four languages",
+   "shortDescription": "Spanish, French, Portuguese and Japanese editions of a 48,000-word guide.",
+   "langs": [
+    "es",
+    "fr",
+    "pt"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiebwe44pgclo2x3vec6gdc2zigz6n4u4ymgpxxbvi7cdpiifvqmvm"
+     },
+     "mimeType": "image/png",
+     "size": 13915
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:jw343y5bo6cec4efft3phyug"
+     },
+     "contributionWeight": "1",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Translator"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.claim.activity#workScopeString",
+    "scope": "Documentation translation"
+   },
+   "startDate": "2026-02-01T00:00:00.000Z",
+   "endDate": "2026-05-31T00:00:00.000Z",
+   "createdAt": "2026-02-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+  "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Run twelve free repair workshops",
+   "shortDescription": "One public workshop a month where volunteers help visitors repair what they bring.",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Each workshop runs for four hours. Visitors keep the repaired item. The collective records what was brought in and whether it left working."
+   },
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreib6nfr7vdfyqwguar25qkyzel4l6ilgqcdnfyvwpc5sc37tr2e2v4"
+     },
+     "mimeType": "image/png",
+     "size": 3576
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:4zpsgw2h7467noukr4fa37v5"
+     },
+     "contributionWeight": "3",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Organiser"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.contributorInformation/3mby522s3222g",
+      "cid": "bafyreiax2prcdfvkuao5sy7oadula3jnythedfzohqp7guicvue3ceq2pu"
+     },
+     "contributionWeight": "1",
+     "contributionDetails": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.contribution/3mby5cyvds22j",
+      "cid": "bafyreiec3x4qavmyteccac7bus6ejdvjrvdlkzx3xv3qgjeydvkw7kpysa"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.claim.activity#workScopeString",
+    "scope": "Community repair events"
+   },
+   "startDate": "2026-01-10T00:00:00.000Z",
+   "endDate": "2026-12-12T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+     "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga"
+    }
+   ],
+   "createdAt": "2026-01-10T08:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+  "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Publish an open dataset of river temperature readings",
+   "shortDescription": "Hourly readings from two gauge stations, cleaned and released for anyone to reuse.",
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibjnliocl6xyvv7rpgh2hmojdpe475drzsmm3i7xhvtrem2iyr3hu"
+     },
+     "mimeType": "image/png",
+     "size": 5501
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+     },
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Publisher"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.claim.activity#workScopeString",
+    "scope": "Open data publication"
+   },
+   "startDate": "2026-01-15T00:00:00.000Z",
+   "endDate": "2026-09-30T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlncft2223",
+     "cid": "bafyreigyj33o7xyg5id7ghb5vuadly3arveautyiko7jrmhe5bejo6qfxq"
+    },
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlwaj3s224",
+     "cid": "bafyreiefpgogbz3dfausdakla26k44vlvov3s4ci25b3f3ptuxsle2ufni"
+    }
+   ],
+   "rights": {
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.rights/3mbt7hj3u222d",
+    "cid": "bafyreihelwdcp3uv3pvklnk3dp4ag5ckndp7pftk4glls622vf2gyvyuya"
+   },
+   "createdAt": "2026-01-15T11:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.measurement/3n2qdbe7m222p",
+  "cid": "bafyreicect4fdicy6d3va7wpv5hf3kfase6rd5czgho7vxhh3yb2pt4yya",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+     "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+    }
+   ],
+   "metric": "Releases published",
+   "unit": "releases",
+   "value": "4",
+   "createdAt": "2026-11-20T10:00:00.000Z",
+   "startDate": "2026-01-01T00:00:00.000Z",
+   "endDate": "2026-11-15T00:00:00.000Z",
+   "methodType": "count",
+   "evidenceURI": [
+    "https://maintainers.example/releases"
+   ],
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.measurement/3n2qdkccus22q",
+  "cid": "bafyreibyya5gmtpftdjhzywy7z6og4kn3b3gvzch42fjrt4t526dxtzkvm",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+     "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+    }
+   ],
+   "metric": "Issues closed",
+   "unit": "issues",
+   "value": "312",
+   "createdAt": "2026-11-20T10:05:00.000Z",
+   "startDate": "2026-01-01T00:00:00.000Z",
+   "endDate": "2026-11-15T00:00:00.000Z",
+   "methodType": "count",
+   "methodURI": "https://maintainers.example/how-we-count",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+    }
+   ],
+   "comment": "Counts reports closed as fixed. Duplicates are left out."
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.measurement/3mpnrjk7u222r",
+  "cid": "bafyreiazprnvqsp4hc4jq4e3lyhf5xgqpgpz4dsfctoyqvo3wrqiuxlkua",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mfyi6cjm222l",
+     "cid": "bafyreigpk7cz4i2fuydzlt7uwopp4ko5i3f4rhcxh75cb7t63mcbkytuge"
+    }
+   ],
+   "metric": "Test cases added",
+   "unit": "cases",
+   "value": "1204",
+   "createdAt": "2026-07-02T10:00:00.000Z",
+   "methodType": "count",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.context.measurement/3mnca6n63222s",
+  "cid": "bafyreigqkh6yywbu6d6zo4wx72dlqhqu3xet3tqzxr54mylqhg53dpoizq",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.claim.activity/3mdrxrafd222m",
+     "cid": "bafyreiaojnjh3pr6k3rh5a35erdxi2hiqy2voiy6uurndtwzshmlvtjtnq"
+    }
+   ],
+   "metric": "Words translated",
+   "unit": "words",
+   "value": "192000",
+   "createdAt": "2026-06-02T09:00:00.000Z",
+   "startDate": "2026-02-01T00:00:00.000Z",
+   "endDate": "2026-05-31T00:00:00.000Z",
+   "comment": "Four editions of 48,000 words each.",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:jw343y5bo6cec4efft3phyug"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.context.measurement/3n2g62f5d222t",
+  "cid": "bafyreicgz2rxgefwydjhwahaq4hu64rytw3xg7a6sxfknndzoik3di64ku",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+     "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+    }
+   ],
+   "metric": "Items repaired",
+   "unit": "items",
+   "value": "431",
+   "createdAt": "2026-11-16T09:00:00.000Z",
+   "startDate": "2026-01-10T00:00:00.000Z",
+   "endDate": "2026-11-14T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+     "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga"
+    }
+   ],
+   "methodType": "sign-in sheet",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:4zpsgw2h7467noukr4fa37v5"
+    },
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:q7nrcmjy3ichpbqixku3okdd"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.context.measurement/3n2g65xlgk22u",
+  "cid": "bafyreicm63vjzuecnfrcbc4f66jieuhzjkhhywnftndhmaz7zph4e22zmu",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+     "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+    }
+   ],
+   "metric": "Visitors",
+   "unit": "people",
+   "value": "689",
+   "createdAt": "2026-11-16T09:02:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+     "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga"
+    }
+   ],
+   "methodType": "sign-in sheet",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:4zpsgw2h7467noukr4fa37v5"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.context.measurement/3mwuz2xfl222v",
+  "cid": "bafyreihpejfdgi7ha3j6xjpal6mtjtptdnrkzyt7p4dzpayisqxmhj6htu",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+     "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+    }
+   ],
+   "metric": "Readings published",
+   "unit": "readings",
+   "value": "12384",
+   "createdAt": "2026-10-02T09:00:00.000Z",
+   "startDate": "2026-01-15T00:00:00.000Z",
+   "endDate": "2026-09-30T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlncft2223",
+     "cid": "bafyreigyj33o7xyg5id7ghb5vuadly3arveautyiko7jrmhe5bejo6qfxq"
+    }
+   ],
+   "methodType": "sensor log",
+   "methodURI": "https://datalab.example/method",
+   "evidenceURI": [
+    "https://datalab.example/dataset"
+   ],
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.attachment/3n2lcdjc4222w",
+  "cid": "bafyreihdpu76wtoqt7kwtt2v2pcfyvcolbk4xlfyvwkbyyetqsjqq3q5iy",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+     "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+    }
+   ],
+   "contentType": "evidence",
+   "title": "Release notes for all four releases",
+   "shortDescription": "What changed in each release, with links to the merged patches.",
+   "createdAt": "2026-11-18T10:00:00.000Z",
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://maintainers.example/releases"
+    }
+   ],
+   "tags": [
+    {
+     "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.vocab.tag/release-notes",
+     "cid": "bafyreicoafysbifkvho7ksdwag2zmsd2dr3fabptfmrbk67jaezdmr6day"
+    }
+   ],
+   "langs": [
+    "en"
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.attachment/3mpvcwcm4222x",
+  "cid": "bafyreiaibmtwtqwrly47u2g3mh4hkq3mjuolwqgkpuqqcgl77vnhe7f75m",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+     "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+    },
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mfyi6cjm222l",
+     "cid": "bafyreigpk7cz4i2fuydzlt7uwopp4ko5i3f4rhcxh75cb7t63mcbkytuge"
+    }
+   ],
+   "contentType": "update",
+   "title": "Half-year update",
+   "shortDescription": "Two releases are out and the test suite is finished.",
+   "createdAt": "2026-07-05T10:00:00.000Z",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "The second half of the year goes to performance work and the two remaining releases."
+   },
+   "capturedAt": "2026-07-01T00:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.context.attachment/3mneqnkmt222y",
+  "cid": "bafyreidjtbndsxhbwbaa4ksbm3dbaikyqeftlnb25yazqm7jh2sbj3lm6y",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.claim.activity/3mdrxrafd222m",
+     "cid": "bafyreiaojnjh3pr6k3rh5a35erdxi2hiqy2voiy6uurndtwzshmlvtjtnq"
+    }
+   ],
+   "contentType": "report",
+   "title": "Translation completion report",
+   "shortDescription": "Word counts and reviewers for each of the four editions.",
+   "createdAt": "2026-06-03T09:00:00.000Z",
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://translators.example/report"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.context.attachment/3mh6fuovg222z",
+  "cid": "bafyreifm2cy7ufg2ulcwizhngfsdidkcqioiw2ej36z4n65sqcq536u2ty",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+     "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+    }
+   ],
+   "contentType": "testimonial",
+   "title": "A visitor on the March workshop",
+   "shortDescription": "A lamp that had not worked for years went home working.",
+   "createdAt": "2026-03-16T12:00:00.000Z",
+   "location": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+    "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga"
+   },
+   "capturedAt": "2026-03-14T15:30:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.context.attachment/3mcts66ud2232",
+  "cid": "bafyreiay6diuqneiuan3iqr5dp4iiev4gzuwol3shzdztuwun4ptceeac4",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+     "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+    }
+   ],
+   "contentType": "methodology",
+   "title": "How the readings are cleaned",
+   "shortDescription": "The rules used to drop faulty sensor readings before release.",
+   "createdAt": "2026-01-20T09:00:00.000Z",
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://datalab.example/method"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.attachment/3mycbhjp32233",
+  "cid": "bafyreigef5hklgx3amatdfakdrxawodjupaixcotgfyyyurbcrwpnrtsiu",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+     "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+    }
+   ],
+   "contentType": "audit",
+   "title": "Audit of the published dataset",
+   "shortDescription": "A sample of 500 readings compared with the raw sensor log.",
+   "createdAt": "2026-10-20T09:00:00.000Z",
+   "tags": [
+    {
+     "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.vocab.tag/spot-check",
+     "cid": "bafyreifiw7li324wfjteglu5tuvssyply6j5tweif4dmrxyx74pvf42g2a"
+    }
+   ],
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://reviewer.example/audits/river-dataset"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3n3eufusq2234",
+  "cid": "bafyreiev3gaxbywldrvatpsiugljyq7pqpd3teg37rejrdtnqp4mw5yrzi",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.measurement/3n2qdbe7m222p",
+     "cid": "bafyreicect4fdicy6d3va7wpv5hf3kfase6rd5czgho7vxhh3yb2pt4yya"
+    },
+    {
+     "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.measurement/3n2qdkccus22q",
+     "cid": "bafyreibyya5gmtpftdjhzywy7z6og4kn3b3gvzch42fjrt4t526dxtzkvm"
+    }
+   ],
+   "summary": "Four releases were published on schedule. The count of closed issues matches the public tracker.",
+   "score": {
+    "min": "0",
+    "max": "5",
+    "value": "5"
+   },
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://reviewer.example/reviews/parser-2026"
+    }
+   ],
+   "createdAt": "2026-11-28T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3mopzdnly2235",
+  "cid": "bafyreihjexngh5d2xafrdws66oo7l4ef527ovk4565xogxp3muimaakcgm",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.claim.activity/3mdrxrafd222m",
+    "cid": "bafyreiaojnjh3pr6k3rh5a35erdxi2hiqy2voiy6uurndtwzshmlvtjtnq"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.context.measurement/3mnca6n63222s",
+     "cid": "bafyreigqkh6yywbu6d6zo4wx72dlqhqu3xet3tqzxr54mylqhg53dpoizq"
+    }
+   ],
+   "summary": "Three editions are complete. The Japanese edition is missing two chapters.",
+   "score": {
+    "min": "0",
+    "max": "5",
+    "value": "3"
+   },
+   "createdAt": "2026-06-20T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3myfcovca2236",
+  "cid": "bafyreicibzbg46uek6wtkaqzqgosbd4zv4zttbbhpdsfg6gzx7z245vz4y",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+    "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    },
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.context.measurement/3mwuz2xfl222v",
+     "cid": "bafyreihpejfdgi7ha3j6xjpal6mtjtptdnrkzyt7p4dzpayisqxmhj6htu"
+    }
+   ],
+   "summary": "The sample agreed with the raw log in 498 of 500 readings.",
+   "score": {
+    "min": "0",
+    "max": "100",
+    "value": "99"
+   },
+   "location": {
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlncft2223",
+    "cid": "bafyreigyj33o7xyg5id7ghb5vuadly3arveautyiko7jrmhe5bejo6qfxq"
+   },
+   "createdAt": "2026-10-21T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.context.evaluation/3ms45faga2237",
+  "cid": "bafyreid6ojhhl7te2warl432ktsnfcthknqz64uyyn4cn6jyank65qmrea",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+    "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.context.measurement/3n2g62f5d222t",
+     "cid": "bafyreicgz2rxgefwydjhwahaq4hu64rytw3xg7a6sxfknndzoik3di64ku"
+    }
+   ],
+   "summary": "Attended two workshops. Both ran as described and the sign-in sheets were kept.",
+   "createdAt": "2026-08-02T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/org.hypercerts.context.acknowledgement/3mcapxph5223a",
+  "cid": "bafyreifua2q5lyv7hs5goxwmb3ljveqfcm6oawdjaa7k46dblqroibte2a",
+  "value": {
+   "$type": "org.hypercerts.context.acknowledgement",
+   "subject": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+    "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+   },
+   "acknowledged": true,
+   "comment": "I took part in these workshops as a repairer.",
+   "createdAt": "2026-01-12T19:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.context.acknowledgement/3n3gu4e53223b",
+  "cid": "bafyreibpzbsn524nsgmykpkskzqirgttviogzcrpnqi74yvo5mpeutbgjm",
+  "value": {
+   "$type": "org.hypercerts.context.acknowledgement",
+   "subject": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3n3eufusq2234",
+    "cid": "bafyreiev3gaxbywldrvatpsiugljyq7pqpd3teg37rejrdtnqp4mw5yrzi"
+   },
+   "acknowledged": true,
+   "createdAt": "2026-11-29T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.context.acknowledgement/3moujj2f3223c",
+  "cid": "bafyreiezpldbepwxfc65kdrcchnjgog3g4qmtojoniwbl2sj47ahr3gdui",
+  "value": {
+   "$type": "org.hypercerts.context.acknowledgement",
+   "subject": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3mopzdnly2235",
+    "cid": "bafyreihjexngh5d2xafrdws66oo7l4ef527ovk4565xogxp3muimaakcgm"
+   },
+   "context": {
+    "$type": "com.atproto.repo.strongRef",
+    "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.claim.activity/3mdrxrafd222m",
+    "cid": "bafyreiaojnjh3pr6k3rh5a35erdxi2hiqy2voiy6uurndtwzshmlvtjtnq"
+   },
+   "acknowledged": false,
+   "comment": "The two chapters were published a week before this evaluation was written.",
+   "createdAt": "2026-06-22T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.funding.receipt/3mdullh3e223d",
+  "cid": "bafyreiachx2pspiadiurgbog3m3ndx724od5zcy4s4bbyavmf43xen6tci",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+   },
+   "type": "grant",
+   "amount": "12000",
+   "currency": "USD",
+   "paymentRail": "bank_transfer",
+   "transactionId": "DEMO-0001",
+   "for": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "notes": "First of two instalments.",
+   "occurredAt": "2026-02-01T00:00:00.000Z",
+   "createdAt": "2026-02-02T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.funding.receipt/3mgcqqkt6223e",
+  "cid": "bafyreibeku2m7ufxjct7dmsd6ol4v2s4lgredns2vt7bl3crgohoajia34",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:4zpsgw2h7467noukr4fa37v5"
+   },
+   "type": "donation",
+   "amount": "1500",
+   "currency": "EUR",
+   "netAmount": "1470",
+   "netCurrency": "EUR",
+   "paymentRail": "card",
+   "for": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+    "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+   },
+   "occurredAt": "2026-03-05T00:00:00.000Z",
+   "createdAt": "2026-03-05T12:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.funding.receipt/3mj7jmfspk23f",
+  "cid": "bafyreibf5bmkss5z7kgwr4jzi7tfjlftv6cjsh6lausgmm4ali3xvgehk4",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "org.hypercerts.funding.receipt#text",
+    "value": "Anonymous"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+   },
+   "via": {
+    "$type": "org.hypercerts.funding.receipt#text",
+    "value": "Fiscal host"
+   },
+   "type": "match",
+   "amount": "0.5",
+   "currency": "ETH",
+   "paymentRail": "onchain",
+   "paymentNetwork": "ethereum",
+   "transactionId": "0xe4131eac46f1c9c2c6dad875af71111c455f222bee945a776d17d5a004b65ec3",
+   "for": {
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+    "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+   },
+   "occurredAt": "2026-04-11T00:00:00.000Z",
+   "createdAt": "2026-04-11T09:30:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.actor.profile/self",
+  "cid": "bafyreielauqeheb2dqsxrygbdctp7t7yje5yttul64lh5lh3sgo5i4yqre",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Neighbourhood Tax Help",
+   "description": "Volunteers who prepare tax returns for free, every spring.",
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiazo47p6ill3s734rlf7afj275vhuf5y4w4brtecle3kjqvs3mztq"
+     },
+     "mimeType": "image/png",
+     "size": 497
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreihtzjhx2erdrfm6ruhjavtji3gxx2funkr6bg4xbzlijjf6xxzj6i"
+     },
+     "mimeType": "image/png",
+     "size": 2150
+    }
+   },
+   "createdAt": "2024-11-20T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.actor.profile/self",
+  "cid": "bafyreidoovvnw4sn3kllojuorz3texdczaok5qknlkf7g3bzeeuvk4scfe",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Street Tree Crew",
+   "description": "Plants street trees and waters them through their first summers.",
+   "langs": [
+    "en"
+   ],
+   "website": "https://treecrew.example",
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreih7q377fttdaroedtjketkrqz3fedyjjsahfpcbcdnftzazrvlqx4"
+     },
+     "mimeType": "image/png",
+     "size": 944
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreieijozpms525iii2jlptek55idjseakwvtd64ec2tk22omg337tp4"
+     },
+     "mimeType": "image/png",
+     "size": 1934
+    }
+   },
+   "createdAt": "2024-08-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/app.certified.actor.profile/self",
+  "cid": "bafyreicymbqiftnneddrxnogymytilamxdjcira3u3btbok6tvure7ll24",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Oral History Archive",
+   "description": "Records and keeps the spoken memories of a neighbourhood.",
+   "langs": [
+    "en",
+    "es"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibp6lrrvup7flx73jchb42codfyejlt3lsopwo7lhnok7ywjtjl3y"
+     },
+     "mimeType": "image/png",
+     "size": 1251
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiaehbmkbs7wtr7oimfsq2534v3wzspjlzpjsieao3oggqv6fcqokq"
+     },
+     "mimeType": "image/png",
+     "size": 2998
+    }
+   },
+   "createdAt": "2025-01-15T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/app.certified.actor.profile/self",
+  "cid": "bafyreibf5wexllx33jj5s6me5fko55e32kjke22zv6yfxiasoys75h37mu",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Accessible Transit Group",
+   "description": "Tests public services with the people who rely on assistive technology.",
+   "pronouns": "they/them",
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreibei2tkrls64hfdqx7dzwh53csbx7jaih57nkrl5duld3mvh2xf2i"
+     },
+     "mimeType": "image/png",
+     "size": 1787
+    }
+   },
+   "createdAt": "2026-07-10T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/app.certified.actor.profile/self",
+  "cid": "bafyreiaovgynfk577t6juztytrkbot6uhj6afelzs53k7muykgni4osav4",
+  "value": {
+   "$type": "app.certified.actor.profile",
+   "displayName": "Evening Classes",
+   "description": "Free evening courses for adults.",
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreicdpn5vknsoiv4uswaga2uzesb2owbdq6lauiwlx6rs3d6qd2hxpy"
+     },
+     "mimeType": "image/png",
+     "size": 1076
+    }
+   },
+   "createdAt": "2024-07-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.workscope.tag/3lbh3yvxl223g",
+  "cid": "bafyreia4wsapiiy2qwv2nqtc3fckaqczg3p7efa4iseurykm3mkp6vcbh4",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "community_service",
+   "name": "Community service",
+   "category": "domain",
+   "status": "accepted",
+   "createdAt": "2024-11-21T09:00:00.000Z",
+   "description": "Work offered free to the people of a place."
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.workscope.tag/3kypyapsd223h",
+  "cid": "bafyreicvzozfjo4cwi5w75zg4tojn76zq2ag6fdubopsbvmanqfrrctg7a",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "ecology",
+   "name": "Ecology",
+   "category": "domain",
+   "status": "accepted",
+   "createdAt": "2024-08-02T09:00:00.000Z",
+   "aliases": [
+    "environment"
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.workscope.tag/3lftw4hrl223i",
+  "cid": "bafyreidm26f565p6w7rtxxci7bzncp4naalyl2u3at5j2rxgpjqno4uebm",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "oral_history",
+   "name": "Oral history",
+   "category": "topic",
+   "status": "accepted",
+   "createdAt": "2025-01-16T09:00:00.000Z",
+   "description": "Recorded first-person accounts of the past."
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.workscope.tag/3mqecek5d223j",
+  "cid": "bafyreicu5gcki6leg6daigikvn4aeegsuf7pq5eagyhv3jjvm3ccrzj2km",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "accessibility",
+   "name": "Accessibility",
+   "category": "topic",
+   "status": "accepted",
+   "createdAt": "2026-07-11T09:00:00.000Z",
+   "aliases": [
+    "a11y"
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.workscope.tag/3mqecgdees23k",
+  "cid": "bafyreid6m4z4jxcyliz7xnxc6daqpxoahbs6qmgwdyvn3y7wrj3ddo4oca",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "audit",
+   "name": "Audit",
+   "category": "method",
+   "status": "accepted",
+   "createdAt": "2026-07-11T09:01:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.workscope.tag/3kwbzs6j3223l",
+  "cid": "bafyreihdt4i7gv27gyinoboykll3gah74wh3h3cukkpimko3kmfif6pt6m",
+  "value": {
+   "$type": "org.hypercerts.workscope.tag",
+   "key": "education",
+   "name": "Education",
+   "category": "domain",
+   "status": "accepted",
+   "createdAt": "2024-07-02T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.location/3lbjmhtgd223m",
+  "cid": "bafyreihz7knzppzv4gw2xi7q4niwt5dycx2cn2dbjtydv7bqhefnkg3jz4",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "coordinate-decimal",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "10.0042, 20.0127"
+   },
+   "name": "Library annex",
+   "description": "The help desk runs from the annex reading room.",
+   "createdAt": "2024-11-22T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+  "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da",
+  "value": {
+   "$type": "app.certified.location",
+   "lpVersion": "1.0",
+   "srs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+   "locationType": "geojson",
+   "location": {
+    "$type": "app.certified.location#string",
+    "string": "{\"type\":\"Polygon\",\"coordinates\":[[[20,10],[20.018,10.002],[20.024,10.011],[20.016,10.019],[20.004,10.016],[19.998,10.008],[20,10]]]}"
+   },
+   "name": "Planting area",
+   "description": "The streets inside this boundary get new trees.",
+   "createdAt": "2024-08-03T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.rights/3kyuz6kpt223o",
+  "cid": "bafyreidfjbpmj2wd4brv7ojrqjun7wvi4v2inv3vex2jmsfbbgybtdr2xm",
+  "value": {
+   "$type": "org.hypercerts.claim.rights",
+   "rightsName": "Public domain dedication",
+   "rightsType": "CC0-1.0",
+   "rightsDescription": "The contributors waive all rights to this claim to the extent the law allows.",
+   "createdAt": "2024-08-04T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.contributorInformation/3lcaao4l3223p",
+  "cid": "bafyreia5yaipkpprcpavjtjlu6gnhzz3tue5cas6p3wxug36szn25xvq4u",
+  "value": {
+   "$type": "org.hypercerts.claim.contributorInformation",
+   "identifier": "did:plc:q7nrcmjy3ichpbqixku3okdd",
+   "displayName": "Workshop Volunteer",
+   "createdAt": "2024-12-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.contribution/3lcaax2ods23q",
+  "cid": "bafyreicfd3sj4o3aeoxgp3kfaoybewtup4znis4pn2ed3lshvkl5otl3qa",
+  "value": {
+   "$type": "org.hypercerts.claim.contribution",
+   "role": "Return preparer",
+   "contributionDescription": "Prepared returns on Tuesday and Saturday sessions.",
+   "startDate": "2025-02-01T00:00:00.000Z",
+   "endDate": "2025-04-15T00:00:00.000Z",
+   "createdAt": "2024-12-01T09:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+  "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Run a free tax help desk for the 2025 filing season",
+   "shortDescription": "Prepare and file returns at no charge for anyone who asks, three sessions a week.",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "The desk opened in late January and closed on the filing deadline. Every return was checked by a second volunteer before it was filed."
+   },
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreigm2cw3bwdgb653psdhq3th7dgspawoq67nib2ojlilrk75aegrci"
+     },
+     "mimeType": "image/png",
+     "size": 2840
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:t25coscthfwc42wkouv2or3x"
+     },
+     "contributionWeight": "2",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Organiser"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.contributorInformation/3lcaao4l3223p",
+      "cid": "bafyreia5yaipkpprcpavjtjlu6gnhzz3tue5cas6p3wxug36szn25xvq4u"
+     },
+     "contributionWeight": "3",
+     "contributionDetails": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.contribution/3lcaax2ods23q",
+      "cid": "bafyreicfd3sj4o3aeoxgp3kfaoybewtup4znis4pn2ed3lshvkl5otl3qa"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"community_service\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.workscope.tag/3lbh3yvxl223g",
+      "cid": "bafyreia4wsapiiy2qwv2nqtc3fckaqczg3p7efa4iseurykm3mkp6vcbh4"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2025-01-10T09:00:00.000Z"
+   },
+   "startDate": "2025-01-20T00:00:00.000Z",
+   "endDate": "2025-04-15T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.location/3lbjmhtgd223m",
+     "cid": "bafyreihz7knzppzv4gw2xi7q4niwt5dycx2cn2dbjtydv7bqhefnkg3jz4"
+    }
+   ],
+   "createdAt": "2025-01-10T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3ljf33vjd223s",
+  "cid": "bafyreia2qcnh6rv6dquvetfrhfhytukj2dqsbvm3jdt2ykupnjocvlfp3i",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+     "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+    }
+   ],
+   "metric": "Returns filed",
+   "unit": "returns",
+   "value": "118",
+   "createdAt": "2025-03-02T09:00:00.000Z",
+   "startDate": "2025-01-20T00:00:00.000Z",
+   "endDate": "2025-02-28T00:00:00.000Z",
+   "methodType": "filing log",
+   "locations": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.location/3lbjmhtgd223m",
+     "cid": "bafyreihz7knzppzv4gw2xi7q4niwt5dycx2cn2dbjtydv7bqhefnkg3jz4"
+    }
+   ],
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:t25coscthfwc42wkouv2or3x"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3llvjzebd223t",
+  "cid": "bafyreidyydjcbm6ih2etnbk2ap5vrcozy24qocxidlpmku5dt7q2wzdfo4",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+     "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+    }
+   ],
+   "metric": "Returns filed",
+   "unit": "returns",
+   "value": "307",
+   "createdAt": "2025-04-03T09:00:00.000Z",
+   "startDate": "2025-03-01T00:00:00.000Z",
+   "endDate": "2025-03-31T00:00:00.000Z",
+   "methodType": "filing log",
+   "locations": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.location/3lbjmhtgd223m",
+     "cid": "bafyreihz7knzppzv4gw2xi7q4niwt5dycx2cn2dbjtydv7bqhefnkg3jz4"
+    }
+   ],
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:t25coscthfwc42wkouv2or3x"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3lodihvkl223u",
+  "cid": "bafyreibulia7ydxiy3sqb7kgo64gmf56e47rmwyinpdh5x2gzk4wj54rrm",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+     "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+    }
+   ],
+   "metric": "Returns filed",
+   "unit": "returns",
+   "value": "205",
+   "createdAt": "2025-05-04T09:00:00.000Z",
+   "startDate": "2025-04-01T00:00:00.000Z",
+   "endDate": "2025-04-15T00:00:00.000Z",
+   "methodType": "filing log",
+   "locations": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/app.certified.location/3lbjmhtgd223m",
+     "cid": "bafyreihz7knzppzv4gw2xi7q4niwt5dycx2cn2dbjtydv7bqhefnkg3jz4"
+    }
+   ],
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:t25coscthfwc42wkouv2or3x"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3lnabwz43223v",
+  "cid": "bafyreie3sll4qpxqekhcen26fdutcgrwuhiw6lc7aeaxazdv2zikmw6yje",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+     "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+    }
+   ],
+   "metric": "Volunteer hours",
+   "unit": "hours",
+   "value": "640",
+   "createdAt": "2025-04-20T09:00:00.000Z",
+   "startDate": "2025-01-20T00:00:00.000Z",
+   "endDate": "2025-04-15T00:00:00.000Z",
+   "methodType": "sign-in sheet",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:t25coscthfwc42wkouv2or3x"
+    },
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:q7nrcmjy3ichpbqixku3okdd"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3lot3zuhi223w",
+  "cid": "bafyreigmnivcl5casuziw7umg5ebbpryph36uorfuupd3dhh22kqddh6ve",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+    "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3ljf33vjd223s",
+     "cid": "bafyreia2qcnh6rv6dquvetfrhfhytukj2dqsbvm3jdt2ykupnjocvlfp3i"
+    },
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3llvjzebd223t",
+     "cid": "bafyreidyydjcbm6ih2etnbk2ap5vrcozy24qocxidlpmku5dt7q2wzdfo4"
+    },
+    {
+     "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.context.measurement/3lodihvkl223u",
+     "cid": "bafyreibulia7ydxiy3sqb7kgo64gmf56e47rmwyinpdh5x2gzk4wj54rrm"
+    }
+   ],
+   "summary": "The filing log and the sign-in sheets agree. A sample of 40 returns showed no errors.",
+   "score": {
+    "min": "1",
+    "max": "5",
+    "value": "4"
+   },
+   "createdAt": "2025-05-10T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/org.hypercerts.context.acknowledgement/3lmxbm7jv223x",
+  "cid": "bafyreif6mkkg7p7zm25ah6rnagtwqur3ktwo4g2yredhy4mhloi2y4m3j4",
+  "value": {
+   "$type": "org.hypercerts.context.acknowledgement",
+   "subject": {
+    "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+    "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+   },
+   "acknowledged": true,
+   "comment": "I prepared returns at the desk this season.",
+   "createdAt": "2025-04-16T19:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.funding.receipt/3lfrppfyo223y",
+  "cid": "bafyreiehbijq5i2qmh2abvfmj4ggmxctykxzl3ybltkslykypepmpgiisi",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:t25coscthfwc42wkouv2or3x"
+   },
+   "type": "donation",
+   "amount": "3000",
+   "currency": "USD",
+   "paymentRail": "bank_transfer",
+   "for": {
+    "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+    "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+   },
+   "occurredAt": "2025-01-15T00:00:00.000Z",
+   "createdAt": "2025-01-15T12:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+  "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Plant and care for 300 street trees",
+   "shortDescription": "Plant trees along streets that have none, and water each one through its first two summers.",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Planting happens in the autumn and spring windows. Each tree gets a watering bag and a weekly visit from June to September."
+   },
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreigfduwkun7lgvdpp5xkgn4tbxcn5nhw2npdypekkntaapjb46zbmu"
+     },
+     "mimeType": "image/png",
+     "size": 2458
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+     },
+     "contributionWeight": "70",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Planting and care"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:q7nrcmjy3ichpbqixku3okdd"
+     },
+     "contributionWeight": "20",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Summer watering"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+     },
+     "contributionWeight": "10",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Survival survey"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"ecology\", \"community_service\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.workscope.tag/3kypyapsd223h",
+      "cid": "bafyreicvzozfjo4cwi5w75zg4tojn76zq2ag6fdubopsbvmanqfrrctg7a"
+     },
+     {
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.workscope.tag/3lbh3yvxl223g",
+      "cid": "bafyreia4wsapiiy2qwv2nqtc3fckaqczg3p7efa4iseurykm3mkp6vcbh4"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2024-09-20T09:00:00.000Z"
+   },
+   "startDate": "2024-10-01T00:00:00.000Z",
+   "endDate": "2026-11-30T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "rights": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.rights/3kyuz6kpt223o",
+    "cid": "bafyreidfjbpmj2wd4brv7ojrqjun7wvi4v2inv3vex2jmsfbbgybtdr2xm"
+   },
+   "createdAt": "2024-09-20T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3ldpzjmdd2242",
+  "cid": "bafyreiehdzyfpbsraf3b36yn3aooiouac7uqa3cmlfrcqxwpzqikobrspu",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "metric": "Trees planted",
+   "unit": "trees",
+   "value": "82",
+   "createdAt": "2024-12-20T09:00:00.000Z",
+   "startDate": "2024-10-01T00:00:00.000Z",
+   "endDate": "2024-12-15T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "methodType": "planting log",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3lplpwmwl2243",
+  "cid": "bafyreici7t3ftmbkqjgkfn6asjfbpkkuwl43qpd2eobf2bhchijl5w2pqm",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "metric": "Trees planted",
+   "unit": "trees",
+   "value": "96",
+   "createdAt": "2025-05-20T09:00:00.000Z",
+   "startDate": "2025-03-01T00:00:00.000Z",
+   "endDate": "2025-05-15T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "methodType": "planting log",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3maftpnl32244",
+  "cid": "bafyreie7wszhe62aix45sxdl7tulwz3fg36czmp5422z2rfkx3uxqpgt7q",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "metric": "Trees planted",
+   "unit": "trees",
+   "value": "71",
+   "createdAt": "2025-12-20T09:00:00.000Z",
+   "startDate": "2025-10-01T00:00:00.000Z",
+   "endDate": "2025-12-15T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "methodType": "planting log",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3mmbk4o6d2245",
+  "cid": "bafyreieiozm74e3hf73ai57ehasvpf32hhh5wjige57ovofpmnlq3iehfq",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "metric": "Trees planted",
+   "unit": "trees",
+   "value": "58",
+   "createdAt": "2026-05-20T09:00:00.000Z",
+   "startDate": "2026-03-01T00:00:00.000Z",
+   "endDate": "2026-05-15T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "methodType": "planting log",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.context.measurement/3mx4khprt2246",
+  "cid": "bafyreidrwf2z5m4rjhvsibs77afxhf4wwwdzty6poyluzqbnnc4h55zhyq",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "metric": "Trees alive after one summer",
+   "unit": "%",
+   "value": "92",
+   "createdAt": "2026-10-05T09:00:00.000Z",
+   "startDate": "2026-09-15T00:00:00.000Z",
+   "endDate": "2026-09-30T00:00:00.000Z",
+   "locations": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+     "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+    }
+   ],
+   "methodType": "street survey",
+   "methodURI": "https://datalab.example/tree-survey",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+    }
+   ],
+   "comment": "Every tree planted before June 2026 was visited once."
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.context.evaluation/3mxooim5i2247",
+  "cid": "bafyreieq3q765vwus7wai4w43bc7bddkkn4qxrpft4ukmlpe7riq4zmlxm",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+    "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3ldpzjmdd2242",
+     "cid": "bafyreiehdzyfpbsraf3b36yn3aooiouac7uqa3cmlfrcqxwpzqikobrspu"
+    },
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3lplpwmwl2243",
+     "cid": "bafyreici7t3ftmbkqjgkfn6asjfbpkkuwl43qpd2eobf2bhchijl5w2pqm"
+    },
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3maftpnl32244",
+     "cid": "bafyreie7wszhe62aix45sxdl7tulwz3fg36czmp5422z2rfkx3uxqpgt7q"
+    },
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.measurement/3mmbk4o6d2245",
+     "cid": "bafyreieiozm74e3hf73ai57ehasvpf32hhh5wjige57ovofpmnlq3iehfq"
+    },
+    {
+     "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.context.measurement/3mx4khprt2246",
+     "cid": "bafyreidrwf2z5m4rjhvsibs77afxhf4wwwdzty6poyluzqbnnc4h55zhyq"
+    }
+   ],
+   "summary": "Planting is on pace for 300 by the end of November. Survival is above what the plan assumed.",
+   "score": {
+    "min": "0",
+    "max": "100",
+    "value": "86"
+   },
+   "location": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+    "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+   },
+   "createdAt": "2026-10-12T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.context.attachment/3mmgl2j3t224a",
+  "cid": "bafyreigzseyx6j3vrukme6tsodbewcwcmezebmczw4ei3f4fchpy4ibqb4",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "contentType": "evidence",
+   "title": "Planting log, 2024 to 2026",
+   "shortDescription": "Species, street and date for every tree planted.",
+   "createdAt": "2026-05-22T09:00:00.000Z",
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://treecrew.example/log"
+    }
+   ],
+   "location": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/app.certified.location/3kysipnb3223n",
+    "cid": "bafyreidngkdwnscqbadk2yaqmqe7ph4ruau5knfzmluepgtpixjhkwp2da"
+   }
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/org.hypercerts.context.attachment/3lxup2veu224b",
+  "cid": "bafyreib6onrg77zxaqgp2asebytixwhp7tifwqlokcyypoh6ds5uqc34aq",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+     "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+    }
+   ],
+   "contentType": "testimonial",
+   "title": "A summer of watering",
+   "shortDescription": "What it took to keep the spring trees alive through a dry July.",
+   "createdAt": "2025-09-02T18:00:00.000Z",
+   "capturedAt": "2025-08-30T17:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.funding.receipt/3l5ensvog224c",
+  "cid": "bafyreieklzdi7q4ifvys5e5uaywbvnvux4hmqtsvyvdllvug7qkiq6qoiq",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+   },
+   "type": "grant",
+   "amount": "18000",
+   "currency": "EUR",
+   "paymentRail": "bank_transfer",
+   "for": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+    "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+   },
+   "notes": "Trees, stakes and watering bags for the first year.",
+   "occurredAt": "2024-09-30T00:00:00.000Z",
+   "createdAt": "2024-09-30T12:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.funding.receipt/3lyuqz4yw224d",
+  "cid": "bafyreick5texxlt3v7htd7r2zs3hlxpfncxjaskyu2xelzatjdnspjcezy",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:nljcozclekox3z55g6gwcdcw"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:cwvzmaefxaro3okqbfvbdjgv"
+   },
+   "type": "grant",
+   "amount": "12000",
+   "currency": "EUR",
+   "paymentRail": "bank_transfer",
+   "for": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+    "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+   },
+   "occurredAt": "2025-09-15T00:00:00.000Z",
+   "createdAt": "2025-09-15T12:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+  "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Record forty oral histories from long-time residents",
+   "shortDescription": "Interview residents who have lived in the neighbourhood for more than thirty years, and publish the recordings with transcripts.",
+   "langs": [
+    "en",
+    "es"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreia7wi2tga734yih24umqds5l2o3tmv5uwry4owkbrboijg4weahcq"
+     },
+     "mimeType": "image/png",
+     "size": 3586
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:u3p6qiwstasjaolgfaksij6a"
+     },
+     "contributionWeight": "60",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Interviews"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:jw343y5bo6cec4efft3phyug"
+     },
+     "contributionWeight": "40",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Transcription and translation"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"oral_history\"]) && scope.hasAny([\"translation\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.workscope.tag/3lftw4hrl223i",
+      "cid": "bafyreidm26f565p6w7rtxxci7bzncp4naalyl2u3at5j2rxgpjqno4uebm"
+     },
+     {
+      "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.workscope.tag/3ma3rtxq3222a",
+      "cid": "bafyreicmurqbcqzzhdkora66276w743vhnmyuehtpmx7h44z2eeq4ae5xu"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2025-02-20T09:00:00.000Z"
+   },
+   "startDate": "2025-03-01T00:00:00.000Z",
+   "endDate": "2025-12-20T00:00:00.000Z",
+   "createdAt": "2025-02-20T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.context.measurement/3makuniil224f",
+  "cid": "bafyreid7jib2wxmk4uo24iz3yef2kzppxjydi7dzpotil43cza5ubqap7y",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+     "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+    }
+   ],
+   "metric": "Interviews recorded",
+   "unit": "interviews",
+   "value": "42",
+   "createdAt": "2025-12-22T09:00:00.000Z",
+   "startDate": "2025-03-01T00:00:00.000Z",
+   "endDate": "2025-12-20T00:00:00.000Z",
+   "methodType": "count",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:u3p6qiwstasjaolgfaksij6a"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.context.measurement/3makupbpms24g",
+  "cid": "bafyreieyoo7x66aplg2cvchlbusmgaktevf4kxnkaheflne3yfs37ixun4",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+     "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+    }
+   ],
+   "metric": "Audio recorded",
+   "unit": "hours",
+   "value": "61.5",
+   "createdAt": "2025-12-22T09:01:00.000Z",
+   "methodType": "file duration",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:u3p6qiwstasjaolgfaksij6a"
+    }
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.context.attachment/3liyirc7l224h",
+  "cid": "bafyreiclbglh4h4ncsfrzrwjgbjbx6peozodacdph24jaruv5mv2kdffwy",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+     "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+    }
+   ],
+   "contentType": "methodology",
+   "title": "How consent is asked and recorded",
+   "shortDescription": "Each speaker agrees to publication on tape and on paper, and can withdraw for a year.",
+   "createdAt": "2025-02-25T09:00:00.000Z",
+   "content": [
+    {
+     "$type": "org.hypercerts.defs#uri",
+     "uri": "https://oralhistory.example/consent"
+    }
+   ],
+   "langs": [
+    "en",
+    "es"
+   ]
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/org.hypercerts.context.acknowledgement/3manihp6m224i",
+  "cid": "bafyreicx4l3o743klt7qgwg7cw2lz2rp4dwdamibimatx5s23zg2cr7rim",
+  "value": {
+   "$type": "org.hypercerts.context.acknowledgement",
+   "subject": {
+    "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+    "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+   },
+   "acknowledged": true,
+   "comment": "We transcribed and translated the Spanish-language interviews.",
+   "createdAt": "2025-12-23T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.funding.receipt/3lqjvjohl224j",
+  "cid": "bafyreibnmp5ne65r45mvcerkqiu5ixujjmelpp7mp7awptpyxi37vu4hau",
+  "value": {
+   "$type": "org.hypercerts.funding.receipt",
+   "from": {
+    "$type": "org.hypercerts.funding.receipt#text",
+    "value": "Forty-one individual donors"
+   },
+   "to": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:u3p6qiwstasjaolgfaksij6a"
+   },
+   "type": "donation",
+   "amount": "4150",
+   "currency": "USD",
+   "paymentRail": "card",
+   "for": {
+    "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+    "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+   },
+   "notes": "Total of a spring appeal.",
+   "occurredAt": "2025-05-31T00:00:00.000Z",
+   "createdAt": "2025-06-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.claim.activity/3mtiuzeld224k",
+  "cid": "bafyreidkc4id7pblo5rsufzambzhvqvqo5gjbn4x7mc74jki6axjxxx7li",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Audit the accessibility of a city transit app",
+   "shortDescription": "Test every journey in the app with screen-reader, switch and voice-control users, and publish what fails.",
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreigz4c5ren7nn7z43d2v3osutlbznkpkmvlzhatkqzzutq6sfzhoiu"
+     },
+     "mimeType": "image/png",
+     "size": 13906
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:gvanjvxk3coeak4k4j62ytqq"
+     },
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Testing and reporting"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"accessibility\", \"audit\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.workscope.tag/3mqecek5d223j",
+      "cid": "bafyreicu5gcki6leg6daigikvn4aeegsuf7pq5eagyhv3jjvm3ccrzj2km"
+     },
+     {
+      "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.workscope.tag/3mqecgdees23k",
+      "cid": "bafyreid6m4z4jxcyliz7xnxc6daqpxoahbs6qmgwdyvn3y7wrj3ddo4oca"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2026-08-20T09:00:00.000Z"
+   },
+   "startDate": "2026-09-01T00:00:00.000Z",
+   "endDate": "2027-02-28T00:00:00.000Z",
+   "createdAt": "2026-08-20T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.context.measurement/3n3jelblt224l",
+  "cid": "bafyreibuj5c454qkply23doinr2xfjb4tv3zefj7rnovrjuvs2fxgoojne",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.claim.activity/3mtiuzeld224k",
+     "cid": "bafyreidkc4id7pblo5rsufzambzhvqvqo5gjbn4x7mc74jki6axjxxx7li"
+    }
+   ],
+   "metric": "Barriers found",
+   "unit": "issues",
+   "value": "57",
+   "createdAt": "2026-11-30T09:00:00.000Z",
+   "startDate": "2026-09-01T00:00:00.000Z",
+   "endDate": "2026-11-30T00:00:00.000Z",
+   "methodType": "assisted testing",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:gvanjvxk3coeak4k4j62ytqq"
+    }
+   ],
+   "comment": "Three months in. Eleven of the issues block a journey completely."
+  }
+ },
+ {
+  "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.context.attachment/3n3lv272l224m",
+  "cid": "bafyreieu3cbse6vushbtwj5ks3kv2ctl67ev5twvxb2nvwvbqepmnulthi",
+  "value": {
+   "$type": "org.hypercerts.context.attachment",
+   "subjects": [
+    {
+     "uri": "at://did:plc:gvanjvxk3coeak4k4j62ytqq/org.hypercerts.claim.activity/3mtiuzeld224k",
+     "cid": "bafyreidkc4id7pblo5rsufzambzhvqvqo5gjbn4x7mc74jki6axjxxx7li"
+    }
+   ],
+   "contentType": "update",
+   "title": "Three-month update",
+   "shortDescription": "The ticketing and journey-planner sections are done; payments are next.",
+   "createdAt": "2026-12-01T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.claim.activity/3kzqocos3224n",
+  "cid": "bafyreihuz4ienktx32lbkvcuo7gk7hxj7hcr7tcw4uyg2oy5jluwhxagxi",
+  "value": {
+   "$type": "org.hypercerts.claim.activity",
+   "title": "Teach an evening programming course for adults",
+   "shortDescription": "Twelve weekly evening sessions for adults who have never written code.",
+   "langs": [
+    "en"
+   ],
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreiff7qfm2kw7rml5mzgv3srk4yisyx7sur5usvlkcjjrxaq5ccaraq"
+     },
+     "mimeType": "image/png",
+     "size": 3629
+    }
+   },
+   "contributors": [
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:fr3ctvrqwu5aw3hhbmk65mkm"
+     },
+     "contributionWeight": "1",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Teaching"
+     }
+    },
+    {
+     "contributorIdentity": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:faxuws5fdwdgcsbfgw4hplnq"
+     },
+     "contributionWeight": "1",
+     "contributionDetails": {
+      "$type": "org.hypercerts.claim.activity#contributorRole",
+      "role": "Course material"
+     }
+    }
+   ],
+   "workScope": {
+    "$type": "org.hypercerts.workscope.cel",
+    "expression": "scope.hasAll([\"education\", \"open_source\"])",
+    "usedTags": [
+     {
+      "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.workscope.tag/3kwbzs6j3223l",
+      "cid": "bafyreihdt4i7gv27gyinoboykll3gah74wh3h3cukkpimko3kmfif6pt6m"
+     },
+     {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.workscope.tag/3m7zbf2bd2225",
+      "cid": "bafyreiaisypxn5nuydviehwhjcnthxf3slyzz2z3rdeqofsnph5rsovivq"
+     }
+    ],
+    "version": "v1",
+    "createdAt": "2024-08-15T09:00:00.000Z"
+   },
+   "startDate": "2024-09-10T00:00:00.000Z",
+   "endDate": "2024-12-03T00:00:00.000Z",
+   "rights": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.rights/3mbgjrmkt222c",
+    "cid": "bafyreih5xnjjganfshgimqiektznl426w3ssgnd43e5exvpetefeqmlabe"
+   },
+   "createdAt": "2024-08-15T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.context.measurement/3lckcjsg3224o",
+  "cid": "bafyreihjakdopaszkotoz6mr4rhzy4ql3wwcnaiiqgwqexmn4n7xozplwq",
+  "value": {
+   "$type": "org.hypercerts.context.measurement",
+   "subjects": [
+    {
+     "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.claim.activity/3kzqocos3224n",
+     "cid": "bafyreihuz4ienktx32lbkvcuo7gk7hxj7hcr7tcw4uyg2oy5jluwhxagxi"
+    }
+   ],
+   "metric": "Learners who finished",
+   "unit": "people",
+   "value": "18",
+   "createdAt": "2024-12-05T09:00:00.000Z",
+   "startDate": "2024-09-10T00:00:00.000Z",
+   "endDate": "2024-12-03T00:00:00.000Z",
+   "methodType": "attendance",
+   "measurers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:fr3ctvrqwu5aw3hhbmk65mkm"
+    }
+   ],
+   "comment": "23 enrolled; 18 attended at least ten of the twelve sessions."
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3lg6iqlqy224p",
+  "cid": "bafyreidtho4jslzn4e47kmnauv6iyb3ebefs7glhbmfmwtpo45tqc4e6ne",
+  "value": {
+   "$type": "org.hypercerts.context.evaluation",
+   "subject": {
+    "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.claim.activity/3kzqocos3224n",
+    "cid": "bafyreihuz4ienktx32lbkvcuo7gk7hxj7hcr7tcw4uyg2oy5jluwhxagxi"
+   },
+   "evaluators": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    }
+   ],
+   "measurements": [
+    {
+     "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.context.measurement/3lckcjsg3224o",
+     "cid": "bafyreihjakdopaszkotoz6mr4rhzy4ql3wwcnaiiqgwqexmn4n7xozplwq"
+    }
+   ],
+   "summary": "Attendance records match the claim. Learner feedback was gathered but not published.",
+   "score": {
+    "min": "1",
+    "max": "5",
+    "value": "4.5"
+   },
+   "createdAt": "2025-01-20T14:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3meipcsre224q",
+  "cid": "bafyreibjdtxvydbfu4ymnwwqzwmsk7qfhkcundbjk3inmgo5ownsauda4y",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "portfolio",
+   "title": "Open knowledge, 2026",
+   "shortDescription": "Work the fund supported this year that leaves something open behind it.",
+   "description": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "Weights show how the fund split its attention across the four activities."
+   },
+   "langs": [
+    "en"
+   ],
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreichl3ndq64jiqiaa46z2vyhljaquao5ogvymf765oau3i2pf3aeau"
+     },
+     "mimeType": "image/png",
+     "size": 944
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreifmneutgfmewegplitssbiwdhcnjoasgxkfukwlyzbkylzqfittou"
+     },
+     "mimeType": "image/png",
+     "size": 2785
+    }
+   },
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+      "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+     },
+     "itemWeight": "40"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mfyi6cjm222l",
+      "cid": "bafyreigpk7cz4i2fuydzlt7uwopp4ko5i3f4rhcxh75cb7t63mcbkytuge"
+     },
+     "itemWeight": "10"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+      "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+     },
+     "itemWeight": "30"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+      "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+     },
+     "itemWeight": "20"
+    }
+   ],
+   "createdAt": "2026-02-10T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3mbo6jo6e224r",
+  "cid": "bafyreigewuhs5udbz4jir3onmyroacves37xyxbb4fmiagxw5emlim3uoy",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "portfolio",
+   "title": "Neighbourhood work, 2024 to 2026",
+   "shortDescription": "Local work the fund has backed, weighted by what it gave.",
+   "avatar": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreicd4x3bpb2ej3pllzpfjcjoy3q2guplrqwp3uqcjs5xufgyafogaq"
+     },
+     "mimeType": "image/png",
+     "size": 704
+    }
+   },
+   "banner": {
+    "$type": "org.hypercerts.defs#largeImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreihtzjhx2erdrfm6ruhjavtji3gxx2funkr6bg4xbzlijjf6xxzj6i"
+     },
+     "mimeType": "image/png",
+     "size": 2150
+    }
+   },
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+      "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+     },
+     "itemWeight": "30"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+      "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+     },
+     "itemWeight": "3"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:u3p6qiwstasjaolgfaksij6a/org.hypercerts.claim.activity/3lilwgovt224e",
+      "cid": "bafyreig5qwq5jt62wb2gwhse4inffn6y4psh2mlhdqxs7dvj73h55upsxm"
+     },
+     "itemWeight": "4"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:fr3ctvrqwu5aw3hhbmk65mkm/org.hypercerts.claim.activity/3kzqocos3224n",
+      "cid": "bafyreihuz4ienktx32lbkvcuo7gk7hxj7hcr7tcw4uyg2oy5jluwhxagxi"
+     },
+     "itemWeight": "2"
+    }
+   ],
+   "createdAt": "2026-01-05T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.collection/3mg2yn7ye224s",
+  "cid": "bafyreifunrsbritpzzroepl3vfqifkbsvqgnfkheb5fwt3gjarmy334tui",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "project",
+   "title": "Parser library",
+   "shortDescription": "Everything claimed about the parser library in one place.",
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+      "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+     }
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mfyi6cjm222l",
+      "cid": "bafyreigpk7cz4i2fuydzlt7uwopp4ko5i3f4rhcxh75cb7t63mcbkytuge"
+     }
+    }
+   ],
+   "createdAt": "2026-03-02T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3mgp4eloe224t",
+  "cid": "bafyreia6axpwcymluqlp4y5jnlva7rl2nzei576heiv747mvaogjubpofq",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "program",
+   "title": "Commons Fund programme",
+   "shortDescription": "The fund’s portfolios and the projects inside them.",
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3meipcsre224q",
+      "cid": "bafyreibjdtxvydbfu4ymnwwqzwmsk7qfhkcundbjk3inmgo5ownsauda4y"
+     },
+     "itemWeight": "2"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3mbo6jo6e224r",
+      "cid": "bafyreigewuhs5udbz4jir3onmyroacves37xyxbb4fmiagxw5emlim3uoy"
+     },
+     "itemWeight": "1"
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.collection/3mg2yn7ye224s",
+      "cid": "bafyreifunrsbritpzzroepl3vfqifkbsvqgnfkheb5fwt3gjarmy334tui"
+     }
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.entity.feature/3mbt447ul222b",
+      "cid": "bafyreifcg7jxorpe4qoa2dmf3wkwltzvttwyleh7ishj4fd24jpk7wghvu"
+     }
+    }
+   ],
+   "location": {
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/app.certified.location/3mbqlwaj3s224",
+    "cid": "bafyreiefpgogbz3dfausdakla26k44vlvov3s4ci25b3f3ptuxsle2ufni"
+   },
+   "createdAt": "2026-03-10T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/org.hypercerts.collection/3moplwiou224u",
+  "cid": "bafyreidvcq5djgbjgbbbp7gz3gjo7nmkxktkjjjxfjdl63rfhrbcrzpq64",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "favorites",
+   "title": "Things I helped with",
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+      "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+     }
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+      "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+     }
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:t25coscthfwc42wkouv2or3x/org.hypercerts.claim.activity/3lfetcwz3223r",
+      "cid": "bafyreiacjw43r3by3qsq22hix5q7x36zvus2oe3ucfxk4ainzobycg2obe"
+     }
+    }
+   ],
+   "createdAt": "2026-06-20T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.collection/3n3jhwkt4224v",
+  "cid": "bafyreih3tf3rg6pyvmuwqtcjfjvoyeyaseeqghuf5h7eabiwbz27odrbpi",
+  "value": {
+   "$type": "org.hypercerts.collection",
+   "type": "favorites",
+   "title": "Reviewed and recommended",
+   "items": [
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+      "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+     }
+    },
+    {
+     "itemIdentifier": {
+      "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+      "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+     }
+    }
+   ],
+   "createdAt": "2026-11-30T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.definition/3m6yooeiu224w",
+  "cid": "bafyreifcdx3c5vwpbjpaxyzo3wolw6psobjnshaxlcpnpwt7pbqqvz6iee",
+  "value": {
+   "$type": "app.certified.badge.definition",
+   "badgeType": "verification",
+   "title": "Reviewed",
+   "icon": {
+    "$type": "blob",
+    "ref": {
+     "$link": "bafkreiczppxjuiggzeyhn7fli2snlk2nk3mg5ga5abrroljfvyaux4rql4"
+    },
+    "mimeType": "image/png",
+    "size": 811
+   },
+   "description": "The panel checked this claim against its evidence.",
+   "allowedIssuers": [
+    {
+     "$type": "app.certified.defs#did",
+     "did": "did:plc:rofoqvv55w5zpw2lrjpahxwb"
+    }
+   ],
+   "createdAt": "2025-12-02T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.badge.definition/3mbyafdze224x",
+  "cid": "bafyreidtwbxwddok2stfo5zquckpccp7zq42sdctqlyzkhxnzlhrywgb7i",
+  "value": {
+   "$type": "app.certified.badge.definition",
+   "badgeType": "participation",
+   "title": "Workshop repairer",
+   "description": "Helped repair items at one or more workshops.",
+   "createdAt": "2026-01-09T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.award/3n3exr5zz224y",
+  "cid": "bafyreigehw5povkjcvf7lcqrch2yr4zb3h65joncwz2fc2tsvchykbsl54",
+  "value": {
+   "$type": "app.certified.badge.award",
+   "badge": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.definition/3m6yooeiu224w",
+    "cid": "bafyreifcdx3c5vwpbjpaxyzo3wolw6psobjnshaxlcpnpwt7pbqqvz6iee"
+   },
+   "subject": {
+    "$type": "com.atproto.repo.strongRef",
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "note": "Reviewed in November 2026.",
+   "url": "https://reviewer.example/reviews/parser-2026",
+   "validFrom": "2026-11-28T00:00:00.000Z",
+   "validUntil": "2027-11-28T00:00:00.000Z",
+   "createdAt": "2026-11-28T15:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.award/3myfg26jj224z",
+  "cid": "bafyreidjytbcozaiganaw65hs2qbuu37jvks32b4d6bhkmzhcmckw6v4qu",
+  "value": {
+   "$type": "app.certified.badge.award",
+   "badge": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.definition/3m6yooeiu224w",
+    "cid": "bafyreifcdx3c5vwpbjpaxyzo3wolw6psobjnshaxlcpnpwt7pbqqvz6iee"
+   },
+   "subject": {
+    "$type": "com.atproto.repo.strongRef",
+    "uri": "at://did:plc:3hxljfhtvl3tztqc6osj6hyl/org.hypercerts.claim.activity/3mchgk5z5222o",
+    "cid": "bafyreiezrjnxw44oyoapjva2udgstwlkiudsxrkgsxggz5pvvxbolv4yje"
+   },
+   "validFrom": "2026-10-21T00:00:00.000Z",
+   "createdAt": "2026-10-21T15:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.badge.award/3moczlvf42252",
+  "cid": "bafyreidz57iqnkcfluckru6f3eukq7prrcee7kfear2rqnhm3a6z4qku4a",
+  "value": {
+   "$type": "app.certified.badge.award",
+   "badge": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.badge.definition/3mbyafdze224x",
+    "cid": "bafyreidtwbxwddok2stfo5zquckpccp7zq42sdctqlyzkhxnzlhrywgb7i"
+   },
+   "subject": {
+    "$type": "app.certified.defs#did",
+    "did": "did:plc:q7nrcmjy3ichpbqixku3okdd"
+   },
+   "note": "Thank you for every Saturday.",
+   "createdAt": "2026-06-15T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.award/3mxrccstj2253",
+  "cid": "bafyreihhvqmzuicaydvzn2voqtws2ax2pi7xwfrs5o5nqpqf46nssxn7hi",
+  "value": {
+   "$type": "app.certified.badge.award",
+   "badge": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.definition/3m6yooeiu224w",
+    "cid": "bafyreifcdx3c5vwpbjpaxyzo3wolw6psobjnshaxlcpnpwt7pbqqvz6iee"
+   },
+   "subject": {
+    "$type": "com.atproto.repo.strongRef",
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+    "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+   },
+   "validFrom": "2026-10-12T00:00:00.000Z",
+   "validUntil": "2027-10-12T00:00:00.000Z",
+   "createdAt": "2026-10-13T15:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/app.certified.badge.response/3n3gufcads254",
+  "cid": "bafyreigxaf42nea7zzr24hmifobitmxpx67vllj73pamdrwxdgoz5e4oei",
+  "value": {
+   "$type": "app.certified.badge.response",
+   "badgeAward": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.badge.award/3n3exr5zz224y",
+    "cid": "bafyreigehw5povkjcvf7lcqrch2yr4zb3h65joncwz2fc2tsvchykbsl54"
+   },
+   "response": "accepted",
+   "weight": "1",
+   "createdAt": "2026-11-29T09:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/app.certified.badge.response/3modug77e2255",
+  "cid": "bafyreifkautyib7kcsb6cyqn7xi752m42tywyro2zqt67ac6f3ggq4z2ji",
+  "value": {
+   "$type": "app.certified.badge.response",
+   "badgeAward": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.badge.award/3moczlvf42252",
+    "cid": "bafyreidz57iqnkcfluckru6f3eukq7prrcee7kfear2rqnhm3a6z4qku4a"
+   },
+   "response": "accepted",
+   "createdAt": "2026-06-15T18:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.feed.like/3mbj5ltau2256",
+  "cid": "bafyreialjyvb7z3cipsfuwspwmnyr6rhstsfidkcbt75yeejckzhjef6eq",
+  "value": {
+   "$type": "app.certified.feed.like",
+   "subject": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "createdAt": "2026-01-03T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.feed.like/3n3eyd2akk257",
+  "cid": "bafyreichwcaxqgkapu7mdxl7huot6uetgeoeozifxygugutxa6kluogxq4",
+  "value": {
+   "$type": "app.certified.feed.like",
+   "subject": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "createdAt": "2026-11-28T15:10:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/app.certified.feed.like/3mcaqankfs25a",
+  "cid": "bafyreic6sjuj4dzhofhdh6iowwv322zr6dwrfkeb7afvdsl44i2jyc4hni",
+  "value": {
+   "$type": "app.certified.feed.like",
+   "subject": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/org.hypercerts.claim.activity/3mc2k5ozk222n",
+    "cid": "bafyreig6zs3ugzdlrywlh36hs6qtlxlumxipfvlqcbyqboktjx2hb3qnbm"
+   },
+   "createdAt": "2026-01-12T19:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/app.certified.feed.like/3mdwvds3k225b",
+  "cid": "bafyreifvyx6nd3tyr4as5p5gzig4ksfskiabqvgqkufjhiudsnnt7moccu",
+  "value": {
+   "$type": "app.certified.feed.like",
+   "subject": {
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.activity/3mbgn4vs4222k",
+    "cid": "bafyreicdotkrguoouii7zwvkjtt7o7sv7gxihqfx3eh34ytcckkpvagoci"
+   },
+   "createdAt": "2026-02-03T08:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.feed.repost/3myhcfeml225c",
+  "cid": "bafyreihl2ndhgowcxlrphjtlo43uiw6tqichekr6bwp6nbhazen5tz4ad4",
+  "value": {
+   "$type": "app.certified.feed.repost",
+   "subject": {
+    "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/org.hypercerts.context.evaluation/3myfcovca2236",
+    "cid": "bafyreicibzbg46uek6wtkaqzqgosbd4zv4zttbbhpdsfg6gzx7z245vz4y"
+   },
+   "createdAt": "2026-10-22T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.graph.follow/3m7cn6r4l225d",
+  "cid": "bafyreig5eqc3lc52t3gapqn7fkuhv3tynhqxf3hjpayqxmbv7kr42qqmo4",
+  "value": {
+   "$type": "app.certified.graph.follow",
+   "subject": "did:plc:faxuws5fdwdgcsbfgw4hplnq",
+   "createdAt": "2025-12-06T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.graph.follow/3m7cnakdms25e",
+  "cid": "bafyreiaido3wuxwhdvvjgh2qwbky5komt76rkgalx2dgxddaef6uhmk5fy",
+  "value": {
+   "$type": "app.certified.graph.follow",
+   "subject": "did:plc:4zpsgw2h7467noukr4fa37v5",
+   "createdAt": "2025-12-06T09:01:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:q7nrcmjy3ichpbqixku3okdd/app.certified.graph.follow/3mbwmgeyik25f",
+  "cid": "bafyreih2xdoufr6grpmdjyxuszjatxgzbhtqaos4klngslqmrdmgaqqoiy",
+  "value": {
+   "$type": "app.certified.graph.follow",
+   "subject": "did:plc:4zpsgw2h7467noukr4fa37v5",
+   "createdAt": "2026-01-08T18:30:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.graph.follow/3mcjqcizd225g",
+  "cid": "bafyreigavxdoslnh4a6jk3bz3no2ql7tmnclm4zw5iyfd6aatosrsvciqa",
+  "value": {
+   "$type": "app.certified.graph.follow",
+   "subject": "did:plc:3hxljfhtvl3tztqc6osj6hyl",
+   "createdAt": "2026-01-16T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:jw343y5bo6cec4efft3phyug/app.certified.graph.entityFollow/3mg5fqu7t225h",
+  "cid": "bafyreiftgtg5y2x5i6ctj3vbbdihkafemgkhmhsf4pszwrq5fxxfkoqw6a",
+  "value": {
+   "$type": "app.certified.graph.entityFollow",
+   "subject": {
+    "$type": "app.certified.defs#recordSubject",
+    "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.collection/3mg2yn7ye224s"
+   },
+   "createdAt": "2026-03-03T09:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/app.certified.actor.organization/self",
+  "cid": "bafyreib6lgbpgb4otg24v5qtmkxmb5z5asdpcpzogalkm3zww74rq7htdq",
+  "value": {
+   "$type": "app.certified.actor.organization",
+   "legalName": "Parser Maintainers Association",
+   "organizationType": [
+    "nonprofit"
+   ],
+   "publicEmail": "hello@maintainers.example",
+   "urls": [
+    {
+     "url": "https://maintainers.example",
+     "label": "Website"
+    },
+    {
+     "url": "https://maintainers.example/releases",
+     "label": "Releases"
+    }
+   ],
+   "foundedDate": "2021-04-01T00:00:00.000Z",
+   "longDescription": {
+    "$type": "org.hypercerts.defs#descriptionString",
+    "value": "A membership association. Members elect the release managers each year."
+   },
+   "langs": [
+    "en"
+   ],
+   "visibility": "public",
+   "createdAt": "2025-11-03T09:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.actor.organization/self",
+  "cid": "bafyreifwhz6hwv2ib5nph7of7tzb2vf2yuewvgyeydyubhxqpuuqv77qgu",
+  "value": {
+   "$type": "app.certified.actor.organization",
+   "legalName": "Repair Workshop Collective",
+   "organizationType": [
+    "community group"
+   ],
+   "location": {
+    "uri": "at://did:plc:4zpsgw2h7467noukr4fa37v5/app.certified.location/3mbo36ex32222",
+    "cid": "bafyreia3nodtx7uxn5zlxdblgnna24lsehu2jiedwrprakyqw3tvglfrga"
+   },
+   "visibility": "public",
+   "createdAt": "2026-01-05T09:10:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.actor.organization/self",
+  "cid": "bafyreihrzu6ocibduvvseknurfbi45otvrhhq4wvgqk6ytdw45u6vw7lie",
+  "value": {
+   "$type": "app.certified.actor.organization",
+   "legalName": "Commons Fund Foundation",
+   "organizationType": [
+    "foundation"
+   ],
+   "urls": [
+    {
+     "url": "https://funder.example",
+     "label": "Website"
+    }
+   ],
+   "foundedDate": "2018-09-01T00:00:00.000Z",
+   "visibility": "public",
+   "createdAt": "2025-12-05T16:50:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/app.certified.link.evm/0xef120e60a54df88d29bd7aa1149d7d36e8dd9616",
+  "cid": "bafyreihncdo7gr5miyyo6n6oid7rjmceel4ypvoxffcg44ak4zmi7i2nu4",
+  "value": {
+   "$type": "app.certified.link.evm",
+   "address": "0xef120e60a54df88d29bd7aa1149d7d36e8dd9616",
+   "proof": {
+    "$type": "app.certified.link.evm#eip712Proof",
+    "signature": "0x5dc9d7564fd7a616ec1b71a3b568ed801612f756bcca077b087eacf92188d7e25dc9d7564fd7a616ec1b71a3b568ed801612f756bcca077b087eacf92188d7e21b",
+    "message": {
+     "did": "did:plc:nljcozclekox3z55g6gwcdcw",
+     "evmAddress": "0xef120e60a54df88d29bd7aa1149d7d36e8dd9616",
+     "chainId": "1",
+     "timestamp": "1764950400",
+     "nonce": "1"
+    }
+   },
+   "createdAt": "2025-12-05T17:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:rofoqvv55w5zpw2lrjpahxwb/app.certified.signature.proof/3n3euosvys25i",
+  "cid": "bafyreidupzt7d4rrvjcymkxrfn3efbpyf6yx5a7v5uznxhq3qudt37hatq",
+  "value": {
+   "$type": "app.certified.signature.proof",
+   "cid": "bafyreiev3gaxbywldrvatpsiugljyq7pqpd3teg37rejrdtnqp4mw5yrzi",
+   "note": "The panel signed this evaluation.",
+   "createdAt": "2026-11-28T14:05:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hyperboards.board/3mel7rqa4225j",
+  "cid": "bafyreieffe77rtecfgwuedxwrvo7jlydz566r7wamuxtybuv6lqgehamxe",
+  "value": {
+   "$type": "org.hyperboards.board",
+   "subject": {
+    "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hypercerts.collection/3meipcsre224q",
+    "cid": "bafyreibjdtxvydbfu4ymnwwqzwmsk7qfhkcundbjk3inmgo5ownsauda4y"
+   },
+   "config": {
+    "backgroundType": "image",
+    "backgroundImage": {
+     "$type": "org.hypercerts.defs#smallImage",
+     "image": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifmneutgfmewegplitssbiwdhcnjoasgxkfukwlyzbkylzqfittou"
+      },
+      "mimeType": "image/png",
+      "size": 2785
+     }
+    },
+    "backgroundGrayscale": false,
+    "backgroundOpacity": 80,
+    "backgroundColor": "#FFE7EC",
+    "borderColor": "#CA123D",
+    "grayscaleImages": false,
+    "imageShape": "circular",
+    "aspectRatio": "16:9"
+   },
+   "contributorConfigs": [
+    {
+     "contributor": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:faxuws5fdwdgcsbfgw4hplnq/org.hypercerts.claim.contributorInformation/3mbgkdirek22e",
+      "cid": "bafyreicx22m6nnnae62pflvcsp72mkbwsgb2q3bjn7lv6hhzistqz2dwva"
+     },
+     "displayName": "Parser Maintainers",
+     "url": "https://maintainers.example"
+    },
+    {
+     "contributor": {
+      "$type": "org.hypercerts.claim.activity#contributorIdentity",
+      "identity": "did:plc:3hxljfhtvl3tztqc6osj6hyl"
+     },
+     "override": true,
+     "displayName": "River Data Lab"
+    }
+   ],
+   "createdAt": "2026-02-11T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hyperboards.board/3mycesswe225k",
+  "cid": "bafyreif3f3prp4s3jnqhos3pqzmqomdl2wdvrgtzdxmiohxacfteta26qa",
+  "value": {
+   "$type": "org.hyperboards.board",
+   "subject": {
+    "uri": "at://did:plc:cwvzmaefxaro3okqbfvbdjgv/org.hypercerts.claim.activity/3l4l73tf3223z",
+    "cid": "bafyreidwvfffzusfltnbjc6hwuckbor2u4elkros4vlycfm626z5rfeqti"
+   },
+   "config": {
+    "backgroundColor": "#E3F7EC",
+    "borderColor": "#04904A",
+    "imageShape": "square",
+    "aspectRatio": "4:3"
+   },
+   "createdAt": "2026-10-20T10:00:00.000Z"
+  }
+ },
+ {
+  "uri": "at://did:plc:nljcozclekox3z55g6gwcdcw/org.hyperboards.displayProfile/self",
+  "cid": "bafyreigagjz2sjncasv5mugcdhsdpugh3q7tx3qbvp6qlro3mk5t75ccti",
+  "value": {
+   "$type": "org.hyperboards.displayProfile",
+   "displayName": "Commons Fund",
+   "image": {
+    "$type": "org.hypercerts.defs#smallImage",
+    "image": {
+     "$type": "blob",
+     "ref": {
+      "$link": "bafkreichl3ndq64jiqiaa46z2vyhljaquao5ogvymf765oau3i2pf3aeau"
+     },
+     "mimeType": "image/png",
+     "size": 944
+    }
+   },
+   "url": "https://funder.example",
+   "createdAt": "2026-02-11T10:05:00.000Z"
+  }
+ }
+]

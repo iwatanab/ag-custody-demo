@@ -1,0 +1,57 @@
+# Third-party notices
+
+## Bluesky Social app (design system and layout code)
+
+Files that say "Ported from Bluesky's …" or "After Bluesky's …" adapt source
+code from [bluesky-social/social-app](https://github.com/bluesky-social/social-app),
+published under the MIT licence:
+
+```
+Copyright 2023–2026 Bluesky Social PBC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+The tokens, palettes, themes and atoms come from the published
+[`@bsky.app/alf`](https://www.npmjs.com/package/@bsky.app/alf) package (MIT).
+
+What this app does **not** take from Bluesky, following Bluesky's
+[ASSETS.md](https://github.com/bluesky-social/social-app/blob/main/ASSETS.md):
+
+- the UI icon glyphs in `assets/icons/ui/`, which Bluesky licenses from
+  Iconists and cannot pass on. This app uses Lucide icons instead (below);
+- Bluesky's name, logo, butterfly mark, app icons, default avatar or any other
+  brand asset;
+- the commissioned illustrations and other product imagery.
+
+## Inter
+
+`assets/fonts/inter/` and `public/fonts/`: Inter, copyright 2016 The Inter
+Project Authors (https://github.com/rsms/inter), licensed under the SIL Open
+Font License 1.1. The licence is in `assets/fonts/inter/OFL.txt`.
+
+## Lucide
+
+Icons from [lucide-react-native](https://lucide.dev), ISC licence, copyright
+Lucide Contributors (and, for icons derived from Feather, Cole Bemis).
+
+## Hypercerts lexicons
+
+`src/lexicon/lexicons.json` is generated from
+[`@hypercerts-org/lexicon`](https://www.npmjs.com/package/@hypercerts-org/lexicon)
+2.1.0, dual-licensed MIT and Apache-2.0.
