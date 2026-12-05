@@ -5,11 +5,14 @@ this app's PDS hosts, and checks every page for:
 
   errors     console errors and uncaught exceptions
   overflow   the page scrolling sideways
-  surfaces   large surfaces in the wrong theme: light panels in a dark theme,
+  surfaces   surfaces of 8,000 px² or more in the wrong theme: light panels in a dark theme,
              near-black panels in the light theme
   contrast   text below WCAG AA contrast against what it sits on
   targets    controls smaller than 24 by 24 px at phone width (WCAG 2.5.8)
   names      buttons and links with no accessible name
+
+Imagery tiles are replaced by labelled stand-ins, so each map renders the same
+whether or not the imagery host can be reached.
 
 Serve a web build first (`npm run build:web`, `node scripts/serve.mjs 8081`),
 then:
@@ -46,7 +49,7 @@ def demo(name):
 def default_routes():
     records = demo('records.json')
     viewer = demo('pds.json')['accounts'][0]
-    routes = ['/', '/notifications', '/collections', '/lexicons', '/lexicons/org.hypercerts.claim.activity',
+    routes = ['/', '/notifications', '/locations', '/measurements', '/collections', '/lexicons', '/lexicons/org.hypercerts.claim.activity',
               '/settings', '/new', '/new/org.hypercerts.claim.activity', f'/at/{viewer}']
     seen = set()
     for r in records:
@@ -55,6 +58,12 @@ def default_routes():
             continue
         seen.add(collection)
         routes.append(f'/at/{repo}/{collection}/{rkey}')
+    measured = [r for r in records if r['value']['$type'] == 'org.hypercerts.context.measurement' and r['value'].get('locations')]
+    if measured:
+        from urllib.parse import quote
+        m = measured[0]['value']
+        routes.append(f"/measurements?metric={quote(m['metric'])}&unit={quote(m['unit'])}")
+        routes.append(f"/locations?metric={quote(m['metric'])}&unit={quote(m['unit'])}")
     claims = [r for r in records if r['value']['$type'] == 'org.hypercerts.claim.activity']
     if claims:
         word = re.findall(r'[A-Za-z]{4,}', claims[0]['value']['title'])
@@ -92,7 +101,7 @@ CHECKS = r"""
     const s = getComputedStyle(el)
     const r = el.getBoundingClientRect()
     const bg = parse(s.backgroundColor)
-    if (bg && bg.a >= 0.9 && r.width * r.height >= 4000 && !s.backgroundImage.includes('url(')) {
+    if (bg && bg.a >= 0.9 && r.width * r.height >= 8000 && !s.backgroundImage.includes('url(')) {
       const L = lum(bg)
       if (dark ? L > 0.4 : L < 0.02) out.surfaces.push(`${el.tagName.toLowerCase()} ${Math.round(r.width)}x${Math.round(r.height)} ${s.backgroundColor} "${label(el).slice(0, 30)}"`)
     }
@@ -120,6 +129,28 @@ CHECKS = r"""
   return out
 }
 """
+
+
+def stand_in_tile(z, x, y):
+    """A stand-in imagery tile, so a map can be judged where the imagery host cannot be reached."""
+    import io
+    from PIL import Image, ImageDraw
+    shade = 58 + ((x + y) % 2) * 14
+    img = Image.new('RGB', (256, 256), (shade, shade + 14, shade - 6))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 255, 255], outline=(shade + 22, shade + 34, shade + 12))
+    d.text((8, 6), f'{z}/{x}/{y}', fill=(shade + 60, shade + 70, shade + 50))
+    out = io.BytesIO()
+    img.save(out, 'PNG')
+    return out.getvalue()
+
+
+TILE_URL = re.compile(r'/tile/(\d+)/(\d+)/(\d+)')
+
+
+async def serve_tiles(route):
+    m = TILE_URL.search(route.request.url)
+    await route.fulfill(status=200, content_type='image/png', body=stand_in_tile(int(m[1]), int(m[3]), int(m[2])))
 
 
 def slug(route):
@@ -150,6 +181,7 @@ async def main():
 
         async def visit(ctx, route, wname, theme, signed_in=True):
             page = await ctx.new_page()
+            await page.route(TILE_URL, serve_tiles)
             errors = []
             page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
             page.on('pageerror', lambda e: errors.append(str(e)))

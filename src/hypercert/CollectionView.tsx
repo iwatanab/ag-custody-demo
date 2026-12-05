@@ -11,7 +11,12 @@ import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Collection as CollectionIcon, Location, typeIcon, VocabularyTag} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {H1, Text} from '#/components/Typography'
+import {MapPreview} from '#/components/Map'
+import {Measurement as MeasurementIcon} from '#/components/icons'
 import {BacklinkSections} from '#/hypercert/Backlinks'
+import {locationShapes} from '#/hypercert/Geometry'
+import {SeriesChart} from '#/hypercert/MeasurementSeries'
+import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Byline} from '#/hypercert/Hero'
 import {LocationCard} from '#/hypercert/LocationCard'
@@ -27,6 +32,8 @@ import {percent, shares, spanOf} from '#/lib/format'
 import {useStore} from '#/state/store'
 
 const SHOWN = ['type', 'title', 'shortDescription', 'shortDescriptionFacets', 'description', 'avatar', 'banner', 'items', 'location', 'tags']
+
+const MEASUREMENT = 'org.hypercerts.context.measurement'
 
 export function CollectionView({record}: {record: AtRecord}) {
   const t = useTheme()
@@ -45,6 +52,7 @@ export function CollectionView({record}: {record: AtRecord}) {
   })()
   const tags = ((v.tags ?? []) as {uri: string}[]).map(r => store.get(r.uri)).filter(Boolean) as AtRecord[]
   const banner = imageOf(v.banner)
+  const scope = useScopeStats(record.uri)
 
   return (
     <View>
@@ -69,6 +77,7 @@ export function CollectionView({record}: {record: AtRecord}) {
         ) : null}
         <RecordActions record={record} />
       </View>
+      <Stats stats={scope.stats} />
 
       <Section
         title={propertyName('items')}
@@ -141,13 +150,39 @@ export function CollectionView({record}: {record: AtRecord}) {
         </Section>
       )}
 
-      {isStrongRef(v.location) && (
-        <Section title={propertyName('location')} icon={Location}>
-          <LocationCard value={v.location} />
+      {scope.locations.length > 0 && (
+        <Section title={typeName('app.certified.location', 2)} count={scope.locations.length} icon={Location} caption="of this collection and its items">
+          <MapPreview shapes={locationShapes(scope.locations)} height={280} to={`/locations?of=${encodeURIComponent(record.uri)}`} />
         </Section>
       )}
 
-      <BacklinkSections target={record.uri} />
+      {scope.groups.length > 0 && (
+        <Section
+          title={typeName(MEASUREMENT, 2)}
+          count={scope.groups.reduce((n, g) => n + g.records.length, 0)}
+          icon={MeasurementIcon}
+          caption="about this collection and its items"
+          action={
+            <Link to={`/measurements?of=${encodeURIComponent(record.uri)}`} label={`All ${scope.groups.length} metrics`}>
+              {({hovered}) => <Text style={[a.text_sm, a.font_medium, hovered && a.underline]}>All {scope.groups.length} metrics</Text>}
+            </Link>
+          }>
+          <View style={[a.gap_md]}>
+            {scope.groups
+              .filter(g => g.records.length > 1)
+              .slice(0, 3)
+              .map(g => (
+                <SeriesChart
+                  key={`${g.metric}${g.unit}`}
+                  series={{metric: g.metric, unit: g.unit, points: g.records}}
+                  to={`/measurements?metric=${encodeURIComponent(g.metric)}&unit=${encodeURIComponent(g.unit)}&of=${encodeURIComponent(record.uri)}`}
+                />
+              ))}
+          </View>
+        </Section>
+      )}
+
+      <BacklinkSections target={record.uri} exclude={[MEASUREMENT]} />
 
       {hasProperties(record, SHOWN) && (
         <Section title="Other properties">

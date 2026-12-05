@@ -119,6 +119,9 @@ export const EyeOff = make(L.EyeOff, 'EyeOff')
 export const At = make(L.AtSign, 'At')
 export const Lock = make(L.Lock, 'Lock')
 export const Upload = make(L.Upload, 'Upload')
+export const Minus = make(L.Minus, 'Minus')
+export const Fit = make(L.Scan, 'Fit')
+export const Expand = make(L.Maximize2, 'Expand')
 
 export const TYPE_ICONS: Record<string, Icon> = {
   'org.hypercerts.claim.activity': ActivityClaim,

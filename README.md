@@ -47,6 +47,8 @@ python3 scripts/critique.py           # screenshots and automated UI checks
 | Any record | `/at/{did}/{collection}/{rkey}` | The record, the records that reference it grouped by type with the property they reference it through, and the raw record. `?cid=` shows an earlier version that a strong reference is pinned to |
 | New record | `/new`, `/new/{nsid}` | Every record type in the documentation's sections; `?about=` lists only the types that can point at a record or account. The editor is generated from the lexicon, checks the record as it is written and shows it exactly as stored before writing |
 | Edit record | `/at/{did}/{collection}/{rkey}/edit` | Updates a record in place (same AT-URI, new CID) |
+| Locations | `/locations` | A map with satellite imagery of every location in a scope (`?of=` a record, a collection or an account; the signed-in account by default). Shade shapes by any measurement metric; press one to see what is recorded there |
+| Measurements | `/measurements` | Every metric in a scope with its values at a glance; a metric's page charts every value, maps the located ones and lists the records |
 | Collections | `/collections` | Collections with their items, weights and boards |
 | Profile | `/at/{did}` | An account's profile and its repo, one tab per collection |
 | Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type with its records and its schema |
@@ -75,6 +77,15 @@ The app's mark is its own: two overlapping rounded squares, a record and a
 record that references it (`src/components/Logo.tsx`; icons drawn by
 `scripts/icons.py`). Bluesky's icons, logos and images are not copied. Icons
 are [Lucide](https://lucide.dev) (ISC). See [`NOTICE.md`](NOTICE.md).
+
+## Maps
+
+`src/components/Map` is a tile map built from images and SVG only, so it is
+the same code on web, iOS and Android. Imagery defaults to the U.S.
+Geological Survey's public orthoimagery (no key; coarse worldwide, about a
+metre per pixel in the United States). Set `EXPO_PUBLIC_IMAGERY_URL`,
+`EXPO_PUBLIC_IMAGERY_MAX_ZOOM` and `EXPO_PUBLIC_IMAGERY_ATTRIBUTION` to use
+another provider (`src/lib/tiles.ts`).
 
 ## Critique
 

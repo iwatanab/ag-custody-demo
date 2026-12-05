@@ -3,6 +3,26 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 2: maps and aggregate views (December 2026)
+
+Automated: 492 screens at four widths and three themes, 0 failures. Tasks:
+7 of 7 within budget.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Every location drawing | Shapes floated on a grid with no ground under them; several locations could not be compared. | 5a | must fix | A tile map with satellite imagery (`src/components/Map`), still inside pages, interactive on Locations. |
+| Whole app | Measurements could be read only one record at a time; no view across a collection or a repo. | 5a | must fix | Scopes (`src/lib/scope.ts`): Measurements and Locations take any record, collection or account; stats link to both. |
+| Locations | Pressing a shape did nothing: SVG press events did not reach shapes under the pan handler. | 4 | must fix | Presses are hit-tested against the shapes (`src/lib/hit.ts`, tested). |
+| Locations | Labels of nearby points were drawn over each other. | 5 | should fix | Labels are placed largest shape first; one that would overlap is left out. |
+| Measurements index | "24.81 in in all" for a unit called "in". | 5 | should fix | "24.81 in total". |
+| Metric page | A metric measured at one location showed a map with only its latest value. | 1 | should fix | The map appears when values sit at two or more locations. |
+| Measurement page, dark | The highlighted bar was a light surface. | 6 | should fix | Highlight uses the next step up, not the lightest. |
+| Tasks | "Measurements" in the bar and "…: all measurements" on the map matched the same name. | 8 | note | Distinct by exact name; both lead to the same data. |
+
+Not verified here: real imagery. The imagery host cannot be reached from
+the build environment, so screenshots use labelled stand-in tiles; tile
+addresses are checked by unit tests and by the requests the map makes.
+
 ## Round 1: single-account data wallet (December 2026)
 
 Automated: 148 screens at phone and desktop, light and dark, then 222 with

@@ -12,6 +12,9 @@ import {Avatar} from '#/components/Avatar'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Globe} from '#/components/icons'
 import * as Layout from '#/components/Layout'
+import {MapPreview} from '#/components/Map'
+import {locationShapes} from '#/hypercert/Geometry'
+import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {TabBar} from '#/components/TabBar'
 import {H1, Text} from '#/components/Typography'
 import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
@@ -57,6 +60,7 @@ export function AccountScreen({did}: {did: string}) {
     return s && {min: Date.UTC(new Date(s.min).getUTCFullYear(), 0, 1), max: Date.UTC(new Date(s.max).getUTCFullYear() + 1, 0, 1)}
   }, [list])
   const banner = imageOf(profile?.banner)
+  const scope = useScopeStats(did)
 
   return (
     <Layout.Screen>
@@ -126,6 +130,12 @@ export function AccountScreen({did}: {did: string}) {
             </Text>
           </View>
         </View>
+        <Stats stats={scope.stats} />
+        {scope.locations.length > 0 && (
+          <View style={[gutters, a.pb_lg]}>
+            <MapPreview shapes={locationShapes(scope.locations)} height={220} to={`/locations?of=${encodeURIComponent(did)}`} />
+          </View>
+        )}
         {groups.length > 0 && (
           <>
             <TabBar

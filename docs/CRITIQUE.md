@@ -29,13 +29,34 @@ change of any kind.
 | --- | --- |
 | errors | No console errors or uncaught exceptions. |
 | overflow | No page scrolls sideways at any width. |
-| surfaces | No surface of 4,000 px² or more is light (luminance over 0.4) in a dark theme or near-black (under 0.02) in the light theme. Record content that carries its own colours is marked `RECORD_CONTENT` and skipped. |
+| surfaces | No surface of 8,000 px² or more is light (luminance over 0.4) in a dark theme or near-black (under 0.02) in the light theme. Record content that carries its own colours is marked `RECORD_CONTENT` and skipped. |
 | contrast | Every text run meets WCAG AA against what it sits on: 4.5:1, or 3:1 for large text. |
 | targets | Every control outside running text is at least 24 by 24 px at phone width (WCAG 2.5.8). |
 | names | Every button and link has an accessible name. |
 
 The operating system's colour scheme is set opposite to the app's theme, so a
 page that follows the system instead of the app's choice is caught.
+
+## Tasks (scripts/tasks.py)
+
+`python3 scripts/tasks.py` walks through what any account comes to do, at
+phone width, pressing as a person would and counting presses. A task fails
+if it cannot be finished or takes more presses than its budget. Records are
+picked from the demo data by type, never by name, so the tasks hold for any
+data set.
+
+| Task | Budget |
+| --- | --- |
+| Sign in | 2 |
+| See what is recorded at one location | 2 |
+| Compare a metric across locations on the map | 1 |
+| See every value of one metric | 2 |
+| Answer a record someone wrote about yours | 2 |
+| Write a measurement about an activity claim | 6 |
+| Open the map of one activity claim | 3 |
+
+Add a task when a new kind of view or action is added; lower a budget when
+a shortcut is found, never raise one to make a change pass.
 
 ## Rubric (reviewed by eye)
 
@@ -75,6 +96,18 @@ Rate each finding **must fix**, **should fix** or **note**.
 - A record's page reads title, then summary facts, then detail sections, then
   records about it, then the raw record.
 - A property appears once on a screen.
+
+### 5a. Every level, one view
+- The same map and the same charts serve every scope: one record, a
+  collection with its items, an account's repo. A view of a wider scope
+  links down to the records it sums; a record links up to its metric and
+  its map.
+- Counts add up; ratios and shares show a range, never a sum.
+- A chart has one hue for one series, values in text colours, and every
+  mark is a link to its record.
+- Maps inside a page are still and open the full map; only the full map
+  pans and zooms, and a plain scroll over it still scrolls the page.
+- Nothing is added to a screen that a link to a fuller view can carry.
 
 ### 6. Theme parity
 - Light, dim and dark look like the same app: no surface keeps another

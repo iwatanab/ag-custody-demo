@@ -50,6 +50,12 @@ subject; the app must never take it on.
   mark is its own (`src/components/Logo.tsx`, `scripts/icons.py`).
 - Text and solid fills use `tones(t)` (`src/alf/tones.ts`) where contrast
   matters, so they pass WCAG AA in light, dim and dark.
+- Views aggregate by scope (`src/lib/scope.ts`): the same map and charts take
+  a record, a collection or an account. Do not build a view for one record
+  type's use; add to the scope functions instead.
+- Map imagery is configured in `src/lib/tiles.ts` and always shows its
+  attribution. Maps inside pages are `MapPreview`; only the Locations screen
+  uses `InteractiveMap`.
 - Status never relies on colour alone. Only data moves.
 - Interface changes follow `docs/CRITIQUE.md`; log findings in
   `docs/critique-log.md`.
@@ -64,6 +70,8 @@ subject; the app must never take it on.
 - `python3 scripts/critique.py` photographs every route at phone and desktop
   in light and dark and runs the automated checks (`--all-widths
   --all-themes` before a pull request).
+- `python3 scripts/tasks.py` walks the task list at phone width and counts
+  presses against each task's budget.
 - `python3 scripts/icons.py` redraws the app icons from the mark.
 
 ## Where things go

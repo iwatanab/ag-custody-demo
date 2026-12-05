@@ -19,3 +19,5 @@ home        the app's home screen
 year        calendar unit in date formatting
 design      design system
 test        `.test` handles and test files
+terminate   React Native PanResponder API (onPanResponderTerminate)
+termination React Native PanResponder API (onPanResponderTerminationRequest)

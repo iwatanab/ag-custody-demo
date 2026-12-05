@@ -18,6 +18,13 @@ export function navItems(viewer: string): NavItem[] {
       icon: TYPE_ICONS['org.hypercerts.claim.activity'],
     },
     {key: 'notifications', label: 'Notifications', href: '/notifications', icon: Bell},
+    {key: 'locations', label: typeName('app.certified.location', 2), href: '/locations', icon: TYPE_ICONS['app.certified.location']},
+    {
+      key: 'measurements',
+      label: typeName('org.hypercerts.context.measurement', 2),
+      href: '/measurements',
+      icon: TYPE_ICONS['org.hypercerts.context.measurement'],
+    },
     {
       key: 'collections',
       label: typeName('org.hypercerts.collection', 2),
@@ -38,7 +45,7 @@ export function navItems(viewer: string): NavItem[] {
 }
 
 /** The five entries the phone bottom bar shows, as Bluesky's does. */
-export const BOTTOM_BAR_KEYS: Place[] = ['activity', 'search', 'notifications', 'collections', 'profile']
+export const BOTTOM_BAR_KEYS: Place[] = ['activity', 'locations', 'measurements', 'notifications', 'profile']
 
 /** A count for a nav item, shown as a number (never colour alone); 30+ past thirty. */
 export const badgeText = (n: number) => (n > 30 ? '30+' : String(n))

@@ -55,3 +55,7 @@ Lucide Contributors (and, for icons derived from Feather, Cole Bemis).
 `src/lexicon/lexicons.json` is generated from
 [`@hypercerts-org/lexicon`](https://www.npmjs.com/package/@hypercerts-org/lexicon)
 2.1.0, dual-licensed MIT and Apache-2.0.
+
+## Map imagery
+
+Map imagery is requested at run time from the U.S. Geological Survey's National Map (USGSImageryOnly), and is credited on every map as "USGS The National Map: Orthoimagery". No imagery is stored in this repository.

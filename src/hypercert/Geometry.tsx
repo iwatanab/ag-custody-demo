@@ -8,6 +8,7 @@ import {useState} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
+import {type MapShape} from '#/components/Map/MapCanvas'
 
 type Pos = [number, number]
 export type Shape = {kind: 'point' | 'line' | 'polygon'; coords: Pos[][]; label?: string}
@@ -120,5 +121,12 @@ export function GeometryPreview({shapes, height = 120}: {shapes: Shape[]; height
         })}
       </Svg>
     </View>
+  )
+}
+
+/** The drawable shapes of location records, each named by the record's `name` and keyed by its AT-URI. */
+export function locationShapes(records: {uri: string; value: Record<string, any>}[]): MapShape[] {
+  return records.flatMap(r =>
+    (geometryOf(r.value.locationType, r.value.location) ?? []).map((s, i) => ({...s, id: i ? `${r.uri}#${i}` : r.uri, label: r.value.name as string | undefined})),
   )
 }

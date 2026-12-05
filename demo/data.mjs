@@ -827,7 +827,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
         startDate: day('05-15'),
         endDate: day('05-15'),
         locations: [b],
-        methodType: 'satellite-ndvi-calibrated',
+        methodType: 'remote-sensing-ndvi',
         methodURI: 'https://loamline.example/methods/biomass',
         measurers: [didObj(quant)],
       },

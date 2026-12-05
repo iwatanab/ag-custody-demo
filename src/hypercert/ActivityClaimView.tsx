@@ -18,7 +18,7 @@ import {BacklinkSections} from '#/hypercert/Backlinks'
 import {AvatarStack, ContributorList, hasContributorDetail, resolveContributors} from '#/hypercert/Contributors'
 import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Hero} from '#/hypercert/Hero'
-import {LocationCard, LocationsMap} from '#/hypercert/LocationCard'
+import {LocationsMap} from '#/hypercert/LocationCard'
 import {PeriodBar} from '#/hypercert/Period'
 import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
@@ -180,7 +180,7 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
 
       {locations.length > 0 && (
         <Section title={propertyName('locations')} count={locations.length} icon={Location}>
-          {locations.length > 1 ? <LocationsMap values={locations} /> : <LocationCard value={locations[0]} />}
+          <LocationsMap values={locations} to={`/locations?of=${encodeURIComponent(record.uri)}`} />
         </Section>
       )}
 

@@ -3344,7 +3344,7 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmtaqfmu224v",
-  "cid": "bafyreie7x4k7mkyyyxl3pyegqqwqt3vyatb45zraz7tmtzmpgm6vwfn5ge",
+  "cid": "bafyreibpwi5khzzuzvkv7dpwrvahhkmvfuf2v7vyu6hfhtmwif7zsudhgm",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T10:00:00.000Z",
@@ -3369,7 +3369,7 @@
      "cid": "bafyreihntrggxcp5ckwrcvvcvyss24bpftwabwojow6jckvjcehh5jlz2y"
     }
    ],
-   "methodType": "satellite-ndvi-calibrated",
+   "methodType": "remote-sensing-ndvi",
    "methodURI": "https://loamline.example/methods/biomass",
    "measurers": [
     {
@@ -3381,7 +3381,7 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmte3ou5224w",
-  "cid": "bafyreic7blk3hg6hokue3ox4roxs37m7rr4anfsr4fak4pit22ncwp72ya",
+  "cid": "bafyreibwzetcdz2bjviac77j4rg4tfo33kte2nhftra3hsd7eteqic7mpe",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T11:00:00.000Z",
@@ -3406,7 +3406,7 @@
      "cid": "bafyreienfn42pjxx3ysvojgyl67zqxavzg6xfgfplmsvanustffq7vagqe"
     }
    ],
-   "methodType": "satellite-ndvi-calibrated",
+   "methodType": "remote-sensing-ndvi",
    "methodURI": "https://loamline.example/methods/biomass",
    "measurers": [
     {
@@ -3418,7 +3418,7 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmthgy3g224x",
-  "cid": "bafyreibgogzbtox6emz25pw5dg4ibbmcehebsyxogcj5wsdrrl7izesezy",
+  "cid": "bafyreigjtuefgevi6aezsu7ui4i67enxfsakagsgbhevidvj7pbzdf4jxq",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T12:00:00.000Z",
@@ -3443,7 +3443,7 @@
      "cid": "bafyreigrsx74yrpusojtzzvfdnshtkygxarsla6exxc2hb6pvsy627q6sy"
     }
    ],
-   "methodType": "satellite-ndvi-calibrated",
+   "methodType": "remote-sensing-ndvi",
    "methodURI": "https://loamline.example/methods/biomass",
    "measurers": [
     {
