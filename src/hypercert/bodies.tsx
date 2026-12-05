@@ -191,8 +191,13 @@ export function RecordBody({record}: {record: AtRecord}) {
     case 'app.certified.feed.like':
     case 'app.certified.feed.repost':
     case 'app.certified.graph.entityFollow':
+      return null
     case 'app.certified.badge.response':
-      return <Muted>{formatDate(v.createdAt)}</Muted>
+      return (
+        <View style={[a.flex_row]}>
+          <Pill label={v.response} icon={v.response === 'accepted' ? Check : Close} tone={v.response === 'accepted' ? 'positive' : 'negative'} />
+        </View>
+      )
     default: {
       const h = headline(record)
       const s = subline(record)

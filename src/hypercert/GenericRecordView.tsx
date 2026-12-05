@@ -15,9 +15,11 @@ import {GeometryPreview, geometryOf} from '#/hypercert/Geometry'
 import {Hero} from '#/hypercert/Hero'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
-import {headline, imageProperty} from '#/hypercert/summary'
-import {recordType, typeName} from '#/lexicon'
+import {imageProperty} from '#/hypercert/summary'
+import {recordTitle} from '#/hypercert/title'
+import {recordType} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
+import {useStore} from '#/state/store'
 
 /** Types whose body says more than their headline, shown above the fields. */
 const WITH_BODY = new Set([
@@ -30,11 +32,12 @@ const WITH_BODY = new Set([
 ])
 
 export function GenericRecordView({record}: {record: AtRecord}) {
+  const store = useStore()
   const {collection} = parseAtUri(record.uri)
   const v = record.value
   const type = recordType(collection)
   const shapes = collection === 'app.certified.location' ? geometryOf(v.locationType, v.location) : undefined
-  const title = WITH_BODY.has(collection) ? typeName(collection) : headline(record)
+  const title = recordTitle(record, store)
   return (
     <View>
       <Hero record={record} title={title} icon={typeIcon(collection)} image={collection === 'org.hyperboards.board' ? undefined : imageProperty(v)}>

@@ -5,13 +5,30 @@
  */
 import {View} from 'react-native'
 
-import {atoms as a} from '#/alf'
+import {atoms as a, useGutters} from '#/alf'
 import {typeIcon} from '#/components/icons'
+import {SeriesChart, seriesOf} from '#/hypercert/MeasurementSeries'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {Section} from '#/hypercert/Section'
-import {fieldName, TYPE_ORDER, typeName} from '#/lexicon'
+import {fieldName, SECTIONS, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {type Backlink, useStore} from '#/state/store'
+
+/**
+ * Records about a record come in the order a reader weighs them: evidence,
+ * assessment and funding, then recognition, then grouping, then boards and
+ * social records. Each group keeps the documentation's order inside it.
+ */
+const BACKLINK_SECTIONS = [
+  'Evidence, assessment, and funding',
+  'Recognition',
+  'Work and contributors',
+  'Grouping and classification',
+  'Hyperboards',
+  'Accounts and places',
+  'Social records and links',
+]
+export const BACKLINK_ORDER = BACKLINK_SECTIONS.flatMap(t => SECTIONS.find(s => s.title === t)?.types ?? [])
 
 export type BacklinkGroup = {collection: string; items: Backlink[]; paths: string[]}
 
@@ -25,7 +42,7 @@ export function groupBacklinks(links: Backlink[], exclude: string[] = []): Backl
     if (!list.some(x => x.record.uri === l.record.uri)) list.push(l)
   }
   const order = (c: string) => {
-    const i = TYPE_ORDER.indexOf(c)
+    const i = BACKLINK_ORDER.indexOf(c)
     return i < 0 ? 999 : i
   }
   return [...byType.entries()]
@@ -51,14 +68,23 @@ export function BacklinkSections({target, only, exclude = [], limit}: {target: s
 }
 
 export function BacklinkGroupSection({group, limit}: {group: BacklinkGroup; limit?: number}) {
+  const gutters = useGutters([0, 'base'])
   const items = limit ? group.items.slice(0, limit) : group.items
+  const series = group.collection === 'org.hypercerts.context.measurement' ? seriesOf(group.items.map(i => i.record)) : []
   return (
     <Section
       title={typeName(group.collection, group.items.length)}
       count={group.items.length}
       icon={typeIcon(group.collection)}
-      caption={`by ${group.paths.map(p => fieldName(p).toLowerCase()).join(', ')}`}
+      caption={`via ${group.paths.map(p => fieldName(p).toLowerCase()).join(', ')}`}
       flush>
+      {series.length > 0 && (
+        <View style={[gutters, a.pb_sm, a.gap_md]}>
+          {series.map(s => (
+            <SeriesChart key={`${s.metric} ${s.unit}`} series={s} />
+          ))}
+        </View>
+      )}
       <View>
         {items.map((l, i) => (
           <RecordRow key={l.record.uri} record={l.record} first={i === 0} showType={false} />

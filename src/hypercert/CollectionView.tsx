@@ -109,17 +109,20 @@ export function CollectionView({record}: {record: AtRecord}) {
                       {span && <PeriodBar startDate={r.value.startDate} endDate={r.value.endDate} span={span} />}
                     </View>
                   )}
-                  {weighted && (
-                    <View style={[a.flex_row, a.align_center, a.gap_sm, a.pt_2xs]}>
-                      <View style={[a.flex_1, a.rounded_full, a.overflow_hidden, {height: 6, backgroundColor: t.palette.contrast_50}]}>
-                        <View style={[a.rounded_full, {height: 6, width: `${share * 100}%`, backgroundColor: t.palette.contrast_700}]} />
-                      </View>
-                      <Text style={[a.text_xs, a.font_medium, {fontVariant: ['tabular-nums'], minWidth: 44, textAlign: 'right'}]}>
-                        {item.itemWeight ? percent(share) : '—'}
-                      </Text>
-                    </View>
-                  )}
                 </View>
+                {weighted && (
+                  <View style={[a.align_end, a.gap_xs, {width: 64}]} accessible accessibilityLabel={`${fieldName('itemWeight')} ${item.itemWeight ?? 'not set'}`}>
+                    <Text style={[a.text_lg, a.font_semi_bold, {fontVariant: ['tabular-nums']}]}>{item.itemWeight ? percent(share) : '—'}</Text>
+                    <View style={[a.w_full, a.rounded_full, a.overflow_hidden, {height: 4, backgroundColor: t.palette.contrast_50}]}>
+                      <View style={[a.rounded_full, {height: 4, width: `${share * 100}%`, backgroundColor: t.palette.contrast_700}]} />
+                    </View>
+                    {item.itemWeight ? (
+                      <Text style={[a.text_2xs, t.atoms.text_contrast_medium, {fontVariant: ['tabular-nums']}]}>
+                        {fieldName('itemWeight').toLowerCase()} {item.itemWeight}
+                      </Text>
+                    ) : null}
+                  </View>
+                )}
               </Link>
             )
           })}

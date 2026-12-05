@@ -75,32 +75,74 @@ function png(width, height, pixel) {
   ])
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
-// Abstract patterns only: nothing here depicts a subject.
+// Abstract compositions only: nothing here depicts a subject. Each is drawn at
+// twice the size and averaged down, so edges are smooth.
+const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t))
 const patterns = {
-  rings: (c1, c2, c3) => (x, y, w, h) => {
-    const d = Math.hypot(x - w * 0.5, y - h * 0.5) / Math.min(w, h)
-    return d < 0.2 ? c3 : d < 0.36 ? c2 : c1
+  // Offset concentric rings, like a contour map of nothing in particular.
+  rings: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    const d = Math.hypot(x - w * 0.62, y - h * 0.58) / Math.max(w, h)
+    const band = Math.floor(d * 9)
+    return [c0, c1, c2, c3][Math.min(band, 3)] ?? c0
   },
-  bands: (c1, c2, c3) => (x, y, w, h) => {
-    const t = (x + y * 0.6) / (w + h * 0.6)
-    return t < 0.34 ? c1 : t < 0.67 ? c2 : c3
+  // Diagonal bands of four tones.
+  bands: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    const t = (x / w) * 0.75 + (y / h) * 0.45
+    return t < 0.42 ? c0 : t < 0.68 ? c1 : t < 0.9 ? c2 : c3
   },
-  grid: (c1, c2, c3) => (x, y, w, h) => {
-    const s = Math.round(Math.min(w, h) / 4)
-    const i = Math.floor(x / s) + Math.floor(y / s)
-    return i % 3 === 0 ? c1 : i % 3 === 1 ? c2 : c3
+  // A grid of dots that grow towards one corner.
+  dots: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    const s = Math.round(Math.min(w, h) / 6)
+    const cx = (Math.floor(x / s) + 0.5) * s
+    const cy = (Math.floor(y / s) + 0.5) * s
+    const r = s * (0.12 + 0.36 * ((cx / w + (h - cy) / h) / 2))
+    const inside = Math.hypot(x - cx, y - cy) < r
+    return inside ? ((Math.floor(x / s) + Math.floor(y / s)) % 3 === 0 ? c3 : c2) : (cy < h / 2 ? c0 : c1)
   },
-  quarter: (c1, c2, c3) => (x, y, w, h) => {
-    const d = Math.hypot(x, h - y) / Math.max(w, h)
-    return d < 0.45 ? c3 : d < 0.8 ? c2 : c1
+  // Overlapping arcs from the lower left.
+  arcs: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    const d1 = Math.hypot(x, h - y) / Math.max(w, h)
+    const d2 = Math.hypot(w - x, h - y) / Math.max(w, h)
+    if (d1 < 0.38) return c3
+    if (d2 < 0.3) return c2
+    if (d1 < 0.7) return c1
+    return c0
+  },
+  // Stacked blocks of uneven widths.
+  blocks: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    const row = Math.floor((y / h) * 3)
+    const cuts = [[0.35, 0.8], [0.55, 0.7], [0.2, 0.62]][row] ?? [0.5, 0.75]
+    const f = x / w
+    return f < cuts[0] ? [c1, c2, c0][row] : f < cuts[1] ? [c0, c3, c2][row] : [c2, c1, c3][row]
+  },
+  // Soft horizon: a sun-like disc over two fields.
+  horizon: ([c0, c1, c2, c3]) => (x, y, w, h) => {
+    if (Math.hypot(x - w * 0.7, y - h * 0.48) < h * 0.2) return c3
+    if (y > h * 0.68) return c2
+    if (y > h * 0.55) return c1
+    return c0
   },
 }
+function render(pattern, colours, w, h) {
+  const f = patterns[pattern](colours.map(hex))
+  const S = 2
+  return (x, y) => {
+    let acc = [0, 0, 0]
+    for (let i = 0; i < S; i++)
+      for (let j = 0; j < S; j++) {
+        const c = f(x * S + i, y * S + j, w * S, h * S)
+        acc = acc.map((v, k) => v + c[k])
+      }
+    return acc.map(v => Math.round(v / (S * S)))
+  }
+}
+void mix
 const blobDir = join(root, 'assets/demo')
 rmSync(blobDir, {recursive: true, force: true})
 mkdirSync(blobDir, {recursive: true})
 const blobs = []
 function image(pattern, colours, w, h) {
-  const bytes = png(w, h, patterns[pattern](...colours.map(hex)))
+  const bytes = png(w, h, render(pattern, colours, w, h))
   const cid = cidFor(0x55, bytes).toString()
   if (!blobs.find(b => b.cid === cid)) {
     writeFileSync(join(blobDir, `${cid}.png`), bytes)
@@ -166,20 +208,23 @@ const didObj = d => ({$type: 'app.certified.defs#did', did: d})
 const text = value => ({$type: 'org.hypercerts.defs#descriptionString', value})
 const link = uri => ({$type: 'org.hypercerts.defs#uri', uri})
 
-const BLUE = ['#E5F0FF', '#006AFF', '#0059D6']
-const INK = ['#EFF2F6', '#405168', '#151D28']
-const GREEN = ['#E3F7EC', '#04904A', '#0B5E36']
-const PLUM = ['#F3E9FB', '#8A4FD0', '#4B2380']
-const AMBER = ['#FFF3D6', '#D68A00', '#7A4A00']
-const ROSE = ['#FFE7EC', '#CA123D', '#7D0B26']
+const BLUE = ['#E5F0FF', '#8DB8FF', '#006AFF', '#003D99']
+const INK = ['#EFF2F6', '#A5B2C5', '#405168', '#151D28']
+const GREEN = ['#E3F7EC', '#8FD9B0', '#04904A', '#0B5E36']
+const PLUM = ['#F3E9FB', '#C9A6EE', '#8A4FD0', '#4B2380']
+const AMBER = ['#FFF3D6', '#FFCE6B', '#D68A00', '#7A4A00']
+const ROSE = ['#FFE7EC', '#FF9BB0', '#CA123D', '#7D0B26']
+const TEAL = ['#E0F7F7', '#86D9DA', '#0E8C8F', '#0A4F52']
+const SLATE = ['#F9FAFB', '#DCE2EA', '#8798B0', '#2C3A4E']
+const CORAL = ['#FFEDE5', '#FFB59A', '#E5582C', '#8A2E12']
 
-const maintainers = actor('maintainers', 'maintainers.example')
-const translators = actor('translators', 'translators.example')
-const workshops = actor('workshops', 'workshops.example')
-const datalab = actor('datalab', 'datalab.example')
-const reviewer = actor('reviewer', 'reviewer.example')
-const funder = actor('funder', 'funder.example')
-const volunteer = actor('volunteer', 'volunteer.example')
+const maintainers = actor('maintainers', 'maintainers.test')
+const translators = actor('translators', 'translators.test')
+const workshops = actor('workshops', 'workshops.test')
+const datalab = actor('datalab', 'datalab.test')
+const reviewer = actor('reviewer', 'reviewer.test')
+const funder = actor('funder', 'funder.test')
+const volunteer = actor('volunteer', 'volunteer.test')
 
 // app.certified.actor.profile and app.certified.actor.organization
 const profile = (repo, v) => put(repo, 'app.certified.actor.profile', v, {rkey: 'self'})
@@ -196,7 +241,7 @@ profile(translators, {
   displayName: 'Guide Translators',
   description: 'Volunteers who translate technical documentation.',
   langs: ['en', 'es', 'fr'],
-  avatar: smallImage('grid', PLUM, 160, 160),
+  avatar: smallImage('dots', PLUM, 160, 160),
   createdAt: '2025-11-10T10:30:00.000Z',
 })
 profile(workshops, {
@@ -204,8 +249,8 @@ profile(workshops, {
   description: 'Runs free public workshops where people repair household items.',
   langs: ['en'],
   website: 'https://workshops.example',
-  avatar: smallImage('quarter', AMBER, 160, 160),
-  banner: largeImage('grid', AMBER, 900, 300),
+  avatar: smallImage('arcs', AMBER, 160, 160),
+  banner: largeImage('dots', AMBER, 900, 300),
   createdAt: '2025-11-12T08:15:00.000Z',
 })
 profile(datalab, {
@@ -228,7 +273,7 @@ profile(funder, {
   description: 'Funds work that stays open for anyone to use.',
   langs: ['en'],
   website: 'https://funder.example',
-  avatar: smallImage('quarter', ROSE, 160, 160),
+  avatar: smallImage('arcs', ROSE, 160, 160),
   banner: largeImage('bands', ROSE, 900, 300),
   createdAt: '2025-12-05T16:45:00.000Z',
 })
@@ -299,7 +344,7 @@ const vZone = put(datalab, 'org.hypercerts.vocab.tag', {
 }, {rkey: 'monitoring-zone'})
 const wsTag = (repo, key, name, category, createdAt, extra = {}) =>
   put(repo, 'org.hypercerts.workscope.tag', {key, name, category, status: 'accepted', createdAt, ...extra})
-const tOpenSource = wsTag(maintainers, 'open-source', 'Open source', 'domain', '2025-12-15T09:00:00.000Z', {
+const tOpenSource = wsTag(maintainers, 'open_source', 'Open source', 'domain', '2025-12-15T09:00:00.000Z', {
   description: 'Work released under an open-source licence.',
 })
 const tMaintenance = wsTag(maintainers, 'maintenance', 'Maintenance', 'method', '2025-12-15T09:01:00.000Z', {
@@ -388,7 +433,7 @@ const aParser = put(maintainers, 'org.hypercerts.claim.activity', {
   ],
   workScope: {
     $type: 'org.hypercerts.workscope.cel',
-    expression: 'scope.hasAll(["open-source", "maintenance"])',
+    expression: 'scope.hasAll(["open_source", "maintenance"])',
     usedTags: [tOpenSource, tMaintenance],
     version: 'v1',
     createdAt: '2026-01-02T10:00:00.000Z',
@@ -402,6 +447,7 @@ const aTests = put(maintainers, 'org.hypercerts.claim.activity', {
   title: 'Write a conformance test suite for the parser',
   shortDescription: 'Add 1,200 test cases that any implementation of the format can run.',
   langs: ['en'],
+  image: smallImage('blocks', SLATE, 800, 420),
   contributors: [
     {
       contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: maintainers},
@@ -410,7 +456,7 @@ const aTests = put(maintainers, 'org.hypercerts.claim.activity', {
   ],
   workScope: {
     $type: 'org.hypercerts.workscope.cel',
-    expression: 'scope.hasAll(["open-source", "testing"])',
+    expression: 'scope.hasAll(["open_source", "testing"])',
     usedTags: [tOpenSource, tTesting],
     version: 'v1',
     createdAt: '2026-03-01T10:00:00.000Z',
@@ -424,7 +470,7 @@ const aGuide = put(translators, 'org.hypercerts.claim.activity', {
   title: 'Translate the user guide into four languages',
   shortDescription: 'Spanish, French, Portuguese and Japanese editions of a 48,000-word guide.',
   langs: ['es', 'fr', 'pt'],
-  image: smallImage('grid', PLUM, 800, 420),
+  image: smallImage('dots', PLUM, 800, 420),
   contributors: [
     {
       contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: translators},
@@ -444,7 +490,7 @@ const aRepair = put(workshops, 'org.hypercerts.claim.activity', {
     'Each workshop runs for four hours. Visitors keep the repaired item. The collective records what was brought in and whether it left working.',
   ),
   langs: ['en'],
-  image: smallImage('quarter', AMBER, 800, 420),
+  image: smallImage('arcs', AMBER, 800, 420),
   contributors: [
     {
       contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: workshops},
@@ -659,6 +705,422 @@ receipt(datalab, {
   createdAt: '2026-04-11T09:30:00.000Z',
 })
 
+
+// ------------------------------------------------- more kinds of work, 2024–2027
+
+const taxhelp = actor('taxhelp', 'taxhelp.test')
+const treecrew = actor('treecrew', 'treecrew.test')
+const oralhistory = actor('oralhistory', 'oralhistory.test')
+const access = actor('access', 'access.test')
+const classes = actor('classes', 'classes.test')
+
+profile(taxhelp, {
+  displayName: 'Neighbourhood Tax Help',
+  description: 'Volunteers who prepare tax returns for free, every spring.',
+  langs: ['en'],
+  avatar: smallImage('blocks', TEAL, 160, 160),
+  banner: largeImage('blocks', TEAL, 900, 300),
+  createdAt: '2024-11-20T10:00:00.000Z',
+})
+profile(treecrew, {
+  displayName: 'Street Tree Crew',
+  description: 'Plants street trees and waters them through their first summers.',
+  langs: ['en'],
+  website: 'https://treecrew.example',
+  avatar: smallImage('arcs', GREEN, 160, 160),
+  banner: largeImage('horizon', GREEN, 900, 300),
+  createdAt: '2024-08-01T09:00:00.000Z',
+})
+profile(oralhistory, {
+  displayName: 'Oral History Archive',
+  description: 'Records and keeps the spoken memories of a neighbourhood.',
+  langs: ['en', 'es'],
+  avatar: smallImage('rings', CORAL, 160, 160),
+  banner: largeImage('arcs', CORAL, 900, 300),
+  createdAt: '2025-01-15T09:00:00.000Z',
+})
+profile(access, {
+  displayName: 'Accessible Transit Group',
+  description: 'Tests public services with the people who rely on assistive technology.',
+  pronouns: 'they/them',
+  langs: ['en'],
+  avatar: smallImage('dots', SLATE, 160, 160),
+  createdAt: '2026-07-10T09:00:00.000Z',
+})
+profile(classes, {
+  displayName: 'Evening Classes',
+  description: 'Free evening courses for adults.',
+  langs: ['en'],
+  avatar: smallImage('bands', PLUM, 160, 160),
+  createdAt: '2024-07-01T09:00:00.000Z',
+})
+
+const tCommunity = wsTag(taxhelp, 'community_service', 'Community service', 'domain', '2024-11-21T09:00:00.000Z', {
+  description: 'Work offered free to the people of a place.',
+})
+const tEcology = wsTag(treecrew, 'ecology', 'Ecology', 'domain', '2024-08-02T09:00:00.000Z', {
+  aliases: ['environment'],
+})
+const tOralHistory = wsTag(oralhistory, 'oral_history', 'Oral history', 'topic', '2025-01-16T09:00:00.000Z', {
+  description: 'Recorded first-person accounts of the past.',
+})
+const tAccessibility = wsTag(access, 'accessibility', 'Accessibility', 'topic', '2026-07-11T09:00:00.000Z', {
+  aliases: ['a11y'],
+})
+const tAudit = wsTag(access, 'audit', 'Audit', 'method', '2026-07-11T09:01:00.000Z')
+const tEducation = wsTag(classes, 'education', 'Education', 'domain', '2024-07-02T09:00:00.000Z')
+
+const desk = put(taxhelp, 'app.certified.location', {
+  lpVersion: '1.0',
+  srs: CRS84,
+  locationType: 'coordinate-decimal',
+  location: locStr('10.0042, 20.0127'),
+  name: 'Library annex',
+  description: 'The help desk runs from the annex reading room.',
+  createdAt: '2024-11-22T09:00:00.000Z',
+})
+const plantingArea = put(treecrew, 'app.certified.location', {
+  lpVersion: '1.0',
+  srs: CRS84,
+  locationType: 'geojson',
+  location: locStr(JSON.stringify({
+    type: 'Polygon',
+    coordinates: [[[20.0, 10.0], [20.018, 10.002], [20.024, 10.011], [20.016, 10.019], [20.004, 10.016], [19.998, 10.008], [20.0, 10.0]]],
+  })),
+  name: 'Planting area',
+  description: 'The streets inside this boundary get new trees.',
+  createdAt: '2024-08-03T09:00:00.000Z',
+})
+const rightsOpenAll = put(treecrew, 'org.hypercerts.claim.rights', {
+  rightsName: 'Public domain dedication',
+  rightsType: 'CC0-1.0',
+  rightsDescription: 'The contributors waive all rights to this claim to the extent the law allows.',
+  createdAt: '2024-08-04T09:00:00.000Z',
+})
+
+const ciTaxVolunteer = put(taxhelp, 'org.hypercerts.claim.contributorInformation', {
+  identifier: volunteer,
+  displayName: 'Workshop Volunteer',
+  createdAt: '2024-12-01T09:00:00.000Z',
+})
+const cPreparer = put(taxhelp, 'org.hypercerts.claim.contribution', {
+  role: 'Return preparer',
+  contributionDescription: 'Prepared returns on Tuesday and Saturday sessions.',
+  startDate: '2025-02-01T00:00:00.000Z',
+  endDate: '2025-04-15T00:00:00.000Z',
+  createdAt: '2024-12-01T09:05:00.000Z',
+})
+const aTax = put(taxhelp, 'org.hypercerts.claim.activity', {
+  title: 'Run a free tax help desk for the 2025 filing season',
+  shortDescription: 'Prepare and file returns at no charge for anyone who asks, three sessions a week.',
+  description: text('The desk opened in late January and closed on the filing deadline. Every return was checked by a second volunteer before it was filed.'),
+  langs: ['en'],
+  image: smallImage('blocks', TEAL, 800, 420),
+  contributors: [
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: taxhelp},
+      contributionWeight: '2',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Organiser'},
+    },
+    {contributorIdentity: sref(ciTaxVolunteer), contributionWeight: '3', contributionDetails: sref(cPreparer)},
+  ],
+  workScope: {
+    $type: 'org.hypercerts.workscope.cel',
+    expression: 'scope.hasAll(["community_service"])',
+    usedTags: [tCommunity],
+    version: 'v1',
+    createdAt: '2025-01-10T09:00:00.000Z',
+  },
+  startDate: '2025-01-20T00:00:00.000Z',
+  endDate: '2025-04-15T00:00:00.000Z',
+  locations: [desk],
+  createdAt: '2025-01-10T09:00:00.000Z',
+})
+const mReturns = [
+  ['2025-01-20', '2025-02-28', '118'],
+  ['2025-03-01', '2025-03-31', '307'],
+  ['2025-04-01', '2025-04-15', '205'],
+].map(([from, to, n], i) =>
+  measure(taxhelp, [aTax], 'Returns filed', n, 'returns', `2025-0${i + 3}-0${i + 2}T09:00:00.000Z`, {
+    startDate: `${from}T00:00:00.000Z`,
+    endDate: `${to}T00:00:00.000Z`,
+    methodType: 'filing log',
+    locations: [desk],
+    measurers: [didObj(taxhelp)],
+  }),
+)
+measure(taxhelp, [aTax], 'Volunteer hours', '640', 'hours', '2025-04-20T09:00:00.000Z', {
+  startDate: '2025-01-20T00:00:00.000Z',
+  endDate: '2025-04-15T00:00:00.000Z',
+  methodType: 'sign-in sheet',
+  measurers: [didObj(taxhelp), didObj(volunteer)],
+})
+put(reviewer, 'org.hypercerts.context.evaluation', {
+  subject: aTax,
+  evaluators: [didObj(reviewer)],
+  measurements: mReturns,
+  summary: 'The filing log and the sign-in sheets agree. A sample of 40 returns showed no errors.',
+  score: {min: '1', max: '5', value: '4'},
+  createdAt: '2025-05-10T14:00:00.000Z',
+})
+put(volunteer, 'org.hypercerts.context.acknowledgement', {
+  subject: aTax,
+  acknowledged: true,
+  comment: 'I prepared returns at the desk this season.',
+  createdAt: '2025-04-16T19:00:00.000Z',
+})
+receipt(funder, {
+  from: didObj(funder),
+  to: didObj(taxhelp),
+  type: 'donation',
+  amount: '3000',
+  currency: 'USD',
+  paymentRail: 'bank_transfer',
+  for: aTax,
+  occurredAt: '2025-01-15T00:00:00.000Z',
+  createdAt: '2025-01-15T12:00:00.000Z',
+})
+
+const aTrees = put(treecrew, 'org.hypercerts.claim.activity', {
+  title: 'Plant and care for 300 street trees',
+  shortDescription: 'Plant trees along streets that have none, and water each one through its first two summers.',
+  description: text('Planting happens in the autumn and spring windows. Each tree gets a watering bag and a weekly visit from June to September.'),
+  langs: ['en'],
+  image: smallImage('horizon', GREEN, 800, 420),
+  contributors: [
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: treecrew},
+      contributionWeight: '70',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Planting and care'},
+    },
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: volunteer},
+      contributionWeight: '20',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Summer watering'},
+    },
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: datalab},
+      contributionWeight: '10',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Survival survey'},
+    },
+  ],
+  workScope: {
+    $type: 'org.hypercerts.workscope.cel',
+    expression: 'scope.hasAll(["ecology", "community_service"])',
+    usedTags: [tEcology, tCommunity],
+    version: 'v1',
+    createdAt: '2024-09-20T09:00:00.000Z',
+  },
+  startDate: '2024-10-01T00:00:00.000Z',
+  endDate: '2026-11-30T00:00:00.000Z',
+  locations: [plantingArea],
+  rights: rightsOpenAll,
+  createdAt: '2024-09-20T09:00:00.000Z',
+})
+const mTrees = [
+  ['2024-10-01', '2024-12-15', '82', '2024-12-20'],
+  ['2025-03-01', '2025-05-15', '96', '2025-05-20'],
+  ['2025-10-01', '2025-12-15', '71', '2025-12-20'],
+  ['2026-03-01', '2026-05-15', '58', '2026-05-20'],
+].map(([from, to, n, at]) =>
+  measure(treecrew, [aTrees], 'Trees planted', n, 'trees', `${at}T09:00:00.000Z`, {
+    startDate: `${from}T00:00:00.000Z`,
+    endDate: `${to}T00:00:00.000Z`,
+    locations: [plantingArea],
+    methodType: 'planting log',
+    measurers: [didObj(treecrew)],
+  }),
+)
+const mSurvival = measure(datalab, [aTrees], 'Trees alive after one summer', '92', '%', '2026-10-05T09:00:00.000Z', {
+  startDate: '2026-09-15T00:00:00.000Z',
+  endDate: '2026-09-30T00:00:00.000Z',
+  locations: [plantingArea],
+  methodType: 'street survey',
+  methodURI: 'https://datalab.example/tree-survey',
+  measurers: [didObj(datalab)],
+  comment: 'Every tree planted before June 2026 was visited once.',
+})
+put(funder, 'org.hypercerts.context.evaluation', {
+  subject: aTrees,
+  evaluators: [didObj(funder)],
+  measurements: [...mTrees, mSurvival],
+  summary: 'Planting is on pace for 300 by the end of November. Survival is above what the plan assumed.',
+  score: {min: '0', max: '100', value: '86'},
+  location: plantingArea,
+  createdAt: '2026-10-12T14:00:00.000Z',
+})
+attach(treecrew, [aTrees], 'evidence', 'Planting log, 2024 to 2026',
+  'Species, street and date for every tree planted.', '2026-05-22T09:00:00.000Z', {
+    content: [link('https://treecrew.example/log')],
+    location: plantingArea,
+  })
+attach(volunteer, [aTrees], 'testimonial', 'A summer of watering',
+  'What it took to keep the spring trees alive through a dry July.', '2025-09-02T18:00:00.000Z', {
+    capturedAt: '2025-08-30T17:00:00.000Z',
+  })
+receipt(funder, {
+  from: didObj(funder),
+  to: didObj(treecrew),
+  type: 'grant',
+  amount: '18000',
+  currency: 'EUR',
+  paymentRail: 'bank_transfer',
+  for: aTrees,
+  notes: 'Trees, stakes and watering bags for the first year.',
+  occurredAt: '2024-09-30T00:00:00.000Z',
+  createdAt: '2024-09-30T12:00:00.000Z',
+})
+receipt(funder, {
+  from: didObj(funder),
+  to: didObj(treecrew),
+  type: 'grant',
+  amount: '12000',
+  currency: 'EUR',
+  paymentRail: 'bank_transfer',
+  for: aTrees,
+  occurredAt: '2025-09-15T00:00:00.000Z',
+  createdAt: '2025-09-15T12:00:00.000Z',
+})
+
+const aOral = put(oralhistory, 'org.hypercerts.claim.activity', {
+  title: 'Record forty oral histories from long-time residents',
+  shortDescription: 'Interview residents who have lived in the neighbourhood for more than thirty years, and publish the recordings with transcripts.',
+  langs: ['en', 'es'],
+  image: smallImage('arcs', CORAL, 800, 420),
+  contributors: [
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: oralhistory},
+      contributionWeight: '60',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Interviews'},
+    },
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: translators},
+      contributionWeight: '40',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Transcription and translation'},
+    },
+  ],
+  workScope: {
+    $type: 'org.hypercerts.workscope.cel',
+    expression: 'scope.hasAll(["oral_history"]) && scope.hasAny(["translation"])',
+    usedTags: [tOralHistory, tTranslation],
+    version: 'v1',
+    createdAt: '2025-02-20T09:00:00.000Z',
+  },
+  startDate: '2025-03-01T00:00:00.000Z',
+  endDate: '2025-12-20T00:00:00.000Z',
+  createdAt: '2025-02-20T09:00:00.000Z',
+})
+measure(oralhistory, [aOral], 'Interviews recorded', '42', 'interviews', '2025-12-22T09:00:00.000Z', {
+  startDate: '2025-03-01T00:00:00.000Z',
+  endDate: '2025-12-20T00:00:00.000Z',
+  methodType: 'count',
+  measurers: [didObj(oralhistory)],
+})
+measure(oralhistory, [aOral], 'Audio recorded', '61.5', 'hours', '2025-12-22T09:01:00.000Z', {
+  methodType: 'file duration',
+  measurers: [didObj(oralhistory)],
+})
+attach(oralhistory, [aOral], 'methodology', 'How consent is asked and recorded',
+  'Each speaker agrees to publication on tape and on paper, and can withdraw for a year.', '2025-02-25T09:00:00.000Z', {
+    content: [link('https://oralhistory.example/consent')],
+    langs: ['en', 'es'],
+  })
+put(translators, 'org.hypercerts.context.acknowledgement', {
+  subject: aOral,
+  acknowledged: true,
+  comment: 'We transcribed and translated the Spanish-language interviews.',
+  createdAt: '2025-12-23T10:00:00.000Z',
+})
+receipt(oralhistory, {
+  from: {$type: 'org.hypercerts.funding.receipt#text', value: 'Forty-one individual donors'},
+  to: didObj(oralhistory),
+  type: 'donation',
+  amount: '4150',
+  currency: 'USD',
+  paymentRail: 'card',
+  for: aOral,
+  notes: 'Total of a spring appeal.',
+  occurredAt: '2025-05-31T00:00:00.000Z',
+  createdAt: '2025-06-01T09:00:00.000Z',
+})
+
+const aAccess = put(access, 'org.hypercerts.claim.activity', {
+  title: 'Audit the accessibility of a city transit app',
+  shortDescription: 'Test every journey in the app with screen-reader, switch and voice-control users, and publish what fails.',
+  langs: ['en'],
+  image: smallImage('dots', SLATE, 800, 420),
+  contributors: [
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: access},
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Testing and reporting'},
+    },
+  ],
+  workScope: {
+    $type: 'org.hypercerts.workscope.cel',
+    expression: 'scope.hasAll(["accessibility", "audit"])',
+    usedTags: [tAccessibility, tAudit],
+    version: 'v1',
+    createdAt: '2026-08-20T09:00:00.000Z',
+  },
+  startDate: '2026-09-01T00:00:00.000Z',
+  endDate: '2027-02-28T00:00:00.000Z',
+  createdAt: '2026-08-20T09:00:00.000Z',
+})
+measure(access, [aAccess], 'Barriers found', '57', 'issues', '2026-11-30T09:00:00.000Z', {
+  startDate: '2026-09-01T00:00:00.000Z',
+  endDate: '2026-11-30T00:00:00.000Z',
+  methodType: 'assisted testing',
+  measurers: [didObj(access)],
+  comment: 'Three months in. Eleven of the issues block a journey completely.',
+})
+attach(access, [aAccess], 'update', 'Three-month update',
+  'The ticketing and journey-planner sections are done; payments are next.', '2026-12-01T09:00:00.000Z')
+
+const aCourse = put(classes, 'org.hypercerts.claim.activity', {
+  title: 'Teach an evening programming course for adults',
+  shortDescription: 'Twelve weekly evening sessions for adults who have never written code.',
+  langs: ['en'],
+  image: smallImage('bands', PLUM, 800, 420),
+  contributors: [
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: classes},
+      contributionWeight: '1',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Teaching'},
+    },
+    {
+      contributorIdentity: {$type: 'org.hypercerts.claim.activity#contributorIdentity', identity: maintainers},
+      contributionWeight: '1',
+      contributionDetails: {$type: 'org.hypercerts.claim.activity#contributorRole', role: 'Course material'},
+    },
+  ],
+  workScope: {
+    $type: 'org.hypercerts.workscope.cel',
+    expression: 'scope.hasAll(["education", "open_source"])',
+    usedTags: [tEducation, tOpenSource],
+    version: 'v1',
+    createdAt: '2024-08-15T09:00:00.000Z',
+  },
+  startDate: '2024-09-10T00:00:00.000Z',
+  endDate: '2024-12-03T00:00:00.000Z',
+  rights: rightsOpen,
+  createdAt: '2024-08-15T09:00:00.000Z',
+})
+const mCompleted = measure(classes, [aCourse], 'Learners who finished', '18', 'people', '2024-12-05T09:00:00.000Z', {
+  startDate: '2024-09-10T00:00:00.000Z',
+  endDate: '2024-12-03T00:00:00.000Z',
+  methodType: 'attendance',
+  measurers: [didObj(classes)],
+  comment: '23 enrolled; 18 attended at least ten of the twelve sessions.',
+})
+put(reviewer, 'org.hypercerts.context.evaluation', {
+  subject: aCourse,
+  evaluators: [didObj(reviewer)],
+  measurements: [mCompleted],
+  summary: 'Attendance records match the claim. Learner feedback was gathered but not published.',
+  score: {min: '1', max: '5', value: '4.5'},
+  createdAt: '2025-01-20T14:00:00.000Z',
+})
+
 // org.hypercerts.collection
 const cOpen = put(funder, 'org.hypercerts.collection', {
   type: 'portfolio',
@@ -666,7 +1128,7 @@ const cOpen = put(funder, 'org.hypercerts.collection', {
   shortDescription: 'Work the fund supported this year that leaves something open behind it.',
   description: text('Weights show how the fund split its attention across the four activities.'),
   langs: ['en'],
-  avatar: smallImage('quarter', ROSE, 160, 160),
+  avatar: smallImage('arcs', ROSE, 160, 160),
   banner: largeImage('bands', ROSE, 900, 300),
   items: [
     {itemIdentifier: aParser, itemWeight: '40'},
@@ -675,6 +1137,20 @@ const cOpen = put(funder, 'org.hypercerts.collection', {
     {itemIdentifier: aRepair, itemWeight: '20'},
   ],
   createdAt: '2026-02-10T10:00:00.000Z',
+})
+const cNeighbourhood = put(funder, 'org.hypercerts.collection', {
+  type: 'portfolio',
+  title: 'Neighbourhood work, 2024 to 2026',
+  shortDescription: 'Local work the fund has backed, weighted by what it gave.',
+  avatar: smallImage('horizon', TEAL, 160, 160),
+  banner: largeImage('blocks', TEAL, 900, 300),
+  items: [
+    {itemIdentifier: aTrees, itemWeight: '30'},
+    {itemIdentifier: aTax, itemWeight: '3'},
+    {itemIdentifier: aOral, itemWeight: '4'},
+    {itemIdentifier: aCourse, itemWeight: '2'},
+  ],
+  createdAt: '2026-01-05T10:00:00.000Z',
 })
 const cParser = put(maintainers, 'org.hypercerts.collection', {
   type: 'project',
@@ -687,9 +1163,20 @@ put(funder, 'org.hypercerts.collection', {
   type: 'program',
   title: 'Commons Fund programme',
   shortDescription: 'The fund’s portfolios and the projects inside them.',
-  items: [{itemIdentifier: cOpen, itemWeight: '1'}, {itemIdentifier: cParser}, {itemIdentifier: byAlias.feature}],
+  items: [
+    {itemIdentifier: cOpen, itemWeight: '2'},
+    {itemIdentifier: cNeighbourhood, itemWeight: '1'},
+    {itemIdentifier: cParser},
+    {itemIdentifier: byAlias.feature},
+  ],
   location: reach,
   createdAt: '2026-03-10T10:00:00.000Z',
+})
+put(volunteer, 'org.hypercerts.collection', {
+  type: 'favorites',
+  title: 'Things I helped with',
+  items: [{itemIdentifier: aRepair}, {itemIdentifier: aTrees}, {itemIdentifier: aTax}],
+  createdAt: '2026-06-20T10:00:00.000Z',
 })
 put(reviewer, 'org.hypercerts.collection', {
   type: 'favorites',
@@ -733,6 +1220,13 @@ const awVolunteer = put(workshops, 'app.certified.badge.award', {
   subject: didObj(volunteer),
   note: 'Thank you for every Saturday.',
   createdAt: '2026-06-15T10:00:00.000Z',
+})
+put(reviewer, 'app.certified.badge.award', {
+  badge: bReviewed,
+  subject: sref(aTrees),
+  validFrom: '2026-10-12T00:00:00.000Z',
+  validUntil: '2027-10-12T00:00:00.000Z',
+  createdAt: '2026-10-13T15:00:00.000Z',
 })
 put(maintainers, 'app.certified.badge.response', {
   badgeAward: awParser,
@@ -833,9 +1327,19 @@ put(funder, 'org.hyperboards.board', {
   ],
   createdAt: '2026-02-11T10:00:00.000Z',
 })
+put(treecrew, 'org.hyperboards.board', {
+  subject: aTrees,
+  config: {
+    backgroundColor: '#E3F7EC',
+    borderColor: '#04904A',
+    imageShape: 'square',
+    aspectRatio: '4:3',
+  },
+  createdAt: '2026-10-20T10:00:00.000Z',
+})
 put(funder, 'org.hyperboards.displayProfile', {
   displayName: 'Commons Fund',
-  image: smallImage('quarter', ROSE, 160, 160),
+  image: smallImage('arcs', ROSE, 160, 160),
   url: 'https://funder.example',
   createdAt: '2026-02-11T10:05:00.000Z',
 }, {rkey: 'self'})

@@ -19,7 +19,7 @@ export function Pill({label, icon: Icon, mono, tone = 'neutral'}: {label: string
   const bg =
     tone === 'primary' ? t.palette.primary_50 : tone === 'positive' ? t.palette.positive_50 : tone === 'negative' ? t.palette.negative_50 : t.palette.contrast_50
   return (
-    <View style={[a.flex_row, a.align_center, a.gap_xs, a.rounded_full, {backgroundColor: bg, paddingHorizontal: 10, paddingVertical: 4}]}>
+    <View style={[a.flex_row, a.align_center, a.gap_xs, a.rounded_full, {alignSelf: 'flex-start', maxWidth: '100%', backgroundColor: bg, paddingHorizontal: 10, paddingVertical: 4}]}>
       {Icon && <Icon size="xs" style={{color}} />}
       <Text mono={mono} style={[a.text_xs, a.font_medium, {color}]} numberOfLines={1}>
         {label}

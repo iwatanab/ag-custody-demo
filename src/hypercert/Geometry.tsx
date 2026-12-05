@@ -4,6 +4,7 @@
  * location types (address, H3, geohash) are shown as text by the caller.
  */
 import Svg, {Circle, Path, Rect} from 'react-native-svg'
+import {useState} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
@@ -43,7 +44,8 @@ function fromGeoJson(g: any): Shape[] {
 
 export function GeometryPreview({shapes, height = 120}: {shapes: Shape[]; height?: number}) {
   const t = useTheme()
-  const W = 300
+  const [measured, setMeasured] = useState(0)
+  const W = measured || 300
   const H = height
   const pts = shapes.flatMap(s => s.coords.flat())
   if (!pts.length) return null
@@ -70,10 +72,14 @@ export function GeometryPreview({shapes, height = 120}: {shapes: Shape[]; height
     ring.map((p, i) => `${i ? 'L' : 'M'}${project(p).map(n => n.toFixed(1)).join(' ')}`).join(' ') + (close ? ' Z' : '')
   const stroke = t.palette.primary_500
   return (
-    <View style={[a.rounded_md, a.overflow_hidden, a.border, t.atoms.border_contrast_low]} accessibilityRole="image" accessibilityLabel="Location shape">
+    <View
+      onLayout={e => setMeasured(Math.round(e.nativeEvent.layout.width))}
+      style={[a.rounded_md, a.overflow_hidden, a.border, t.atoms.border_contrast_low]}
+      accessibilityRole="image"
+      accessibilityLabel="Location shape">
       <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
         <Rect x={0} y={0} width={W} height={H} fill={t.palette.contrast_25} />
-        {[0.25, 0.5, 0.75].map(f => (
+        {[0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875].map(f => (
           <Path key={`v${f}`} d={`M${W * f} 0 L${W * f} ${H}`} stroke={t.palette.contrast_100} strokeWidth={1} />
         ))}
         {[0.33, 0.66].map(f => (

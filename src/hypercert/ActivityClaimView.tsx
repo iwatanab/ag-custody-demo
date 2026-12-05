@@ -7,6 +7,7 @@ import {View} from 'react-native'
 
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Calendar, Contribution, Location, Rights, WorkScope as WorkScopeIcon} from '#/components/icons'
+import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {ContextCounts} from '#/hypercert/ActivityClaimItem'
 import {BacklinkSections} from '#/hypercert/Backlinks'
@@ -21,7 +22,7 @@ import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
 import {ScopeLine, WorkScopeView} from '#/hypercert/WorkScope'
 import {fieldName} from '#/lexicon'
-import {type AtRecord, isStrongRef} from '#/lib/at'
+import {type AtRecord, isStrongRef, recordHref} from '#/lib/at'
 import {formatDate, formatDuration} from '#/lib/format'
 import {useStore} from '#/state/store'
 
@@ -149,8 +150,13 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
 
       {rights && (
         <Section title={fieldName('rights')} icon={Rights}>
-          <RecordBody record={rights} />
-          <RecordChip value={v.rights} />
+          <Link
+            to={recordHref(rights.uri)}
+            label={`${fieldName('rights')}: ${rights.value.rightsName}`}
+            style={[a.rounded_md, a.border, t.atoms.border_contrast_low, a.p_md]}
+            hoverStyle={t.atoms.bg_contrast_25}>
+            <RecordBody record={rights} />
+          </Link>
         </Section>
       )}
 
