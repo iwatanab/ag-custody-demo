@@ -13,13 +13,22 @@ import {describe, expect, it} from 'vitest'
 import {expected} from '../demo/expected.mjs'
 import records from '../src/demo/records.json'
 import identities from '../src/demo/identities.json'
+import spaces from '../src/demo/spaces.json'
 import {type AtRecord, isAtUri, parseAtUri} from '#/lib/at'
 import {AWAITED, askFor, inboxGroups, referringTo, standingOf, waitingFor} from '#/lib/answers'
 import {TIES, tieCounts, workOf, writtenAbout} from '#/lib/involvement'
 import {ANSWER_TYPES, aboutTargets, isAbout, namesAccount, POINTER_TYPES, referencesOf, relationOf} from '#/lib/relations'
 import {buildIndex} from '#/lib/repo'
+import {conversationsOf, type Space, unreadIn} from '#/lib/spaces'
 
-type Expected = {waiting: Record<string, number>; ties: string[]; aboutAuthors: number; uses: number; rejected: number}
+type Expected = {
+  waiting: Record<string, number>
+  ties: string[]
+  aboutAuthors: number
+  uses: number
+  rejected: number
+  chats: {conversations: number; unread: number}
+}
 
 const readerOf = (all: AtRecord[]) => {
   const index = buildIndex(all)
@@ -141,6 +150,14 @@ describe.each(accounts.map(d => [handle(d), d] as const))('signed in as %s', (na
       for (const r of g.records) expect(authorOf(r)).toBe(g.author)
     }
     for (const r of about.uses) expect(isAbout(r, did)).toBe(false)
+  })
+
+  it('reads its own conversations, and only those', () => {
+    const mine = conversationsOf(did, spaces as Space[])
+    expect(mine.length).toBe(e.chats.conversations)
+    expect(mine.filter(s => unreadIn(s, did).length > 0).length).toBe(e.chats.unread)
+    for (const s of mine) expect(s.members).toContain(did)
+    for (const s of spaces as Space[]) if (!s.members.includes(did)) expect(mine).not.toContain(s)
   })
 
   it('has its answers shown on what it answered', () => {

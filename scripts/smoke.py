@@ -32,6 +32,10 @@ viewer = pds['accounts'][0]
 handle = demo('identities.json')[viewer]['handle']
 password = pds['passwords'][viewer]
 mine = [r for r in records if r['uri'].startswith(f'at://{viewer}/')]
+# Display names, as the app shows them: the profile's displayName, else the handle.
+names = {d: next((r['value'].get('displayName') for r in records if r['uri'] == f'at://{d}/app.certified.actor.profile/self'), None) or v['handle']
+         for d, v in demo('identities.json').items()}
+conversation_name = lambda s: ', '.join(names[m] for m in s['members'] if m != viewer)
 cited = {u for r in records if not r['uri'].startswith(f'at://{viewer}/') for u in re.findall(r'at://[^"\']+', json.dumps(r['value']))}
 # A measurement of the viewer's that no other account cites, and one of its records that others do.
 loose = next(r for r in mine if r['value']['$type'] == 'org.hypercerts.context.measurement' and r['uri'] not in cited)
@@ -39,6 +43,12 @@ claim = next(r for r in mine if r['value']['$type'] == 'org.hypercerts.claim.act
 # Work of another account's, which the viewer can follow.
 theirs = next(r for t in ['org.hypercerts.collection', 'org.hypercerts.claim.activity'] for r in records
               if r['value']['$type'] == t and not r['uri'].startswith(f'at://{viewer}/'))
+# The viewer's conversations (atproto spaces it is a member of), and accounts it has none with alone.
+spaces = demo('spaces.json')
+chats = [s for s in spaces if viewer in s['members']]
+direct = next(s for s in chats if len(s['members']) == 2)
+chat_href = lambda s: f"/messages/{s['authority']}/{s['key']}"
+alone = [d for d in demo('identities.json') if d != viewer and not any(set(s['members']) == {viewer, d} for s in chats)]
 # A record of another account's that the viewer has answered.
 answered = next(r['value']['subject']['uri'] for r in mine if r['value']['$type'] == 'org.hypercerts.context.acknowledgement'
                 and not r['value']['subject']['uri'].startswith(f'at://{viewer}/'))
@@ -168,6 +178,66 @@ async def run(width):
             await shows(page.get_by_role('button', name='Withdraw your answer'))
         await step('Withdraw an answer, then undo', withdraw)
 
+        async def notifications():
+            await page.goto(BASE + '/notifications', wait_until='networkidle')
+            await shows(page.get_by_role('heading', name='Notifications'))
+            await shows(page.get_by_text('New', exact=True))
+            if await page.get_by_role('link', name=re.compile(r'^Notifications, \d+ new$')).count():
+                raise Exception('the count of new notifications stayed on while they were open')
+            await press(page.get_by_role('tab', name=re.compile('^Needs your answer')))
+            await shows(page.get_by_role('button', name='Acknowledge', exact=True))
+        await step('Notifications: new ones marked, the count cleared, a tab of what waits', notifications)
+
+        async def send_message():
+            await page.goto(BASE + chat_href(direct), wait_until='networkidle')
+            box = page.get_by_label('Message', exact=True)
+            await visible(box).fill('Smoke test message')
+            await press(page.get_by_role('button', name='Send message'))
+            await shows(page.get_by_text('Smoke test message', exact=True))
+            if await visible(box).input_value() != '':
+                raise Exception('the box kept the sent text')
+            await press(page.get_by_role('button', name='More for this message').last)
+            await press(page.get_by_role('menuitem', name='Delete message'))
+            await shows(toast('^Message deleted'))
+            await gone(page.get_by_text('Smoke test message', exact=True))
+            await press(undo())
+            await shows(page.get_by_text('Smoke test message', exact=True))
+        await step('Send a message, delete it, then undo', send_message)
+
+        async def share():
+            await page.goto(BASE + href(claim), wait_until='networkidle')
+            await press(page.get_by_role('button', name=re.compile('^More for this')))
+            await press(page.get_by_role('menuitem', name='Send in a message'))
+            await shows(page.get_by_role('heading', name='Send in a message'))
+            await press(page.get_by_role('link', name=re.compile('^' + re.escape(conversation_name(direct)))))
+            await shows(page.get_by_role('button', name='Do not share this record'))
+            await visible(page.get_by_label('Message', exact=True)).fill('Shared in a smoke test')
+            await press(page.get_by_role('button', name='Send message'))
+            await shows(page.get_by_text('Shared in a smoke test', exact=True))
+            await gone(page.get_by_role('button', name='Do not share this record'))
+        await step('Share a record in a conversation from its menu', share)
+
+        async def new_chat():
+            await page.goto(BASE + '/messages/new', wait_until='networkidle')
+            for d in alone[:2]:
+                await press(page.get_by_role('checkbox', name=re.compile('^' + re.escape(names[d]))))
+            await press(page.get_by_role('button', name=re.compile('^Chat with ')))
+            await shows(page.get_by_text(re.compile('^Your first message starts the conversation')))
+            await visible(page.get_by_label('Message', exact=True)).fill('A new group')
+            await press(page.get_by_role('button', name='Send message'))
+            await page.wait_for_url(re.compile(r'/messages/did:'))
+            await shows(page.get_by_text('A new group', exact=True))
+            await page.goto(BASE + '/messages', wait_until='networkidle')
+            await shows(page.get_by_role('link', name=re.compile('A new group')))
+        await step('Start a group conversation with two accounts', new_chat)
+
+        async def message_from_profile():
+            other = next(m for m in direct['members'] if m != viewer)
+            await page.goto(BASE + f'/at/{other}', wait_until='networkidle')
+            await press(page.get_by_role('button', name=f'Message {names[other]}'))
+            await page.wait_for_url(re.compile(re.escape(chat_href(direct)) + '$'))
+        await step('Message an account from its profile, landing in the conversation you have', message_from_profile)
+
         async def profile():
             await page.goto(BASE + f'/at/{viewer}', wait_until='networkidle')
             await press(page.get_by_role('tab', name=re.compile('^About')))
@@ -267,12 +337,13 @@ async def run(width):
 
         async def views():
             for route, check in [('/search', page.get_by_role('heading', name='Explore')), ('/locations', page.get_by_role('button', name='Zoom in')),
-                                 ('/measurements', page.get_by_role('heading', name='Measurements')), ('/notifications', page.get_by_role('heading', name='Needs your answer')),
+                                 ('/measurements', page.get_by_role('heading', name='Measurements')), ('/notifications', page.get_by_role('heading', name='Notifications')),
+                                 ('/messages', page.get_by_role('heading', name='Chat')),
                                  ('/collections', page.get_by_role('heading', name='Collections')), ('/lexicons', page.get_by_role('heading', name='Lexicons')),
                                  ('/settings', page.get_by_role('heading', name='Settings'))]:
                 await page.goto(BASE + route, wait_until='networkidle')
                 await shows(check)
-        await step('Explore and its views, the old notifications link, Lexicons and Settings open', views)
+        await step('Explore and its views, Notifications, Chat, Lexicons and Settings open', views)
 
         if width >= 800:
             async def keys():

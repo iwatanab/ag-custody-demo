@@ -43,8 +43,16 @@ export type RecordType = {
   schema: LexProp & {properties: Record<string, LexProp>; required?: string[]}
 }
 
+/**
+ * Record types that live only in spaces: the collections a space type (a
+ * lexicon of type "space") declares. They are never written to a public repo,
+ * so they are not among the types a record can be created as.
+ */
+export const spaceRecordTypes = new Set(docs.filter(d => d.defs.main?.type === 'space').flatMap(d => ((d.defs.main as any).collections ?? []) as string[]))
+
+/** The record types an account's public repo can hold. */
 export const recordTypes: RecordType[] = docs
-  .filter(d => d.defs.main?.type === 'record')
+  .filter(d => d.defs.main?.type === 'record' && !spaceRecordTypes.has(d.id))
   .map(d => ({
     nsid: d.id,
     key: d.defs.main.key ?? 'tid',

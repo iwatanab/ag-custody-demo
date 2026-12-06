@@ -156,6 +156,3 @@ export function useWaitingCount() {
   const store = useStore()
   return unanswered(store).length
 }
-
-/** A nav item's label with what waits on it, said in words so it never relies on the badge alone. */
-export const waitingLabel = (label: string, count: number) => (count ? `${label}, ${count} waiting for your answer` : label)

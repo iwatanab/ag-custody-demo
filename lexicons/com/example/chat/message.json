@@ -1,0 +1,33 @@
+{
+  "lexicon": 1,
+  "id": "com.example.chat.message",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A message in a chat space, written to the author's repo in that space.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["text", "createdAt"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "maxGraphemes": 1000,
+            "description": "The message."
+          },
+          "embed": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "A public record shared in the message."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this message was written."
+          }
+        }
+      }
+    }
+  }
+}

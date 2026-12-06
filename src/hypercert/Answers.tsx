@@ -28,8 +28,8 @@ import {type Inbound, useStore} from '#/state/store'
 
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a')
 
-/** What a record that waits for you did, in the record types' own names. */
-function sentence(n: Inbound, store: ReturnType<typeof useStore>) {
+/** What a record written about yours did, in the record types' own names. */
+export function sentence(n: Inbound, store: ReturnType<typeof useStore>) {
   const {collection} = parseAtUri(n.record.uri)
   const type = typeName(collection).toLowerCase()
   const target = isDid(n.target) ? undefined : store.get(n.target)
@@ -130,7 +130,7 @@ function AllAnswered() {
 }
 
 /** The top of Home: everything that waits for your answer, runs from one account gathered. */
-export function NeedsYou({limit = 4}: {limit?: number}) {
+export function NeedsYou({limit = 4, heading = true}: {limit?: number; heading?: boolean}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
@@ -142,10 +142,12 @@ export function NeedsYou({limit = 4}: {limit?: number}) {
   const shown = all ? groups : groups.slice(0, limit)
   return (
     <View style={[a.border_b, t.atoms.border_contrast_low]}>
-      <View style={[gutters, a.pt_lg, a.pb_xs, a.flex_row, a.align_baseline, a.gap_xs]}>
-        <H2 style={[a.text_lg, a.font_semi_bold, a.leading_tight]}>Needs your answer</H2>
-        <Text style={[a.text_md, t.atoms.text_contrast_medium]}>{open.length}</Text>
-      </View>
+      {heading ? (
+        <View style={[gutters, a.pt_lg, a.pb_xs, a.flex_row, a.align_baseline, a.gap_xs]}>
+          <H2 style={[a.text_lg, a.font_semi_bold, a.leading_tight]}>Needs your answer</H2>
+          <Text style={[a.text_md, t.atoms.text_contrast_medium]}>{open.length}</Text>
+        </View>
+      ) : null}
       {shown.map((g, i) => (g.items.length > 1 ? <RunBlock key={g.key} group={g} first={i === 0} /> : <AnswerRow key={g.key} n={g.items[0]} first={i === 0} />))}
       {groups.length > shown.length ? (
         <View style={[gutters, a.pb_md]}>

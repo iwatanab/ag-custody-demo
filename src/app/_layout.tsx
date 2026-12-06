@@ -12,6 +12,7 @@ import {IS_ANDROID, IS_WEB} from '#/env'
 import {Shell} from '#/shell/Shell'
 import {ShellProvider, themeFor, useShell} from '#/shell/context'
 import {SignInScreen} from '#/screens/SignIn'
+import {SpacesProvider} from '#/state/spaces'
 import {SessionProvider, StoreProvider, useSession} from '#/state/store'
 
 /**
@@ -82,15 +83,17 @@ function Frame() {
   }
   return (
     <StoreProvider key={session.did} viewer={session.did}>
-      <NavigationThemeProvider value={navigationTheme}>
-        <ToastProvider>
-          <MenuProvider>
-            <Shell>
-              <Stack screenOptions={{headerShown: false, contentStyle: t.atoms.bg, animation: IS_WEB ? 'none' : 'default'}} />
-            </Shell>
-          </MenuProvider>
-        </ToastProvider>
-      </NavigationThemeProvider>
+      <SpacesProvider>
+        <NavigationThemeProvider value={navigationTheme}>
+          <ToastProvider>
+            <MenuProvider>
+              <Shell>
+                <Stack screenOptions={{headerShown: false, contentStyle: t.atoms.bg, animation: IS_WEB ? 'none' : 'default'}} />
+              </Shell>
+            </MenuProvider>
+          </ToastProvider>
+        </NavigationThemeProvider>
+      </SpacesProvider>
     </StoreProvider>
   )
 }

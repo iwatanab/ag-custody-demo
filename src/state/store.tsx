@@ -55,6 +55,10 @@ export type Store = {
   backlinks: (target: string) => Backlink[]
   /** Records other accounts wrote that reference the viewer's records or account. */
   inbound: () => Inbound[]
+  /** When the viewer last opened its notifications; what came after is new. */
+  seenAt?: string
+  /** Notes that the viewer has opened its notifications now. */
+  markSeen: () => void
   createRecord: (collection: string, value: Record<string, unknown>, rkey?: string) => AtRecord
   putRecord: (uri: string, value: Record<string, unknown>) => AtRecord
   deleteRecord: (uri: string) => void
@@ -75,6 +79,9 @@ const Ctx = createContext<Store | null>(null)
 
 const WRITES_KEY = 'repo.writes'
 const SESSION_KEY = 'session'
+const SEEN_KEY = 'notifications.seen'
+/** When each hosted account last opened its notifications, as the demo PDS keeps it. */
+const SEEN = (pds as {seen?: Record<string, string>}).seen ?? {}
 
 /**
  * The accounts this app's PDS hosts, with their handles and passwords. A real
@@ -133,6 +140,16 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       setHydrated(true)
     })
   }, [])
+  const seenKey = `${SEEN_KEY}.${viewer}`
+  const [seenAt, setSeenAt] = useState<string | undefined>(() => readNow<string>(seenKey) ?? SEEN[viewer])
+  useEffect(() => {
+    if (!IS_WEB) read<string>(seenKey).then(s => s && setSeenAt(s))
+  }, [seenKey])
+  const markSeen = useCallback(() => {
+    const now = new Date().toISOString()
+    setSeenAt(now)
+    write(seenKey, now)
+  }, [seenKey])
   const update = useCallback((f: (w: Writes) => Writes) => {
     setWrites(prev => {
       const next = f(prev)
@@ -251,6 +268,8 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       inbound: () => {
         return inboundList
       },
+      seenAt,
+      markSeen,
       createRecord,
       putRecord,
       deleteRecord,
@@ -261,7 +280,7 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       revert: (cp, uris) => update(w => revertWrites(w, cp, uris)),
       resetWrites: () => update(() => EMPTY),
     }
-  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList])
+  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList, seenAt, markSeen])
 
   if (!hydrated) return null
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>

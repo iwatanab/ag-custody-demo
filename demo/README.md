@@ -28,11 +28,29 @@ Every other account is invented and writes records about his:
 Ken's answers are records too: acknowledgements (one rejection, with his
 reason), badge responses, follows.
 
+## Conversations
+
+Seven conversations are held in atproto spaces (`src/demo/spaces.json`), each
+a space of type `com.example.chat` whose members write messages to their own
+repos in it. Ken talks with the laboratory about soil cores, with the
+clearinghouse about the overlap on Creek bottom, with his crop advisor about
+the nitrogen plan, with the verifier and the quantification provider together
+about the year's verification, with the conservation district about the
+cost-share and with the cooperative about the premium. Several messages
+share a public record (an evaluation, a report, a receipt). The advisor's and
+the cooperative's latest messages are unread. The seventh conversation is
+between the verifier and the quantification provider alone: Ken is not a
+member, and the app never shows it to him.
+
+Ken last opened his notifications on 30 November (`seen` in `data.mjs`), so
+what came after is new to him.
+
 ## What each account finds
 
 Only Ken signs in, but the app is the same for every account, and
 `expected.mjs` says what each one finds: what waits for its answer, how its
-Home ties it to work, who wrote about it and what only uses its records.
+Home ties it to work, who wrote about it, what only uses its records, and
+its conversations.
 `tests/everyone.test.ts` builds every account's Home, inbox and profile and
 checks them against it. Every account needs an entry, so adding one means
 deciding what its experience should be; between them the accounts cover

@@ -42,6 +42,8 @@ export const TYPE_NAMES: Record<string, TypeName> = {
   'app.certified.feed.repost': {singular: 'Repost', plural: 'Reposts'},
   'app.certified.link.evm': {singular: 'EVM link', plural: 'EVM links'},
   'app.certified.signature.proof': {singular: 'Signature proof', plural: 'Signature proofs'},
+  // Records that live only in spaces (lexicons/README.md): never written to a public repo.
+  'com.example.chat.message': {singular: 'Message', plural: 'Messages'},
 }
 
 /** The documentation's section headings, in its order, with their types. */

@@ -51,6 +51,8 @@ happens, which the app learns from records, never from a role.
 | J8 Understand: where, when, how much | location, measurement, records by date | everyone |
 | J9 Own: export, edit, version, delete | every type | everyone, rarely, and it must never fail |
 | J10 Read the trust trail: who wrote what about this work, who answered, what funded it | every record about a piece of work | funding, evaluating, reading |
+| J11 Talk the work over in private: ask, explain, share a record | messages in a conversation space (`com.example.chat`) | everyone, daily |
+| J12 Keep up with what is new about you | every record written about you or your records, likes, reposts, follows | everyone, daily |
 
 ## 3. Balances
 
@@ -66,6 +68,8 @@ one of these is redesigned, whatever it scores.
 | Social familiarity and Hypercerts meaning | Likes and follower counts are what social apps sort by | Patterns are borrowed for interaction only: nothing is ordered by popularity (principle 8) |
 | Yours and the network's | A feed mixes both | Home is yours, Explore is the network's, a profile is any account as anyone sees it |
 | One record and a thousand | A funder with one receipt, a doer with seventy claims | Lists sort by latest activity, page in fifteens, filter by tie only when there is something to filter |
+| Public record and private conversation | Chat wants to feel private; the network is public by default | Conversations are atproto spaces kept apart from the public store and its index (`src/state/spaces.tsx`); only members' spaces are ever exposed; every conversation and the record review say who can read; space data is not encrypted, and the app says so (`tests/spaces.test.ts`) |
+| What needs you and what is new | Every notification could ask for attention | Home counts only what waits for an answer; Notifications counts what is new; Chat counts unread conversations. Three counts, three meanings, each said in words |
 
 ## 4. Lenses
 
@@ -117,16 +121,34 @@ architecture is not the model.
 | J3, J4 An exchange | Thread: a record, what is about it, the answers | Record pages |
 | J7 Pointers | One press each: like, repost, follow | Action bar, menus, profiles |
 | J1–J6 Writing | Compose button; a form from the lexicon; a review that says the record is public and whom it asks | Everywhere |
+| J11 Talking it over | Bluesky's chat: conversations with their last message and an unread dot; bubbles, yours on the right; a shared record as a card; one press to send | Chat; "Send in a message" in every record's menu; "Message" on profiles |
+| J12 What is new | Notifications grouped ("and 2 others"), new ones marked in words, a tab of what waits | Notifications (the bell) |
 
 Interaction patterns kept from social apps: a message with Undo for every
 write, an overflow menu for secondary actions, drafts kept on the device,
 values in use offered while typing, recent searches, relative time, a
 strong reference shown as the record it points at.
 
-Not borrowed: a following timeline as Home, a notifications tab for likes
-and follows, pinned records, private messages, algorithmic ordering.
+Not borrowed: a following timeline as Home, pinned records, algorithmic
+ordering, read receipts and typing indicators (no record says them), and
+end-to-end encryption (spaces give access control, not confidentiality).
 
 ## 6. Foundations review
+
+### Round 7: notifications and chat (December 2026)
+
+Atproto Spaces went into public beta on 1 December 2026: non-public data in
+per-space repos on each member's PDS, readable only by a space's members,
+named `at:space/{authority}/{type}/{key}` and declared by a lexicon of type
+`space`. Chat is built on them, after Bluesky's chat in look and structure.
+
+| Structure | Finding | Decision |
+| --- | --- | --- |
+| Notifications | Folding everything into Home's inbox drove action, but left nowhere to see everything written about you, likes and follows included. | A Notifications tab (the bell) as well: all of it, grouped, new ones marked and counted, with a tab of what waits, answered in place as on Home. Home keeps its inbox. |
+| Chat | No way to talk the work over: questions about an evaluation, a payment or a plan went outside the network. | Conversations as atproto spaces (`com.example.chat`, lexicons/README.md): each member writes messages to its own repo in the space; only members read them. Messages may share a public record. |
+| Privacy | Every record had been public. | Space records stay out of the public store and index; only spaces the viewer is a member of are exposed; each conversation says who can read it and that it is not encrypted; a conversation one is not in is "not found", the same as one that does not exist. |
+| Navigation | Three tabs. | Bluesky's five: Home, Explore, Chat, Notifications, Profile, each counting what it means. |
+| Sharing | A record could be linked, not sent. | "Send in a message" in every record's menu, as Bluesky sends a post; "Message" on every other account's profile. |
 
 ### Round 6: a Hypercerts app for everyone (December 2026)
 
@@ -161,16 +183,19 @@ What each demo account finds, from `tests/everyone.test.ts` (which checks
 others' Homes are built by the test, and the app shows the same work list
 on each one's profile.
 
-| Account | Takes part by | Waits for its answer | Home: work, ties | Wrote about it | Only uses its records |
-| --- | --- | --- | --- | --- | --- |
-| Ken Henderson | doing the work | 11 evaluations | 22: wrote, following | 7 accounts | – |
-| Parcelmark Clearinghouse | evaluating | – | 7: wrote about | 1 account (answers) | 8 claims use its tags |
-| Loamline Analytics | measuring, evaluating | – | 15: wrote about, following | 2 accounts | 1 evaluation cites it |
-| Halvard Assurance | certifying | – | 2: wrote about | 1 account (answers) | – |
-| Loess & Lime Soil Laboratory | measuring, contributing | 1 claim naming it | 7: contributed, wrote about | 1 account | – |
-| Willowbend Conservation District | evaluating, funding | – | 1: wrote about, funded | – | – |
-| Cardinal Valley Grain Cooperative | gathering, funding, contributing, measuring | 1 claim naming it | 16: wrote, contributed, wrote about, named, gathered, funded, following | 1 account | – |
-| Maya Ortiz | contributing, evaluating | 1 claim naming her | 15: contributed, wrote about, following | 1 account | – |
+| Account | Takes part by | Waits for its answer | Home: work, ties | Wrote about it | Only uses its records | Conversations (unread) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ken Henderson | doing the work | 11 evaluations | 22: wrote, following | 7 accounts | – | 6 (2) |
+| Parcelmark Clearinghouse | evaluating | – | 7: wrote about | 1 account (answers) | 8 claims use its tags | 1 (1) |
+| Loamline Analytics | measuring, evaluating | – | 15: wrote about, following | 2 accounts | 1 evaluation cites it | 2 (2) |
+| Halvard Assurance | certifying | – | 2: wrote about | 1 account (answers) | – | 2 (1) |
+| Loess & Lime Soil Laboratory | measuring, contributing | 1 claim naming it | 7: contributed, wrote about | 1 account | – | 1 (1) |
+| Willowbend Conservation District | evaluating, funding | – | 1: wrote about, funded | – | – | 1 (1) |
+| Cardinal Valley Grain Cooperative | gathering, funding, contributing, measuring | 1 claim naming it | 16: wrote, contributed, wrote about, named, gathered, funded, following | 1 account | – | 1 (0) |
+| Maya Ortiz | contributing, evaluating | 1 claim naming her | 15: contributed, wrote about, following | 1 account | – | 1 (0) |
+
+One conversation, between Halvard Assurance and Loamline Analytics, has no
+other member: the tests check that no other account can see it.
 
 Accounts the demo lacks are tested with neutral records: one that only
 funds, one that only follows, one with nothing, and one named through a
@@ -205,6 +230,14 @@ until it does not.
 
 ## 10. Backlog
 
+### Round 7 (built)
+
+| # | Opportunity | Jobs | R | F | G | E | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| O32 | Notifications tab: everything new about you, grouped, counted | J12 J4 | 3 | 3 | 2 | 1 | 18 |
+| O33 | Chat in atproto spaces, after Bluesky's | J11 | 3 | 3 | 3 | 3 | 9 |
+| O34 | Share any record in a conversation; message any account from its profile | J11 J10 | 3 | 2 | 2 | 1 | 12 |
+
 ### Round 6 (built)
 
 | # | Opportunity | Jobs | R | F | G | E | Priority |
@@ -231,3 +264,7 @@ until it does not.
 | O18 | Keyboard navigation of lists (j/k, enter) | J3 J4 | 1 | 2 | 1 | 1 | 2 | |
 | O19 | Live data from a PDS and a relay | all | 3 | 3 | 3 | 3 | 9 | Out of scope while the app runs on demo data. |
 | O31 | Organizations that sign in as several people | all | 2 | 2 | 2 | 3 | 2.7 | Out of scope: one signed-in account (CLAUDE.md). |
+| O35 | Reply to one message, and react to it | J11 | 2 | 3 | 2 | 2 | 6 | Bluesky has both; a reply needs a reference to a record in a space, which a strong reference cannot hold. |
+| O36 | Name a group conversation; add and remove members; invites through each account's inbox space | J11 | 2 | 2 | 2 | 3 | 2.7 | Atmosphere Groups specifies the inbox space (`org.atgrp.inbox`). |
+| O37 | Who may start a conversation with you (everyone, those you follow, no one) | J11 | 2 | 2 | 2 | 2 | 4 | As Bluesky's chat settings; a record in your repo would say it. |
+| O38 | Read state and new messages from the space's sync, not the device | J11 | 3 | 3 | 2 | 3 | 6 | Out of scope while the app runs on demo data (with O19). |

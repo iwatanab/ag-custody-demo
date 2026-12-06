@@ -16,7 +16,7 @@ import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Globe, Pencil} from '#/components/icons'
+import {Chat, Globe, Pencil} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {MapPreview} from '#/components/Map'
 import {locationShapes} from '#/hypercert/Geometry'
@@ -115,7 +115,17 @@ export function AccountScreen({did}: {did: string}) {
                   <ButtonText>{store.profile(did) ? 'Edit profile' : 'New profile'}</ButtonText>
                 </Button>
               ) : (
-                <FollowButton did={did} />
+                <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                  <Button
+                    label={`Message ${store.displayName(did)}`}
+                    size="small"
+                    color="secondary"
+                    shape="round"
+                    onPress={() => router.push(`/messages/new?to=${did}` as never)}>
+                    <ButtonIcon icon={Chat} />
+                  </Button>
+                  <FollowButton did={did} />
+                </View>
               )}
             </View>
           </View>
