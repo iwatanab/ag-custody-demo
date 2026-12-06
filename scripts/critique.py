@@ -10,6 +10,11 @@ this app's PDS hosts, and checks every page for:
   contrast   text below WCAG AA contrast against what it sits on
   targets    controls smaller than 24 by 24 px at phone width (WCAG 2.5.8)
   names      buttons and links with no accessible name
+  column     on wider screens, anything of a screen outside its center column
+             (Layout marks the screen and its column with data attributes)
+  clipped    controls whose content does not fit them, such as a text button
+             squeezed into an icon's slot (text shortened with an ellipsis
+             on purpose, and a count placed over an icon's edge, are not)
 
 Imagery tiles are replaced by labelled stand-ins, so each map renders the same
 whether or not the imagery host can be reached.
@@ -40,7 +45,7 @@ import sys
 from playwright.async_api import async_playwright
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-WIDTHS = {'small': (360, 740), 'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 960)}
+WIDTHS = {'small': (360, 740), 'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 960), 'wide': (1920, 1080)}
 THEMES = ['light', 'dim', 'dark']
 
 
@@ -105,7 +110,7 @@ CHECKS = r"""
     return layers.reverse().reduce((acc, c) => over(c, acc), canvas)
   }
   const label = el => (el.getAttribute('aria-label') || el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)
-  const out = {overflow: null, surfaces: [], contrast: [], targets: [], names: []}
+  const out = {overflow: null, surfaces: [], contrast: [], targets: [], names: [], column: [], clipped: []}
 
   if (document.documentElement.scrollWidth > window.innerWidth + 1) out.overflow = `${document.documentElement.scrollWidth}px wide in a ${window.innerWidth}px window`
 
@@ -138,7 +143,43 @@ CHECKS = r"""
       if (phone && s.display !== 'inline' && !inSentence && (r.width < 24 || r.height < 24)) out.targets.push(`${Math.round(r.width)}x${Math.round(r.height)} "${label(el)}"`)
     }
   }
-  for (const k of ['surfaces', 'contrast', 'targets', 'names']) out[k] = [...new Set(out[k])]
+  // A screen keeps to its center column on wider screens. What a scroll view or a clipping box hides does not count.
+  const cols = [...document.querySelectorAll('[data-column="center"]')].filter(visible).map(e => e.getBoundingClientRect())
+  if (!phone && cols.length) {
+    const left = Math.min(...cols.map(r => r.left)), right = Math.max(...cols.map(r => r.right))
+    for (const screen of document.querySelectorAll('[data-screen]')) {
+      for (const el of screen.querySelectorAll('*')) {
+        if (!visible(el) || (el.closest('svg') && el.tagName.toLowerCase() !== 'svg')) continue
+        const ownText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+        if (!ownText && !el.matches('a[href], button, input, textarea, img, svg, [role=button], [role=tab], [role=link]')) continue
+        const r = el.getBoundingClientRect()
+        let l = r.left, ri = r.right
+        for (let p = el.parentElement; p && p !== screen; p = p.parentElement) {
+          const s = getComputedStyle(p)
+          if (s.position === 'fixed') { ri = l; break }
+          if (s.overflowX !== 'visible') { const pr = p.getBoundingClientRect(); l = Math.max(l, pr.left); ri = Math.min(ri, pr.right) }
+        }
+        if (ri - l > 1 && (l < left - 2 || ri > right + 2)) out.column.push(`${Math.round(l)}–${Math.round(ri)} outside ${Math.round(left)}–${Math.round(right)} "${label(el) || el.tagName.toLowerCase()}"`)
+      }
+    }
+  }
+  // A control holds what it shows. Text that ends in an ellipsis on purpose
+  // (numberOfLines) is shortened, not clipped: its full text is its name. A
+  // decoration placed over the control's edge on purpose (an absolutely placed,
+  // aria-hidden count on a nav icon) is not what the control shows.
+  for (const el of document.querySelectorAll('a[href], button, [role=button], [role=tab], [role=link]')) {
+    if (!visible(el) || content(el)) continue
+    const cs = getComputedStyle(el)
+    if (cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) continue
+    const decorations = [...el.querySelectorAll('[aria-hidden="true"]')].filter(d => getComputedStyle(d).position === 'absolute')
+    const shown = decorations.map(d => d.style.display)
+    decorations.forEach(d => (d.style.display = 'none'))
+    const over = el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2
+    const size = `${el.clientWidth}x${el.clientHeight} holds ${el.scrollWidth}x${el.scrollHeight}`
+    decorations.forEach((d, i) => (d.style.display = shown[i]))
+    if (over) out.clipped.push(`${size} "${label(el)}"`)
+  }
+  for (const k of ['surfaces', 'contrast', 'targets', 'names', 'column', 'clipped']) out[k] = [...new Set(out[k])]
   return out
 }
 """
@@ -256,7 +297,7 @@ def contact_sheets(shots, out):
 
 
 def report(findings, out):
-    checks = ['errors', 'overflow', 'surfaces', 'contrast', 'targets', 'names']
+    checks = ['errors', 'overflow', 'surfaces', 'contrast', 'targets', 'names', 'column', 'clipped']
     lines = ['# Critique report', '', f'{len(findings)} screens checked.', '', '| Check | Screens failing |', '| --- | --- |']
     failing = {c: [f for f in findings if f.get(c)] for c in checks}
     for c in checks:

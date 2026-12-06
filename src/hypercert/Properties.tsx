@@ -1,3 +1,7 @@
+/**
+ * The properties a record holds, named and drawn from its lexicon, for
+ * anything a screen does not already show in its own layout.
+ */
 import {View} from 'react-native'
 
 import {atoms as a} from '#/alf'

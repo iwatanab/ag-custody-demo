@@ -14,11 +14,12 @@ import {Link} from '#/components/Link'
 import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {answerOf, askOf, awaits} from '#/hypercert/Responses'
-import {headline} from '#/hypercert/summary'
 import {answerIsYes, answerWord} from '#/hypercert/Thread'
 import {typeName} from '#/lexicon'
-import {type AtRecord, isAtUri, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, isAtUri, parseAtUri} from '#/lib/at'
 import {ACKNOWLEDGEMENT as ACK, aboutTargets} from '#/lib/relations'
+import {routes} from '#/lib/routes'
+import {headline} from '#/lib/summary'
 import {type Store, useStore} from '#/state/store'
 
 /** The first record a record is about (src/lib/relations.ts), if it is on the network. */
@@ -45,7 +46,7 @@ export function GroupRows({records, about}: {records: AtRecord[]; about?: AtReco
         return (
           <Link
             key={r.uri}
-            to={recordHref(r.uri)}
+            to={routes.record(r.uri)}
             label={`${typeName(parseAtUri(r.uri).collection)}: ${headline(r)}`}
             style={[a.px_md, a.py_sm, a.gap_2xs, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
             hoverStyle={t.atoms.bg_contrast_25}>

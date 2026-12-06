@@ -6,21 +6,22 @@ import {Pressable, ScrollView, View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {usePathname} from 'expo-router'
 
-import {atoms as a, select, useAlf, useTheme, web} from '#/alf'
-import {tones} from '#/alf/tones'
+import {atoms as a, useTheme, web} from '#/alf'
+import {scrims} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
+import {CountBadge} from '#/components/CountBadge'
 import {Divider} from '#/components/Divider'
 import {Link} from '#/components/Link'
 import {Logo} from '#/components/Logo'
 import {Text} from '#/components/Typography'
+import {routes} from '#/lib/routes'
 import {badgeLabel, useNavBadges} from '#/shell/badges'
-import {badgeText, navItems} from '#/shell/nav'
-import {useShell} from '#/shell/context'
+import {navItems} from '#/shell/nav'
+import {useShell} from '#/state/shell'
 import {useStore} from '#/state/store'
 
 export function Drawer() {
   const t = useTheme()
-  const {themeName} = useAlf()
   const {drawerOpen, setDrawerOpen} = useShell()
   const store = useStore()
   const path = usePathname()
@@ -36,13 +37,13 @@ export function Drawer() {
         a.z_50,
         web({position: 'fixed'}),
         a.fade_in,
-        {backgroundColor: select(themeName, {light: 'rgba(0, 57, 117, 0.1)', dim: 'rgba(10, 13, 16, 0.8)', dark: 'rgba(1, 82, 168, 0.1)'})},
+        {backgroundColor: scrims(t).drawer},
       ]}>
       <Pressable accessibilityLabel="Close menu" accessibilityRole="button" style={[a.absolute, a.inset_0]} onPress={() => setDrawerOpen(false)} />
       <View
         style={[a.h_full, t.atoms.bg, a.border_r, t.atoms.border_contrast_low, a.slide_in_left, {width: '80%', maxWidth: 330}]}>
         <ScrollView contentContainerStyle={[a.px_xl, {paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20}]}>
-          <Link to={`/at/${did}`} label={store.displayName(did)} onNavigate={() => setDrawerOpen(false)} style={[a.gap_sm, a.pb_lg]}>
+          <Link to={routes.account(did)} label={store.displayName(did)} onNavigate={() => setDrawerOpen(false)} style={[a.gap_sm, a.pb_lg]}>
               <Avatar image={store.profile(did)?.value.avatar} size={52} colorKey={did} name={store.displayName(did)} />
               <View>
                 <Text style={[a.text_xl, a.font_bold, a.leading_tight]}>{store.displayName(did)}</Text>
@@ -63,11 +64,7 @@ export function Drawer() {
                 style={[a.flex_row, a.align_center, a.gap_md, {paddingVertical: 10}]}>
                 <Icon size="lg" filled={selected} style={t.atoms.text} />
                 <Text style={[a.text_xl, selected ? a.font_bold : a.font_normal]}>{item.label}</Text>
-                {(badges[item.key] ?? 0) > 0 && (
-                  <View style={[a.rounded_full, a.px_sm, {backgroundColor: tones(t).primarySolid, paddingVertical: 1}]}>
-                    <Text style={[a.text_xs, a.font_bold, {color: t.palette.white}]}>{badgeText(badges[item.key] ?? 0)}</Text>
-                  </View>
-                )}
+                <CountBadge count={badges[item.key] ?? 0} />
               </Link>
             )
           })}

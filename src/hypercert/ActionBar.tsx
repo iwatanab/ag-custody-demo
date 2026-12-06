@@ -17,9 +17,10 @@ import {type MenuItem, MenuButton} from '#/components/Menu'
 import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
-import {ENTITY_FOLLOW, LIKE, mineAbout, recordsAbout, REPOST, togglePointer} from '#/hypercert/social'
 import {typeName} from '#/lexicon'
-import {type AtRecord, lexiconHref, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, parseAtUri} from '#/lib/at'
+import {routes} from '#/lib/routes'
+import {ENTITY_FOLLOW, LIKE, mineAbout, recordsAbout, REPOST, togglePointer} from '#/lib/social'
 import {useStore} from '#/state/store'
 
 function Control({
@@ -88,9 +89,9 @@ export function ActionBar({record}: {record: AtRecord}) {
     const cp = store.checkpoint()
     store.deleteRecord(record.uri)
     setConfirming(false)
-    if (pathname.startsWith(recordHref(record.uri))) {
+    if (pathname.startsWith(routes.record(record.uri))) {
       if (router.canGoBack()) router.back()
-      else router.replace(`/at/${store.viewer}` as never)
+      else router.replace(routes.account(store.viewer))
     }
     toast.show(`${typeName(collection)} deleted`, {label: 'Undo', onPress: () => store.revert(cp, [record.uri])})
   }
@@ -100,7 +101,7 @@ export function ActionBar({record}: {record: AtRecord}) {
       .catch(() => toast.show(`This browser did not allow copying the ${what.toLowerCase()}`))
 
   const items: MenuItem[] = []
-  if (own) items.push({label: `Edit ${type}`, icon: Pencil, onPress: () => router.push(`${recordHref(record.uri)}/edit` as never)})
+  if (own) items.push({label: `Edit ${type}`, icon: Pencil, onPress: () => router.push(routes.edit(record.uri))})
   if (!own)
     items.push({
       label: followed ? `Unfollow this ${type}` : `Follow this ${type}`,
@@ -110,10 +111,10 @@ export function ActionBar({record}: {record: AtRecord}) {
         toast.show(now ? `You follow this ${type}` : `You no longer follow this ${type}`)
       },
     })
-  if (IS_WEB && Platform.OS === 'web') items.push({label: 'Copy link', icon: LinkIcon, onPress: () => copy(window.location.origin + recordHref(record.uri), 'Link')})
-  items.push({label: 'Send in a message', icon: Chat, onPress: () => router.push(`/messages?share=${encodeURIComponent(record.uri)}` as never)})
+  if (IS_WEB && Platform.OS === 'web') items.push({label: 'Copy link', icon: LinkIcon, onPress: () => copy(window.location.origin + routes.record(record.uri), 'Link')})
+  items.push({label: 'Send in a message', icon: Chat, onPress: () => router.push(routes.chat({share: record.uri}))})
   items.push({label: 'Copy AT-URI', icon: Copy, onPress: () => copy(record.uri, 'AT-URI')})
-  items.push({label: 'View the lexicon', icon: Lexicon, onPress: () => router.push(lexiconHref(collection) as never)})
+  items.push({label: 'View the lexicon', icon: Lexicon, onPress: () => router.push(routes.lexicon(collection))})
   if (own) items.push({label: `Delete ${type}`, icon: Trash, destructive: true, onPress: () => (byOthers ? setConfirming(true) : remove())})
 
   return (
@@ -123,7 +124,7 @@ export function ActionBar({record}: {record: AtRecord}) {
           label={`Write a record about this${about.length ? ` (${plural(about.length, 'record')} about it)` : ''}`}
           icon={Reply}
           count={about.length}
-          onPress={() => router.push(`/new?about=${encodeURIComponent(record.uri)}` as never)}
+          onPress={() => router.push(routes.compose({about: record.uri}))}
         />
         <Control
           label={`${reposted ? 'Undo repost' : 'Repost'}${reposts ? ` (${plural(reposts, 'repost')})` : ''}`}

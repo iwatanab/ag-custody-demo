@@ -9,27 +9,27 @@ import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Collection as CollectionIcon, Location, typeIcon, VocabularyTag} from '#/components/icons'
-import {Link} from '#/components/Link'
-import {H1, Text} from '#/components/Typography'
-import {MapPreview} from '#/components/Map'
 import {Measurement as MeasurementIcon} from '#/components/icons'
+import {Link} from '#/components/Link'
+import {MapPreview} from '#/components/Map'
+import {H1, Text} from '#/components/Typography'
 import {BacklinkSections} from '#/hypercert/Backlinks'
-import {locationShapes} from '#/hypercert/Geometry'
-import {SeriesChart} from '#/hypercert/MeasurementSeries'
-import {Stats, useScopeStats} from '#/hypercert/Stats'
-import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Byline} from '#/hypercert/Hero'
-import {LocationCard} from '#/hypercert/LocationCard'
+import {SeriesChart} from '#/hypercert/MeasurementSeries'
 import {PeriodBar, PeriodText} from '#/hypercert/Period'
 import {Pill, TagPill, TypePill} from '#/hypercert/Pills'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {RecordActions} from '#/hypercert/RecordActions'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
+import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {StoryAuthors} from '#/hypercert/StoryAuthors'
-import {headline, subline} from '#/hypercert/summary'
 import {propertyName, typeName} from '#/lexicon'
-import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, isStrongRef, parseAtUri} from '#/lib/at'
 import {percent, shares, spanOf} from '#/lib/format'
+import {locationShapes} from '#/lib/geometry'
+import {routes} from '#/lib/routes'
+import {headline, subline} from '#/lib/summary'
 import {useStore} from '#/state/store'
 
 const SHOWN = ['type', 'title', 'shortDescription', 'shortDescriptionFacets', 'description', 'avatar', 'banner', 'items', 'location', 'tags']
@@ -95,7 +95,7 @@ export function CollectionView({record}: {record: AtRecord}) {
             return (
               <Link
                 key={item.itemIdentifier.uri + i}
-                to={recordHref(item.itemIdentifier.uri)}
+                to={routes.record(item.itemIdentifier.uri)}
                 label={`${typeName(collection)}: ${label}`}
                 style={[gutters, a.py_md, a.flex_row, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
                 hoverStyle={t.atoms.bg_contrast_25}>
@@ -154,7 +154,7 @@ export function CollectionView({record}: {record: AtRecord}) {
 
       {scope.locations.length > 0 && (
         <Section title={typeName('app.certified.location', 2)} count={scope.locations.length} icon={Location} caption="of this collection and its items">
-          <MapPreview shapes={locationShapes(scope.locations)} height={280} to={`/locations?of=${encodeURIComponent(record.uri)}`} />
+          <MapPreview shapes={locationShapes(scope.locations)} height={280} to={routes.map({of: record.uri})} />
         </Section>
       )}
 
@@ -165,7 +165,7 @@ export function CollectionView({record}: {record: AtRecord}) {
           icon={MeasurementIcon}
           caption="about this collection and its items"
           action={
-            <Link to={`/measurements?of=${encodeURIComponent(record.uri)}`} label={`All ${scope.groups.length} metrics`}>
+            <Link to={routes.measurements({of: record.uri})} label={`All ${scope.groups.length} metrics`}>
               {({hovered}) => <Text style={[a.text_sm, a.font_medium, hovered && a.underline]}>All {scope.groups.length} metrics</Text>}
             </Link>
           }>
@@ -177,7 +177,7 @@ export function CollectionView({record}: {record: AtRecord}) {
                 <SeriesChart
                   key={`${g.metric}${g.unit}`}
                   series={{metric: g.metric, unit: g.unit, points: g.records}}
-                  to={`/measurements?metric=${encodeURIComponent(g.metric)}&unit=${encodeURIComponent(g.unit)}&of=${encodeURIComponent(record.uri)}`}
+                  to={routes.measurements({of: record.uri, metric: g})}
                 />
               ))}
           </View>

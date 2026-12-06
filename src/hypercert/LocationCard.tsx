@@ -1,15 +1,21 @@
+/**
+ * Locations (`app.certified.location`) where they are referenced: a
+ * location's value as text, one location as a card with its shape, and
+ * several together on one map with a list beneath.
+ */
 import {View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Location as LocationIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
-import {Text} from '#/components/Typography'
-import {geometryOf, locationShapes} from '#/hypercert/Geometry'
 import {MapPreview} from '#/components/Map'
+import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {ExternalUri} from '#/hypercert/Value'
-import {type AtRecord, recordHref, type StrongRef} from '#/lib/at'
+import {type AtRecord, type StrongRef} from '#/lib/at'
+import {geometryOf, locationShapes} from '#/lib/geometry'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 /** The value of an `app.certified.location`'s `location` union, as text. */
@@ -37,7 +43,7 @@ export function LocationCard({value}: {value: StrongRef}) {
   const v = record.value
   const shapes = geometryOf(v.locationType, v.location)
   return (
-    <Link to={recordHref(record.uri)} label={v.name ?? 'Location'} style={[a.rounded_md, a.border, t.atoms.border_contrast_low, a.overflow_hidden]} hoverStyle={t.atoms.bg_contrast_25}>
+    <Link to={routes.record(record.uri)} label={v.name ?? 'Location'} style={[a.rounded_md, a.border, t.atoms.border_contrast_low, a.overflow_hidden]} hoverStyle={t.atoms.bg_contrast_25}>
       {shapes?.length ? <MapPreview shapes={locationShapes([record])} height={160} /> : null}
       <View style={[a.p_md, a.gap_xs]}>
         <View style={[a.flex_row, a.align_center, a.gap_xs]}>
@@ -74,7 +80,7 @@ export function LocationsMap({values, to}: {values: StrongRef[]; to?: string}) {
           return (
             <Link
               key={ref.uri}
-              to={recordHref(r.uri)}
+              to={routes.record(r.uri)}
               label={r.value.name ?? 'Location'}
               style={[a.py_sm, a.gap_2xs, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
               hoverStyle={t.atoms.bg_contrast_25}>

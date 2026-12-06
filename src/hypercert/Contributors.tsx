@@ -17,8 +17,9 @@ import {Text} from '#/components/Typography'
 import {PeriodText} from '#/hypercert/Period'
 import {propertyName} from '#/lexicon'
 import {answerFor, askFor} from '#/lib/answers'
-import {accountHref, type AtRecord, isDid, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, isDid, isStrongRef, parseAtUri} from '#/lib/at'
 import {percent, shares} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {type Store, useStore} from '#/state/store'
 
 type V = Record<string, any>
@@ -55,7 +56,7 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
       name = info?.displayName ?? identifier ?? 'Contributor'
       image = info?.image ?? (identifier && isDid(identifier) ? store.profile(identifier)?.value.avatar : undefined)
       secondary = identifier && isDid(identifier) ? `@${store.handle(identifier)}` : identifier
-      href = recordHref(id.uri)
+      href = routes.record(id.uri)
       colorKey = identifier ?? id.uri
       if (identifier && isDid(identifier)) did = identifier
     } else if (id && typeof id.identity === 'string') {
@@ -64,7 +65,7 @@ export function resolveContributors(contributors: V[] | undefined, store: Store)
         name = store.displayName(id.identity)
         secondary = `@${store.handle(id.identity)}`
         image = store.profile(id.identity)?.value.avatar
-        href = accountHref(id.identity)
+        href = routes.account(id.identity)
         did = id.identity
       } else {
         name = id.identity
@@ -158,7 +159,7 @@ export function ContributorList({contributors, claim}: {contributors: V[] | unde
                 </View>
               )}
               {c.weight ? (
-                <Text style={[a.text_2xs, t.atoms.text_contrast_medium]}>
+                <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>
                   {propertyName('contributionWeight')} {c.weight}
                 </Text>
               ) : null}

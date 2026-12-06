@@ -1,3 +1,9 @@
+/**
+ * The root of the app: fonts, the session, the theme, then, once signed in,
+ * the providers every screen reads (the store of records, the account's
+ * conversations, toasts and menus) and the shell around the routes. Every
+ * other file in src/app is a route that renders one screen from src/screens.
+ */
 import {useEffect} from 'react'
 import {useColorScheme, View} from 'react-native'
 import {SafeAreaProvider} from 'react-native-safe-area-context'
@@ -9,9 +15,9 @@ import {atoms as a, ThemeProvider, themes, useTheme} from '#/alf'
 import {MenuProvider} from '#/components/Menu'
 import {ToastProvider} from '#/components/Toast'
 import {IS_ANDROID, IS_WEB} from '#/env'
-import {Shell} from '#/shell/Shell'
-import {ShellProvider, themeFor, useShell} from '#/shell/context'
 import {SignInScreen} from '#/screens/SignIn'
+import {Shell} from '#/shell/Shell'
+import {ShellProvider, themeFor, useShell} from '#/state/shell'
 import {SpacesProvider} from '#/state/spaces'
 import {SessionProvider, StoreProvider, useSession} from '#/state/store'
 

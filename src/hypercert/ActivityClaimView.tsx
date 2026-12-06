@@ -9,26 +9,27 @@
  */
 import {View} from 'react-native'
 
-import {atoms as a, useBreakpoints, useTheme} from '#/alf'
+import {atoms as a, useTheme} from '#/alf'
 import {Calendar, Contribution, Location, Rights, WorkScope as WorkScopeIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {ContextCounts} from '#/hypercert/ActivityClaimItem'
 import {BacklinkSections} from '#/hypercert/Backlinks'
 import {AvatarStack, ContributorList, hasContributorDetail, resolveContributors} from '#/hypercert/Contributors'
-import {Properties, hasProperties} from '#/hypercert/Properties'
 import {Hero} from '#/hypercert/Hero'
 import {LocationsMap} from '#/hypercert/LocationCard'
 import {PeriodBar} from '#/hypercert/Period'
 import {Pill} from '#/hypercert/Pills'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
 import {StoryAuthors} from '#/hypercert/StoryAuthors'
 import {WorkScopeView} from '#/hypercert/WorkScope'
 import {propertyName} from '#/lexicon'
-import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, isStrongRef, parseAtUri} from '#/lib/at'
 import {formatDate, formatDuration} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 const SHOWN = ['title', 'shortDescription', 'shortDescriptionFacets', 'description', 'image', 'contributors', 'workScope', 'startDate', 'endDate', 'locations', 'rights']
@@ -97,7 +98,6 @@ function Description({value}: {value: any}) {
 export function ActivityClaimView({record}: {record: AtRecord}) {
   const t = useTheme()
   const store = useStore()
-  const {gtPhone} = useBreakpoints()
   const v = record.value
   const contributors = resolveContributors(v.contributors, store)
   const locations = (v.locations ?? []).filter(isStrongRef)
@@ -150,7 +150,7 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
             )}
             {rights && (
               <Fact icon={Rights} label={propertyName('rights')}>
-                <Link to={recordHref(rights.uri)} label={`${propertyName('rights')}: ${rights.value.rightsName}`} style={[a.gap_xs, a.self_start]}>
+                <Link to={routes.record(rights.uri)} label={`${propertyName('rights')}: ${rights.value.rightsName}`} style={[a.gap_xs, a.self_start]}>
                   {({hovered}) => (
                     <>
                       <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
@@ -184,7 +184,7 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
 
       {locations.length > 0 && (
         <Section title={propertyName('locations')} count={locations.length} icon={Location}>
-          <LocationsMap values={locations} to={`/locations?of=${encodeURIComponent(record.uri)}`} />
+          <LocationsMap values={locations} to={routes.map({of: record.uri})} />
         </Section>
       )}
 

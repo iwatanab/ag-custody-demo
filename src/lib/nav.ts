@@ -7,19 +7,24 @@
  * them. The signed-in account's own records belong with its profile; others'
  * locations, measurements and collections with Explore, where they are found.
  */
+import {isUnder, routes} from '#/lib/routes'
+
 export type Place = 'home' | 'explore' | 'chat' | 'notifications' | 'profile' | 'settings' | 'lexicons'
 
 /** The paths Explore's views live at, in the order its switcher shows them. */
-export const EXPLORE_PATHS = ['/search', '/locations', '/timeline', '/measurements', '/collections']
+export const EXPLORE_PATHS = [routes.search(), routes.map(), routes.byDate(), routes.measurements(), routes.collections()]
+
+/** Record types found through Explore: another account's are opened from there. */
+const EXPLORED = ['app.certified.location', 'org.hypercerts.context.measurement', 'org.hypercerts.collection']
 
 export function placeOf(path: string, viewer: string): Place | undefined {
-  if (path === '/') return 'home'
-  if (path.startsWith('/notifications')) return 'notifications'
-  if (path === '/messages' || path.startsWith('/messages/') || path.startsWith('/messages?')) return 'chat'
-  if (EXPLORE_PATHS.some(p => path === p || path.startsWith(`${p}?`) || path.startsWith(`${p}/`))) return 'explore'
-  if (path.startsWith('/lexicons')) return 'lexicons'
-  if (path.startsWith('/settings')) return 'settings'
-  if (path === `/at/${viewer}` || path.startsWith(`/at/${viewer}/`)) return 'profile'
-  if (/\/(app\.certified\.location|org\.hypercerts\.context\.measurement|org\.hypercerts\.collection)\//.test(path)) return 'explore'
+  if (path === routes.home()) return 'home'
+  if (isUnder(path, routes.notifications())) return 'notifications'
+  if (isUnder(path, routes.chat())) return 'chat'
+  if (EXPLORE_PATHS.some(p => isUnder(path, p))) return 'explore'
+  if (isUnder(path, routes.lexicons())) return 'lexicons'
+  if (isUnder(path, routes.settings())) return 'settings'
+  if (isUnder(path, routes.account(viewer))) return 'profile'
+  if (EXPLORED.some(nsid => path.includes(`/${nsid}/`))) return 'explore'
   return undefined
 }

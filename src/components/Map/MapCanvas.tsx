@@ -9,22 +9,13 @@ import {Image, View} from 'react-native'
 import Svg, {Circle, G, Path, Text as SvgText} from 'react-native-svg'
 
 import {atoms as a, useTheme} from '#/alf'
-import {RECORD_CONTENT} from '#/alf/tones'
+import {FIXED, RECORD_CONTENT} from '#/alf/tones'
 import {Text} from '#/components/Typography'
+import {type MapShape} from '#/lib/geometry'
 import {type MapView, type Pos, tilesFor, toScreen, toWorld} from '#/lib/mercator'
 import {IMAGERY, tileUrl} from '#/lib/tiles'
 
 export type MapLayer = 'satellite' | 'plain'
-export type MapShape = {
-  id: string
-  kind: 'point' | 'line' | 'polygon'
-  coords: Pos[][]
-  label?: string
-  /** A value shown under the label, e.g. a measurement. */
-  value?: string
-  /** Fill colour when shaded by a value. */
-  fill?: string
-}
 
 const FONT = 'InterVariable, Inter, -apple-system, sans-serif'
 
@@ -52,11 +43,11 @@ export const MapCanvas = memo(function MapCanvas({
   const d = (ring: Pos[], close: boolean) =>
     ring.map((p, i) => `${i ? 'L' : 'M'}${at(p).map(n => n.toFixed(1)).join(' ')}`).join(' ') + (close ? ' Z' : '')
   // On imagery, shapes are white with a dark casing so they read on any backdrop.
-  const ink = imagery ? '#FFFFFF' : t.palette.primary_500
-  const casing = imagery ? 'rgba(0,0,0,0.55)' : 'transparent'
-  const wash = imagery ? 'rgba(255,255,255,0.14)' : t.palette.primary_100
-  const labelInk = imagery ? '#FFFFFF' : (t.atoms.text.color as string)
-  const halo = imagery ? 'rgba(0,0,0,0.7)' : t.palette.contrast_25
+  const ink = imagery ? FIXED.imagery.ink : t.palette.primary_500
+  const casing = imagery ? FIXED.imagery.casing : 'transparent'
+  const wash = imagery ? FIXED.imagery.wash : t.palette.primary_100
+  const labelInk = imagery ? FIXED.imagery.ink : (t.atoms.text.color as string)
+  const halo = imagery ? FIXED.imagery.halo : t.palette.contrast_25
   const ordered = selected ? [...shapes.filter(s => s.id !== selected), ...shapes.filter(s => s.id === selected)] : shapes
 
   // Labels: the selected shape first, then larger shapes; one that would
@@ -88,7 +79,7 @@ export const MapCanvas = memo(function MapCanvas({
   }
 
   return (
-    <View style={[{width, height, backgroundColor: imagery ? '#20262C' : t.palette.contrast_25}, a.overflow_hidden]} {...RECORD_CONTENT}>
+    <View style={[{width, height, backgroundColor: imagery ? FIXED.imagery.backdrop : t.palette.contrast_25}, a.overflow_hidden]} {...RECORD_CONTENT}>
       {tiles.map(tile => (
         <Image
           key={`${tile.z}/${tile.x}/${tile.y}/${Math.round(tile.left)}`}
@@ -102,7 +93,7 @@ export const MapCanvas = memo(function MapCanvas({
         {ordered.map(s => {
           const on = s.id === selected
           const press = (onPressShape ? {onPress: () => onPressShape(s.id)} : {}) as {}
-          const stroke = on ? (imagery ? '#FFD84D' : t.palette.primary_700) : ink
+          const stroke = on ? (imagery ? FIXED.imagery.selected : t.palette.primary_700) : ink
           if (s.kind === 'polygon') {
             const path = s.coords.map(r => d(r, true)).join(' ')
             return (
@@ -127,7 +118,7 @@ export const MapCanvas = memo(function MapCanvas({
           const [x, y] = at(s.coords[0][0])
           return (
             <G key={s.id} {...press}>
-              <Circle cx={x} cy={y} r={on ? 10 : 8} fill={s.fill ?? (imagery ? '#FFFFFF' : t.palette.primary_500)} stroke={imagery ? 'rgba(0,0,0,0.7)' : t.palette.white} strokeWidth={2} />
+              <Circle cx={x} cy={y} r={on ? 10 : 8} fill={s.fill ?? ink} stroke={imagery ? FIXED.imagery.halo : t.palette.white} strokeWidth={2} />
               {/* A larger invisible target, so a point is easy to press. */}
               <Circle cx={x} cy={y} r={18} fill="transparent" />
             </G>
@@ -156,11 +147,11 @@ export const MapCanvas = memo(function MapCanvas({
 export function MapAttribution({layer}: {layer: MapLayer}) {
   if (layer !== 'satellite') return null
   return (
-    <View pointerEvents="none" style={[a.absolute, {right: 4, bottom: 4, backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1}]}>
+    <View pointerEvents="none" style={[a.absolute, {right: 4, bottom: 4, backgroundColor: FIXED.imagery.plate, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1}]}>
       <AttributionText>{IMAGERY.attribution}</AttributionText>
     </View>
   )
 }
 function AttributionText({children}: {children: string}) {
-  return <Text style={[{fontSize: 9.5, lineHeight: 13, color: '#FFFFFF'}]}>{children}</Text>
+  return <Text style={[{fontSize: 9.5, lineHeight: 13, color: FIXED.imagery.ink}]}>{children}</Text>
 }

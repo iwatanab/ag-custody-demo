@@ -158,7 +158,8 @@ have done.
     *Test: one solid primary button per screen; record pages show at most
     four actions before the menu.*
 
-17. **Everyone, everywhere.** WCAG AA contrast and target size; phone to
-    desktop; light, dim and dark; status never by colour alone; motion only
-    answers an action.
-    *Test: `scripts/critique.py --all-widths --all-themes` passes.*
+17. **Everyone, everywhere.** WCAG AA contrast and target size; a 360 px
+    phone to a 1920 px screen, each screen in its column; light, dim and
+    dark; status never by colour alone; motion only answers an action.
+    *Test: `scripts/critique.py --all-widths --all-themes` passes, and
+    `scripts/smoke.py` at four widths.*

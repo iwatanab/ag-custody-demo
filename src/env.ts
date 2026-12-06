@@ -1,3 +1,7 @@
+/**
+ * The platform the app runs on, read once. Code that differs by platform
+ * asks these, or uses a `.native.ts` / `.web.ts` file pair, as Bluesky does.
+ */
 import {Platform} from 'react-native'
 
 export const IS_WEB = Platform.OS === 'web'

@@ -15,7 +15,7 @@ principle wins.
 2. Run the automated checks:
    `python3 scripts/critique.py` (phone and desktop, light and dark), or
    `python3 scripts/critique.py --all-widths --all-themes` before a pull
-   request. It signs in as the account the demo PDS hosts, visits Home,
+   request: 360, 390, 820, 1440 and 1920 px wide, light, dim and dark. It signs in as the account the demo PDS hosts, visits Home,
    Explore and its views, every account's profile (whose Work tab is the
    list that account's own Home shows), Notifications, Chat (the list, a
    direct and a group conversation, a new one and a draft) and the first
@@ -30,6 +30,9 @@ principle wins.
    checks pass and no finding is left at "must fix".
 
 `npm run check`, `npm test` and `npm run vocab` must pass at every step.
+`npm test` includes the architecture and route tests (docs/ARCHITECTURE.md):
+an interface change that writes a colour, a type size or a route out by
+hand, or reaches across a layer, fails there before it reaches a screen.
 
 ## Automated checks (scripts/critique.py)
 
@@ -41,6 +44,8 @@ principle wins.
 | contrast | Every text run meets WCAG AA against what it sits on: 4.5:1, or 3:1 for large text. |
 | targets | Every control outside running text is at least 24 by 24 px at phone width (WCAG 2.5.8). |
 | names | Every button and link has an accessible name. |
+| column | From tablet width up, everything of a screen sits inside its centre column: nothing is placed beside it, as a tab bar outside `Layout.Content` once was. What a scroll view or a clipping box hides does not count. |
+| clipped | Every button, link and tab holds what it shows: no text button squeezed into an icon's slot. Text shortened with an ellipsis on purpose is not clipped (its full text is its name), nor is a count placed over an icon's edge. |
 
 The operating system's colour scheme is set opposite to the app's theme, so a
 page that follows the system instead of the app's choice is caught.
@@ -89,7 +94,7 @@ and 16).
 ## Smoke test (scripts/smoke.py)
 
 `python3 scripts/smoke.py` does every kind of write once, in a browser at
-phone and then desktop width: sign in (a wrong password, then the right
+phone (touch), tablet, desktop and wide widths: sign in (a wrong password, then the right
 one), like, repost, follow another account's record, copy, answer one
 record and a run, withdraw an answer from the record it answers,
 notifications (new ones marked, the count cleared), send a message and
@@ -159,11 +164,15 @@ Rate each finding **must fix**, **should fix** or **note**.
   or an icon.
 
 ### 7. Responsiveness
-- Phone (360 and 390 px), tablet (820 px) and desktop (1440 px) each follow
-  Bluesky's layout for that width: bottom bar and drawer, icon-only left nav,
-  left nav and right rail.
-- Long names, handles and URLs truncate without pushing dates or actions off
-  screen.
+- Phone (360 and 390 px), tablet (820 px), desktop (1440 px) and wide
+  (1920 px) each follow Bluesky's layout for that width: bottom bar and
+  drawer, icon-only left nav, left nav and right rail; on wide screens the
+  column stays 600 px and centred, and nothing of a screen sits outside it.
+- Long names and handles truncate without pushing dates or actions off
+  screen. A web address shown as a property's value wraps whole, so the
+  file it names is never cut off.
+- A header holds an icon button in a slot and a button with words in an
+  action (`Layout.Header.Action`), never words in a slot.
 
 ### 8. Accessibility
 - The automated checks pass.

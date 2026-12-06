@@ -4,7 +4,7 @@
  * reference's target must be, and how to start a record that is about
  * another one.
  */
-import {absoluteRef, type LexProp, recordType, recordTypes, resolveRef, STRONG_REF, TYPE_ORDER} from '#/lexicon'
+import {absoluteRef, type LexProp, recordType, resolveRef, STRONG_REF, TYPE_ORDER} from '#/lexicon'
 import {isDid, parseAtUri, type StrongRef} from '#/lib/at'
 
 export const DID_REF = 'app.certified.defs#did'
@@ -160,5 +160,3 @@ export function fromDatetime(value: unknown): string {
   return m ? m[1] : value
 }
 
-/** Record types an account can create, in documentation order. */
-export const creatableTypes = () => TYPE_ORDER.filter(nsid => recordTypes.some(t => t.nsid === nsid))

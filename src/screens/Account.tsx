@@ -16,24 +16,25 @@ import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {FilterChip} from '#/components/FilterChip'
 import {Chat, Globe, Pencil} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {MapPreview} from '#/components/Map'
-import {locationShapes} from '#/hypercert/Geometry'
-import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {TabBar} from '#/components/TabBar'
 import {H1, Text} from '#/components/Typography'
-import {FilterChip} from '#/components/FilterChip'
 import {AboutList} from '#/hypercert/AboutList'
-import {WorkList} from '#/hypercert/WorkCard'
 import {FollowButton} from '#/hypercert/FollowButton'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
+import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {ExternalUri} from '#/hypercert/Value'
+import {WorkList} from '#/hypercert/WorkCard'
 import {propertyName, TYPE_ORDER, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {formatDate} from '#/lib/format'
+import {locationShapes} from '#/lib/geometry'
 import {workOf, writtenAbout} from '#/lib/involvement'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 export function AccountRoute() {
@@ -46,7 +47,8 @@ export function AccountScreen({did}: {did: string}) {
   const store = useStore()
   const gutters = useGutters([0, 'base'])
   const records = store.repo(did)
-  const profile = store.profile(did)?.value
+  const profileRecord = store.profile(did)
+  const profile = profileRecord?.value
   const org = store.get(`at://${did}/app.certified.actor.organization/self`)?.value
   const followers = store.backlinks(did).filter(l => l.record.value.$type === 'app.certified.graph.follow').length
   const following = records.filter(r => r.value.$type === 'app.certified.graph.follow').length
@@ -107,12 +109,12 @@ export function AccountScreen({did}: {did: string}) {
             <View style={[a.pb_xs]}>
               {own ? (
                 <Button
-                  label={store.profile(did) ? 'Edit profile' : 'New profile'}
+                  label={profileRecord ? 'Edit profile' : 'New profile'}
                   size="small"
                   color="secondary"
-                  onPress={() => router.push((store.profile(did) ? `/at/${did}/app.certified.actor.profile/self/edit` : '/new/app.certified.actor.profile') as never)}>
+                  onPress={() => router.push(profileRecord ? routes.edit(profileRecord.uri) : routes.composeType('app.certified.actor.profile'))}>
                   <ButtonIcon icon={Pencil} />
-                  <ButtonText>{store.profile(did) ? 'Edit profile' : 'New profile'}</ButtonText>
+                  <ButtonText>{profileRecord ? 'Edit profile' : 'New profile'}</ButtonText>
                 </Button>
               ) : (
                 <View style={[a.flex_row, a.align_center, a.gap_sm]}>
@@ -121,7 +123,7 @@ export function AccountScreen({did}: {did: string}) {
                     size="small"
                     color="secondary"
                     shape="round"
-                    onPress={() => router.push(`/messages/new?to=${did}` as never)}>
+                    onPress={() => router.push(routes.newChat({to: did}))}>
                     <ButtonIcon icon={Chat} />
                   </Button>
                   <FollowButton did={did} />
@@ -180,7 +182,7 @@ export function AccountScreen({did}: {did: string}) {
         <Stats stats={scope.stats} />
         {scope.locations.length > 0 && (
           <View style={[gutters, a.pb_lg]}>
-            <MapPreview shapes={locationShapes(scope.locations)} height={220} to={`/locations?of=${encodeURIComponent(did)}`} />
+            <MapPreview shapes={locationShapes(scope.locations)} height={220} to={routes.map({of: did})} />
           </View>
         )}
         <TabBar tabs={tabs} selected={tabs.some(x => x.key === tab) ? tab : tabs[0].key} onSelect={select} />

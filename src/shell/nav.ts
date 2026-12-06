@@ -1,6 +1,12 @@
+/**
+ * The navigation items, the same for every account: where each place's
+ * link goes (src/lib/routes.ts), its icon, and which places the phone's tab
+ * bar holds. Which place a path belongs to is src/lib/nav.ts.
+ */
 import {Bell, Chat, Home, type Icon, Lexicon, Search, Settings, TYPE_ICONS} from '#/components/icons'
 import {typeName} from '#/lexicon'
 import {type Place, placeOf} from '#/lib/nav'
+import {routes} from '#/lib/routes'
 
 export type NavItem = {key: Place; label: string; href: string; icon: Icon; match: (path: string) => boolean}
 
@@ -13,18 +19,13 @@ export type NavItem = {key: Place; label: string; href: string; icon: Icon; matc
  */
 export function navItems(viewer: string): NavItem[] {
   const items: Omit<NavItem, 'match'>[] = [
-    {key: 'home', label: 'Home', href: '/', icon: Home},
-    {key: 'explore', label: 'Explore', href: '/search', icon: Search},
-    {key: 'chat', label: 'Chat', href: '/messages', icon: Chat},
-    {key: 'notifications', label: 'Notifications', href: '/notifications', icon: Bell},
-    {
-      key: 'profile',
-      label: typeName('app.certified.actor.profile'),
-      href: `/at/${viewer}`,
-      icon: TYPE_ICONS['app.certified.actor.profile'],
-    },
-    {key: 'settings', label: 'Settings', href: '/settings', icon: Settings},
-    {key: 'lexicons', label: 'Lexicons', href: '/lexicons', icon: Lexicon},
+    {key: 'home', label: 'Home', href: routes.home(), icon: Home},
+    {key: 'explore', label: 'Explore', href: routes.search(), icon: Search},
+    {key: 'chat', label: 'Chat', href: routes.chat(), icon: Chat},
+    {key: 'notifications', label: 'Notifications', href: routes.notifications(), icon: Bell},
+    {key: 'profile', label: typeName('app.certified.actor.profile'), href: routes.account(viewer), icon: TYPE_ICONS['app.certified.actor.profile']},
+    {key: 'settings', label: 'Settings', href: routes.settings(), icon: Settings},
+    {key: 'lexicons', label: 'Lexicons', href: routes.lexicons(), icon: Lexicon},
   ]
   return items.map(item => ({...item, match: (p: string) => placeOf(p, viewer) === item.key}))
 }
@@ -41,6 +42,3 @@ export const DRAWER_ONLY: Place[] = ['lexicons']
  * number.
  */
 export const BOTTOM_BAR_KEYS: Place[] = ['home', 'explore', 'chat', 'notifications', 'profile']
-
-/** A count for a nav item, shown as a number (never colour alone); 30+ past thirty. */
-export const badgeText = (n: number) => (n > 30 ? '30+' : String(n))

@@ -16,7 +16,8 @@ import {AccountChip} from '#/hypercert/RecordChip'
 import {Section} from '#/hypercert/Section'
 import {PropertyRow, Json} from '#/hypercert/Value'
 import {recordType} from '#/lexicon'
-import {type AtRecord, lexiconHref, parseAtUri} from '#/lib/at'
+import {type AtRecord, parseAtUri} from '#/lib/at'
+import {routes} from '#/lib/routes'
 
 function Copyable({value, label}: {value: string; label: string}) {
   const t = useTheme()
@@ -68,7 +69,7 @@ export function RecordPanel({record}: {record: AtRecord}) {
               <AccountChip did={repo} />
             </PropertyRow>
             <PropertyRow name="collection">
-              <InlineLink to={lexiconHref(collection)} mono style={[a.text_sm, {lineHeight: 24}]}>
+              <InlineLink to={routes.lexicon(collection)} mono style={[a.text_sm, a.leading_target]}>
                 {collection}
               </InlineLink>
             </PropertyRow>

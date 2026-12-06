@@ -18,12 +18,13 @@ import {CircleCheck, typeIcon} from '#/components/icons'
 import {InlineLink} from '#/components/Link'
 import {H2, Text} from '#/components/Typography'
 import {AnswerAll, GroupRows} from '#/hypercert/AnswerRuns'
-import {ResponseControls, unanswered} from '#/hypercert/Responses'
-import {headline} from '#/hypercert/summary'
+import {ResponseControls} from '#/hypercert/Responses'
 import {typeName} from '#/lexicon'
 import {inboxGroups, type InboxGroup} from '#/lib/answers'
-import {isDid, parseAtUri, recordHref} from '#/lib/at'
+import {isDid, parseAtUri} from '#/lib/at'
 import {formatDate, formatRelative} from '#/lib/format'
+import {routes} from '#/lib/routes'
+import {headline} from '#/lib/summary'
 import {type Inbound, useStore} from '#/state/store'
 
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a')
@@ -63,13 +64,13 @@ function AnswerRow({n, first}: {n: Inbound; first: boolean}) {
       </View>
       <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
         <Text style={[a.text_md, a.leading_snug]}>
-          <InlineLink to={`/at/${repo}`} style={[a.text_md, a.font_semi_bold, t.atoms.text]}>
+          <InlineLink to={routes.account(repo)} style={[a.text_md, a.font_semi_bold, t.atoms.text]}>
             {store.displayName(repo)}
           </InlineLink>{' '}
           {verb}
           {target ? ': ' : ''}
           {target ? (
-            <InlineLink to={recordHref(target.uri)} style={[a.text_md, a.font_medium, t.atoms.text]}>
+            <InlineLink to={routes.record(target.uri)} style={[a.text_md, a.font_medium, t.atoms.text]}>
               {headline(target)}
             </InlineLink>
           ) : null}
@@ -79,7 +80,7 @@ function AnswerRow({n, first}: {n: Inbound; first: boolean}) {
           </Text>
         </Text>
         {target?.uri !== n.record.uri ? (
-          <InlineLink to={recordHref(n.record.uri)} style={[a.text_sm, {color: tones(t).link}]}>
+          <InlineLink to={routes.record(n.record.uri)} style={[a.text_sm, {color: tones(t).link}]}>
             {`Open the ${typeName(collection).toLowerCase()}: ${headline(n.record)}`}
           </InlineLink>
         ) : null}
@@ -101,7 +102,7 @@ function RunBlock({group, first}: {group: InboxGroup<Inbound>; first: boolean}) 
       <Avatar image={store.profile(repo)?.value.avatar} size={42} colorKey={repo} name={store.displayName(repo)} />
       <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
         <Text style={[a.text_md, a.leading_snug]}>
-          <InlineLink to={`/at/${repo}`} style={[a.text_md, a.font_semi_bold, t.atoms.text]}>
+          <InlineLink to={routes.account(repo)} style={[a.text_md, a.font_semi_bold, t.atoms.text]}>
             {store.displayName(repo)}
           </InlineLink>
           {` wrote ${n} ${typeName(collection, n).toLowerCase()} about your records`}
@@ -134,7 +135,7 @@ export function NeedsYou({limit = 4, heading = true}: {limit?: number; heading?:
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
-  const open = unanswered(store)
+  const open = store.waiting()
   const groups = inboxGroups(open)
   const [all, setAll] = useState(false)
   // Answered on another visit, or nothing ever asked: say so only to whoever has had something to answer.

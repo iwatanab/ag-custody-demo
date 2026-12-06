@@ -9,7 +9,7 @@ import {BackHandler, Pressable, useWindowDimensions, View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
-import {tones} from '#/alf/tones'
+import {scrims, tones} from '#/alf/tones'
 import {Button, ButtonIcon} from '#/components/Button'
 import {type Icon, More} from '#/components/icons'
 import {Overlaid} from '#/components/Toast'
@@ -98,12 +98,7 @@ function MenuView({menu, onClose}: {menu: Open; onClose: () => void}) {
 
   return (
     <View style={[a.absolute, a.inset_0, {zIndex: 70}, web({position: 'fixed'})]}>
-      <Pressable
-        accessibilityLabel="Close the menu"
-        accessibilityRole="button"
-        onPress={onClose}
-        style={[a.absolute, a.inset_0, sheet && {backgroundColor: 'rgba(0, 0, 0, 0.35)'}]}
-      />
+      <Pressable accessibilityLabel="Close the menu" accessibilityRole="button" onPress={onClose} style={[a.absolute, a.inset_0, sheet && {backgroundColor: scrims(t).sheet}]} />
       <View
         accessibilityRole="menu"
         accessibilityLabel={menu.label}

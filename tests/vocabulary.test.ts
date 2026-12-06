@@ -22,7 +22,7 @@ const root = join(__dirname, '..')
 /** Files that make up the app and its tooling, minus data and these lists. */
 const SCAN_DIRS = ['src', 'tests', 'scripts', 'public']
 const SCAN_FILES = ['app.json', 'package.json', 'metro.config.js', 'vitest.config.mts', 'tsconfig.json']
-const SKIP = [/^src\/demo\//, /^src\/lexicon\/lexicons\.json$/, /^tests\/vocabulary\//, /\.(png|woff2?|ttf|otf|ico)$/, /OFL\.txt$/]
+const SKIP = [/^src\/demo\//, /^src\/lexicon\/lexicons\.json$/, /^tests\/vocabulary\//, /\.(png|woff2?|ttf|otf|ico)$/, /OFL\.txt$/, /(^|\/)__pycache__\//]
 
 function walk(dir: string, out: string[] = []) {
   for (const name of readdirSync(join(root, dir))) {

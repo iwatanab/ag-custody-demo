@@ -18,17 +18,18 @@ import pds from '#/demo/pds.json'
 import demoRecords from '#/demo/records.json'
 import {IS_WEB} from '#/env'
 import {recordType} from '#/lexicon'
-import {type AtRecord, isAtUri, isDid, parseAtUri, type StrongRef, tid} from '#/lib/at'
+import {type Inbound, inboundTo, waitingFor} from '#/lib/answers'
+import {type AtRecord, parseAtUri, type StrongRef, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
-import {applyWrites, type Backlink, buildIndex, type LocalBlob, newest, revertWrites, type Writes} from '#/lib/repo'
+import {applyWrites, type Backlink, buildIndex, type LocalBlob, revertWrites, type Writes} from '#/lib/repo'
 import {checkSignIn, type HostedAccount, type SignInProblem} from '#/lib/session'
-import {localBlobs} from '#/components/BlobImage'
+import {localBlobs} from '#/state/blobs'
 import {read, readNow, write} from '#/state/storage'
 
 export {applyWrites, buildIndex, mentions} from '#/lib/repo'
 export type {Backlink} from '#/lib/repo'
 /** A record another account wrote that points at the viewer's record or account. */
-export type Inbound = Backlink & {target: string}
+export type {Inbound}
 
 export type Resolved =
   | {state: 'found'; record: AtRecord; cidMatches: boolean; earlier?: AtRecord}
@@ -53,8 +54,10 @@ export type Store = {
   profile: (did: string) => AtRecord | undefined
   displayName: (did: string) => string
   backlinks: (target: string) => Backlink[]
-  /** Records other accounts wrote that reference the viewer's records or account. */
+  /** Records other accounts wrote that reference the viewer's records or account (src/lib/answers.ts, `inboundTo`). */
   inbound: () => Inbound[]
+  /** Of those, the ones that wait for the viewer's answer and have none, newest first. */
+  waiting: () => Inbound[]
   /** When the viewer last opened its notifications; what came after is new. */
   seenAt?: string
   /** Notes that the viewer has opened its notifications now. */
@@ -213,28 +216,14 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
     [update, index],
   )
 
-  const inboundList = useMemo(() => {
-    const mine = (index.byRepo.get(viewer) ?? []).map(r => r.uri)
-    const seen = new Set<string>()
-    const out: Inbound[] = []
-    // A record of the viewer's is a more telling target than the account itself.
-    for (const target of [...mine, viewer])
-      for (const b of index.inbound.get(target) ?? []) {
-        if (parseAtUri(b.record.uri).repo === viewer || seen.has(b.record.uri)) continue
-        seen.add(b.record.uri)
-        out.push({...b, target})
-      }
-    // Records that name the viewer through someone else's contributor information record.
-    for (const b of index.inbound.get(viewer) ?? []) {
-      if (b.record.value.$type !== 'org.hypercerts.claim.contributorInformation') continue
-      for (const c of index.inbound.get(b.record.uri) ?? []) {
-        if (parseAtUri(c.record.uri).repo === viewer || seen.has(c.record.uri)) continue
-        seen.add(c.record.uri)
-        out.push({...c, target: viewer})
-      }
-    }
-    return out.sort((x, y) => newest(x.record, y.record))
-  }, [index, viewer])
+  // What refers to the viewer, and what of it waits for the viewer's answer
+  // (src/lib/answers.ts): computed once per change, read by the nav's counts,
+  // Home, the right rail and Notifications.
+  const inboundList = useMemo(() => inboundTo(viewer, {get: uri => index.byUri.get(uri), repo: did => index.byRepo.get(did) ?? [], backlinks: t => index.inbound.get(t) ?? []}), [index, viewer])
+  const waitingList = useMemo(() => {
+    const open = new Set(waitingFor(viewer, inboundList.map(n => n.record), {get: uri => index.byUri.get(uri), repo: did => index.byRepo.get(did) ?? []}).map(r => r.uri))
+    return inboundList.filter(n => open.has(n.record.uri))
+  }, [index, viewer, inboundList])
 
   const store = useMemo<Store>(() => {
     const get = (uri: string) => index.byUri.get(uri)
@@ -265,6 +254,7 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       profile,
       displayName: did => (profile(did)?.value.displayName as string | undefined) || handle(did),
       backlinks: target => index.inbound.get(target) ?? [],
+      waiting: () => waitingList,
       inbound: () => {
         return inboundList
       },
@@ -280,7 +270,7 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       revert: (cp, uris) => update(w => revertWrites(w, cp, uris)),
       resetWrites: () => update(() => EMPTY),
     }
-  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList, seenAt, markSeen])
+  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList, waitingList, seenAt, markSeen])
 
   if (!hydrated) return null
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>

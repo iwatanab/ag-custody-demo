@@ -36,7 +36,6 @@ export type Icon = ComponentType<IconProps>
 
 type LucideIcon = ComponentType<{size?: number; color?: string; strokeWidth?: number; fill?: string}>
 
-
 function make(Glyph: LucideIcon, name: string): Icon {
   function Wrapped({size = 'md', width, style, fill, filled, solid}: IconProps) {
     const px = width ?? ICON_SIZES[size]
@@ -60,9 +59,7 @@ export const Check = make(L.Check, 'Check')
 export const Code = make(L.Braces, 'Code')
 export const Plus = make(L.Plus, 'Plus')
 export const Settings = make(L.Settings, 'Settings')
-export const Info = make(L.Info, 'Info')
 export const ExternalLink = make(L.ExternalLink, 'ExternalLink')
-export const Sun = make(L.Sun, 'Sun')
 
 // One glyph per record type, so a type reads the same everywhere.
 export const ActivityClaim = make(L.FileBadge, 'ActivityClaim')
@@ -98,7 +95,6 @@ export const Record = make(L.FileText, 'Record')
 export const Calendar = make(L.CalendarRange, 'Calendar')
 export const Clock = make(L.Clock, 'Clock')
 export const Globe = make(L.Globe, 'Globe')
-export const Languages = make(L.Languages, 'Languages')
 export const Blob = make(L.File, 'Blob')
 export const LinkIcon = make(L.Link, 'Link')
 export const Warning = make(L.TriangleAlert, 'Warning')
@@ -112,8 +108,6 @@ export const SignOut = make(L.LogOut, 'SignOut')
 export const CircleX = make(L.CircleX, 'CircleX')
 export const CircleCheck = make(L.CircleCheck, 'CircleCheck')
 export const History = make(L.History, 'History')
-export const Eye = make(L.Eye, 'Eye')
-export const EyeOff = make(L.EyeOff, 'EyeOff')
 export const At = make(L.AtSign, 'At')
 export const Lock = make(L.Lock, 'Lock')
 export const Upload = make(L.Upload, 'Upload')
@@ -122,7 +116,6 @@ export const More = make(L.Ellipsis, 'More')
 export const Following = make(L.UserCheck, 'Following')
 export const Home = make(L.House, 'Home')
 export const Thread = make(L.CornerDownRight, 'Thread')
-export const Inbox = make(L.Inbox, 'Inbox')
 export const Minus = make(L.Minus, 'Minus')
 export const Fit = make(L.Scan, 'Fit')
 export const Expand = make(L.Maximize2, 'Expand')

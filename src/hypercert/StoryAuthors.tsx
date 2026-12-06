@@ -16,9 +16,10 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {countsInWords} from '#/hypercert/AboutList'
 import {Section} from '#/hypercert/Section'
-import {accountHref, type AtRecord, parseAtUri} from '#/lib/at'
+import {type AtRecord, parseAtUri} from '#/lib/at'
 import {formatDate, formatNumber, formatRelative} from '#/lib/format'
 import {workItem} from '#/lib/involvement'
+import {routes} from '#/lib/routes'
 import {fundingTotals} from '#/lib/scope'
 import {useStore} from '#/state/store'
 
@@ -49,7 +50,7 @@ export function StoryAuthors({record, caption}: {record: AtRecord; caption?: str
           return (
             <Link
               key={author}
-              to={accountHref(author)}
+              to={routes.account(author)}
               label={`${store.displayName(author)}: ${what}`}
               style={[gutters, a.py_sm, a.flex_row, a.align_center, a.gap_sm, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
               hoverStyle={t.atoms.bg_contrast_25}>

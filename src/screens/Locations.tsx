@@ -9,22 +9,22 @@ import {Pressable, ScrollView, useWindowDimensions, View} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 
 import {atoms as a, themes, useBreakpoints, useGutters, useTheme} from '#/alf'
-import {Avatar} from '#/components/Avatar'
+import {FilterChip} from '#/components/FilterChip'
 import {ChevronRight, Close, Location as LocationIcon} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {InteractiveMap, type MapShape} from '#/components/Map'
 import {Text} from '#/components/Typography'
 import {ContextCounts} from '#/hypercert/ActivityClaimItem'
-import {locationShapes} from '#/hypercert/Geometry'
 import {LocationValue} from '#/hypercert/LocationCard'
 import {Pill} from '#/hypercert/Pills'
-import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
-import {type AtRecord, isDid, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord} from '#/lib/at'
 import {formatNumber} from '#/lib/format'
+import {locationShapes} from '#/lib/geometry'
+import {routes} from '#/lib/routes'
 import {locationsIn, measurementsIn, metricGroups, type MetricGroup, valueByLocation} from '#/lib/scope'
-import {ExploreViews} from '#/shell/ExploreViews'
+import {ExploreScope, ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 const LOCATION = 'app.certified.location'
@@ -32,40 +32,6 @@ const MEASUREMENT = 'org.hypercerts.context.measurement'
 /** One hue, light to dark, for shading by a value. Fixed, since it sits on imagery. */
 const RAMP = (['primary_100', 'primary_200', 'primary_300', 'primary_400', 'primary_500', 'primary_600'] as const).map(k => themes.light.palette[k])
 const rampAt = (f: number) => RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.round(f * (RAMP.length - 1))))]
-
-function Chip({label, selected, onPress}: {label: string; selected: boolean; onPress: () => void}) {
-  const t = useTheme()
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      aria-checked={selected}
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={[a.rounded_full, a.border, {paddingHorizontal: 12, paddingVertical: 6}, selected ? {backgroundColor: t.palette.contrast_900, borderColor: t.palette.contrast_900} : t.atoms.border_contrast_low]}>
-      <Text style={[a.text_sm, a.font_medium, selected ? t.atoms.text_inverted : t.atoms.text_contrast_high]}>{label}</Text>
-    </Pressable>
-  )
-}
-
-/** What a scope is, in one line under the header. */
-export function ScopeLine({target}: {target: string}) {
-  const t = useTheme()
-  const store = useStore()
-  const gutters = useGutters([0, 'base'])
-  const record = isDid(target) ? undefined : store.get(target)
-  const label = isDid(target) ? store.displayName(target) : record ? headline(record) : target
-  const kind = isDid(target) ? 'Repo' : typeName(parseAtUri(target).collection)
-  return (
-    <Link to={isDid(target) ? `/at/${target}` : recordHref(target)} label={`${kind}: ${label}`} style={[gutters, a.py_sm, a.flex_row, a.align_center, a.gap_sm, a.border_b, t.atoms.border_contrast_low]} hoverStyle={t.atoms.bg_contrast_25}>
-      {isDid(target) ? <Avatar image={store.profile(target)?.value.avatar} size={20} colorKey={target} name={label} /> : null}
-      <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>{kind}</Text>
-      <Text style={[a.text_sm, a.font_semi_bold, a.flex_1]} numberOfLines={1}>
-        {label}
-      </Text>
-      <ChevronRight size="sm" style={t.atoms.text_contrast_medium} />
-    </Link>
-  )
-}
 
 function Selected({record, onClose}: {record: AtRecord; onClose: () => void}) {
   const t = useTheme()
@@ -76,7 +42,7 @@ function Selected({record, onClose}: {record: AtRecord; onClose: () => void}) {
   return (
     <View style={[gutters, a.py_md, a.gap_sm, a.border_b, t.atoms.border_contrast_low]}>
       <View style={[a.flex_row, a.align_start, a.gap_sm]}>
-        <Link to={recordHref(record.uri)} label={`${typeName(LOCATION)}: ${record.value.name ?? ''}`} style={[a.flex_1, a.gap_2xs]}>
+        <Link to={routes.record(record.uri)} label={`${typeName(LOCATION)}: ${record.value.name ?? ''}`} style={[a.flex_1, a.gap_2xs]}>
           {({hovered}) => (
             <>
               <View style={[a.flex_row, a.align_center, a.gap_xs]}>
@@ -98,7 +64,7 @@ function Selected({record, onClose}: {record: AtRecord; onClose: () => void}) {
           {groups.slice(0, 8).map(g => {
             const latest = g.records[g.records.length - 1]
             return (
-              <Link key={`${g.metric}${g.unit}`} to={recordHref(latest.uri)} label={`${g.metric}: ${latest.value.value} ${g.unit}`} style={[a.flex_row, a.justify_between, a.gap_md, a.py_2xs]}>
+              <Link key={`${g.metric}${g.unit}`} to={routes.record(latest.uri)} label={`${g.metric}: ${latest.value.value} ${g.unit}`} style={[a.flex_row, a.justify_between, a.gap_md, a.py_2xs]}>
                 {({hovered}) => (
                   <>
                     <Text style={[a.text_sm, a.flex_1, t.atoms.text_contrast_medium, hovered && a.underline]} numberOfLines={1}>
@@ -163,17 +129,17 @@ export function LocationsScreen() {
       </Layout.Header.Outer>
       <Layout.Content>
         <ExploreViews />
-        {params.of ? <ScopeLine target={target} /> : null}
+        {params.of ? <ExploreScope target={target} /> : null}
         {base.length > 0 ? (
           <InteractiveMap shapes={shapes} height={height} selected={selected} onSelect={setSelected} focus={params.focus ? [String(params.focus)] : undefined} />
         ) : null}
         {groups.length > 0 && (
           <View style={[a.border_b, t.atoms.border_contrast_low, a.py_sm]}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[gutters, a.gap_xs, a.align_center]} accessibilityRole="radiogroup" accessibilityLabel={`Shade by ${typeName(MEASUREMENT).toLowerCase()}`}>
-              <Chip label="No shading" selected={!group} onPress={() => setShade(null)} />
+              <FilterChip role="radio" label="No shading" selected={!group} onPress={() => setShade(null)} />
               {groups.map(g => {
                 const k = `${g.metric}\u0000${g.unit}`
-                return <Chip key={k} label={g.metric} selected={shade === k} onPress={() => setShade(shade === k ? null : k)} />
+                return <FilterChip key={k} role="radio" label={g.metric} selected={shade === k} onPress={() => setShade(shade === k ? null : k)} />
               })}
             </ScrollView>
             {group && (
@@ -187,7 +153,7 @@ export function LocationsScreen() {
                 <Text style={[a.text_xs, t.atoms.text_contrast_medium, {fontVariant: ['tabular-nums']}]}>
                   {formatNumber(String(group.max))} {group.unit}
                 </Text>
-                <Link to={`/measurements?metric=${encodeURIComponent(group.metric)}&unit=${encodeURIComponent(group.unit)}&of=${encodeURIComponent(target)}`} label={`${group.metric}: all measurements`} style={[a.flex_1, a.align_end]}>
+                <Link to={routes.measurements({of: target, metric: group})} label={`${group.metric}: all measurements`} style={[a.flex_1, a.align_end]}>
                   {({hovered}) => <Text style={[a.text_sm, a.font_medium, hovered && a.underline]}>{typeName(MEASUREMENT, 2)}</Text>}
                 </Link>
               </View>
@@ -226,7 +192,7 @@ export function LocationsScreen() {
               {row}
             </Pressable>
           ) : (
-            <Link key={r.uri} to={recordHref(r.uri)} label={String(r.value.name ?? typeName(LOCATION))} style={style} hoverStyle={t.atoms.bg_contrast_25}>
+            <Link key={r.uri} to={routes.record(r.uri)} label={String(r.value.name ?? typeName(LOCATION))} style={style} hoverStyle={t.atoms.bg_contrast_25}>
               {row}
             </Link>
           )
@@ -235,7 +201,7 @@ export function LocationsScreen() {
           <View style={[gutters, a.py_2xl, a.gap_sm]}>
             <Text style={[a.text_lg, a.font_semi_bold]}>No {typeName(LOCATION, 2).toLowerCase()} yet</Text>
             <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>A location record gives a place as coordinates, GeoJSON or an address. Other records point at it.</Text>
-            <Link to={`/new/${LOCATION}`} label={`New ${typeName(LOCATION).toLowerCase()}`} style={[a.self_start]}>
+            <Link to={routes.composeType(LOCATION)} label={`New ${typeName(LOCATION).toLowerCase()}`} style={[a.self_start]}>
               <Text style={[a.text_md, a.font_semi_bold, a.underline]}>New {typeName(LOCATION).toLowerCase()}</Text>
             </Link>
           </View>

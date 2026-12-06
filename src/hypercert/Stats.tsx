@@ -10,6 +10,7 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {typeName} from '#/lexicon'
 import {formatNumber} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {fundingTotals, locationsIn, timelineIn, measurementsIn, metricGroups, receiptsIn} from '#/lib/scope'
 import {useStore} from '#/state/store'
 
@@ -57,12 +58,11 @@ export function useScopeStats(target: string): {stats: Stat[]; locations: Return
   const measurements = measurementsIn(target, store)
   const groups = metricGroups(measurements)
   const receipts = receiptsIn(target, store)
-  const of = encodeURIComponent(target)
   const stats: Stat[] = []
   const happened = timelineIn(target, store).reduce((n, m) => n + m.records.length, 0)
-  if (happened) stats.push({value: String(happened), label: 'Records, by date', to: `/timeline?of=${of}`})
-  if (locations.length) stats.push({value: String(locations.length), label: typeName('app.certified.location', locations.length), to: `/locations?of=${of}`})
-  if (measurements.length) stats.push({value: String(measurements.length), label: typeName('org.hypercerts.context.measurement', measurements.length), to: `/measurements?of=${of}`})
+  if (happened) stats.push({value: String(happened), label: 'Records, by date', to: routes.byDate({of: target})})
+  if (locations.length) stats.push({value: String(locations.length), label: typeName('app.certified.location', locations.length), to: routes.map({of: target})})
+  if (measurements.length) stats.push({value: String(measurements.length), label: typeName('org.hypercerts.context.measurement', measurements.length), to: routes.measurements({of: target})})
   for (const total of fundingTotals(receipts).slice(0, 1))
     stats.push({
       value: formatNumber(String(Math.round(total.amount * 100) / 100)),

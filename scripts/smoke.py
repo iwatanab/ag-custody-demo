@@ -1,9 +1,11 @@
 """Smoke test: every kind of write and its undo, done once in a browser the
-way a person would, at phone width and then at desktop width. A step fails
-if it cannot be done or does not show its result; the run fails on any
-failed step and on any page error or console error.
+way a person would, at each of four widths: a phone (touch), a tablet, a
+desktop and a wide screen. A step fails if it cannot be done or does not
+show its result; the run fails on any failed step and on any page error or
+console error.
 
-    python3 scripts/smoke.py            # needs the web build served on :8081
+    python3 scripts/smoke.py                  # needs the web build served on :8081
+    WIDTHS=390 python3 scripts/smoke.py       # one width
 
 Records are picked from the demo data by type and owner, never by name.
 """
@@ -382,7 +384,7 @@ async def run(width):
 
 async def main():
     failed = False
-    for width in [int(w) for w in os.environ.get('WIDTHS', '390,1300').split(',')]:
+    for width in [int(w) for w in os.environ.get('WIDTHS', '390,820,1440,1920').split(',')]:
         results, errors = await run(width)
         print(f'\nAt {width}px')
         for name, ok, why in results:

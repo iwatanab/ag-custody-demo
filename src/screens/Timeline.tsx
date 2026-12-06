@@ -5,17 +5,17 @@
  * the list to one record type.
  */
 import {useMemo, useState} from 'react'
-import {Pressable, ScrollView, View} from 'react-native'
+import {ScrollView, View} from 'react-native'
 import {useLocalSearchParams} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
+import {FilterChip} from '#/components/FilterChip'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {TYPE_ORDER, typeName} from '#/lexicon'
 import {timelineIn} from '#/lib/scope'
-import {ScopeLine} from '#/screens/Locations'
-import {ExploreViews} from '#/shell/ExploreViews'
+import {ExploreScope, ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 const monthName = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en', {month: 'long', year: 'numeric', timeZone: 'UTC'})
@@ -36,20 +36,9 @@ export function TimelineScreen() {
   const shown = months.map(m => ({...m, records: type ? m.records.filter(r => r.value.$type === type) : m.records})).filter(m => m.records.length)
   const total = shown.reduce((n, m) => n + m.records.length, 0)
 
-  const chip = (key: string | null, label: string) => {
-    const selected = type === key
-    return (
-      <Pressable
-        key={key ?? 'all'}
-        accessibilityRole="radio"
-        aria-checked={selected}
-        accessibilityLabel={label}
-        onPress={() => setType(selected ? null : key)}
-        style={[a.rounded_full, a.border, {paddingHorizontal: 12, paddingVertical: 6}, selected ? {backgroundColor: t.palette.contrast_900, borderColor: t.palette.contrast_900} : t.atoms.border_contrast_low]}>
-        <Text style={[a.text_sm, a.font_medium, selected ? t.atoms.text_inverted : t.atoms.text_contrast_high]}>{label}</Text>
-      </Pressable>
-    )
-  }
+  const chip = (key: string | null, label: string) => (
+    <FilterChip key={key ?? 'all'} role="radio" label={label} selected={type === key} onPress={() => setType(type === key ? null : key)} />
+  )
 
   return (
     <Layout.Screen>
@@ -63,7 +52,7 @@ export function TimelineScreen() {
       </Layout.Header.Outer>
       <Layout.Content>
         <ExploreViews />
-        <ScopeLine target={target} />
+        <ExploreScope target={target} />
         <View style={[a.border_b, t.atoms.border_contrast_low, a.py_sm]}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[gutters, a.gap_xs]} accessibilityRole="radiogroup" accessibilityLabel="Record type">
             {chip(null, 'All')}

@@ -1,3 +1,8 @@
+/**
+ * Content identifiers, computed as a PDS computes them: a record's CID is
+ * SHA-256 over its DAG-CBOR encoding, a blob's over its bytes. A strong
+ * reference pins a record by this CID. Pure, with tests.
+ */
 import * as dagCbor from '@ipld/dag-cbor'
 import {sha256} from '@noble/hashes/sha2.js'
 import {CID} from 'multiformats/cid'

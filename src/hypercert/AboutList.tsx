@@ -17,8 +17,9 @@ import {Text} from '#/components/Typography'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {Section} from '#/hypercert/Section'
 import {typeName} from '#/lexicon'
-import {type AtRecord, accountHref} from '#/lib/at'
+import {type AtRecord} from '#/lib/at'
 import {formatDate, formatRelative} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 const SHOWN = 3
@@ -43,7 +44,7 @@ function AuthorGroup({author, records, first}: {author: string; records: AtRecor
   return (
     <View style={[!first && [a.border_t, t.atoms.border_contrast_low]]}>
       <Link
-        to={accountHref(author)}
+        to={routes.account(author)}
         label={`${store.displayName(author)}: ${countsInWords(records)}`}
         style={[gutters, a.pt_md, a.pb_xs, a.flex_row, a.align_center, a.gap_sm]}
         hoverStyle={t.atoms.bg_contrast_25}>

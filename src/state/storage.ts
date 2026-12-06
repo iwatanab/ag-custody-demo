@@ -1,8 +1,9 @@
 /**
- * Key-value storage on the device: localStorage on web, AsyncStorage on iOS
- * and Android. Values are JSON. Reads on web are synchronous so the first
- * render already has the saved state; native reads finish before the app
- * shows anything (see StoreProvider).
+ * What the app keeps on the device: key-value storage (localStorage on web,
+ * AsyncStorage on iOS and Android), and files the person saves from it.
+ * Values are JSON. Reads on web are synchronous so the first render already
+ * has the saved state; native reads finish before the app shows anything
+ * (see StoreProvider).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
@@ -38,4 +39,15 @@ export function write(key: string, value: unknown) {
     return
   }
   ;(raw === undefined ? AsyncStorage.removeItem(key) : AsyncStorage.setItem(key, raw)).catch(() => {})
+}
+
+/** Saves text as a file from the browser. Web only; callers check IS_WEB. */
+export function download(name: string, text: string, type = 'application/json') {
+  const blob = new Blob([text], {type})
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

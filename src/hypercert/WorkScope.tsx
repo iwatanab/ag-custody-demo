@@ -55,7 +55,7 @@ export function WorkScopeView({workScope}: {workScope: V | undefined}) {
       </View>
       {workScope.expression ? (
         <View style={[a.gap_2xs]}>
-          <Text style={[a.text_2xs, a.font_medium, t.atoms.text_contrast_medium]}>
+          <Text style={[a.text_xs, a.font_medium, t.atoms.text_contrast_medium]}>
             {propertyName('expression')}
             {workScope.version ? ` · ${propertyName('version').toLowerCase()} ${workScope.version}` : ''}
           </Text>

@@ -1,8 +1,9 @@
 /**
- * Who wrote a record and when, as the first line of a list item
- * (docs/PRINCIPLES.md, 6). As in Bluesky's post meta: the handle gives way
- * first, then the name; the date is always whole. Plain text, for use inside
- * a link that opens the record.
+ * Who wrote a record and when (docs/PRINCIPLES.md, 6), drawn as Bluesky
+ * draws a post's meta: the name and handle are one run of text that ends in
+ * an ellipsis where it must, so the handle gives way first and then the
+ * name, never leaving a bare "@"; the date stands apart and is always whole.
+ * Plain text, for use inside a link.
  */
 import {View} from 'react-native'
 
@@ -13,19 +14,29 @@ import {typeName} from '#/lexicon'
 import {formatDate, formatRelative} from '#/lib/format'
 import {useStore} from '#/state/store'
 
-export function AuthorLine({did, date}: {did: string; date?: string}) {
+const NBSP = '\u00a0'
+
+/** An account's name, then its handle, as one line that shortens from the end. */
+export function NameAndHandle({did, size = 'md', underline = false}: {did: string; size?: 'sm' | 'md'; underline?: boolean}) {
   const t = useTheme()
   const store = useStore()
+  const text = size === 'sm' ? a.text_sm : a.text_md
+  return (
+    <Text style={[text, a.flex_shrink]} numberOfLines={1}>
+      <Text style={[text, a.font_semi_bold, underline && a.underline]}>{store.displayName(did)}</Text>
+      <Text style={[text, t.atoms.text_contrast_medium]}>{`${NBSP}@${store.handle(did)}`}</Text>
+    </Text>
+  )
+}
+
+/** The first line of a list item: who wrote it, and how long ago. */
+export function AuthorLine({did, date, size = 'md'}: {did: string; date?: string; size?: 'sm' | 'md'}) {
+  const t = useTheme()
   return (
     <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-      <Text style={[a.text_md, a.font_semi_bold, {flexShrink: 0, maxWidth: '72%'}]} numberOfLines={1}>
-        {store.displayName(did)}
-      </Text>
-      <Text style={[a.text_md, t.atoms.text_contrast_medium, {flexShrink: 10}]} numberOfLines={1}>
-        @{store.handle(did)}
-      </Text>
+      <NameAndHandle did={did} size={size} />
       {date ? (
-        <Text style={[a.text_md, t.atoms.text_contrast_medium, a.flex_shrink_0]} numberOfLines={1} accessibilityLabel={formatDate(date)}>
+        <Text style={[size === 'sm' ? a.text_sm : a.text_md, t.atoms.text_contrast_medium, a.flex_shrink_0]} numberOfLines={1} accessibilityLabel={formatDate(date)}>
           · {formatRelative(date)}
         </Text>
       ) : null}

@@ -1,3 +1,9 @@
+/**
+ * The app frame's own state, shared by the shell and the layout components:
+ * whether the drawer is open, how tall the phone tab bar is (so scroll views
+ * and docked composers clear it), and the appearance the person chose, kept
+ * on the device. No record lives here.
+ */
 import {createContext, type ReactNode, useContext, useEffect, useMemo, useState} from 'react'
 
 import {IS_WEB} from '#/env'

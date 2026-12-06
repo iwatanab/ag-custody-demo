@@ -61,7 +61,6 @@ function heading(level: number) {
 export const H1 = heading(1)
 export const H2 = heading(2)
 export const H3 = heading(3)
-export const H4 = heading(4)
 
 export function P({style, ...rest}: TextProps) {
   return <Text {...(web({role: 'paragraph'}) ?? {})} style={[a.text_md, a.leading_relaxed, style]} {...rest} />

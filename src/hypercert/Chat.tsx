@@ -21,11 +21,12 @@ import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {RecordChip} from '#/hypercert/RecordChip'
-import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
-import {accountHref, parseAtUri, type StrongRef} from '#/lib/at'
+import {parseAtUri, type StrongRef} from '#/lib/at'
 import {formatClock, formatDate, formatDay} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {authorOf, othersIn, runsOf, type Space, type SpaceInfo, type SpaceRecord} from '#/lib/spaces'
+import {headline} from '#/lib/summary'
 import {useChats} from '#/state/spaces'
 import {type Store, useStore} from '#/state/store'
 
@@ -80,7 +81,7 @@ export function MembersNotice({space, first}: {space: Pick<SpaceInfo, 'members'>
         {space.members.map(d => (
           <Link
             key={d}
-            to={accountHref(d)}
+            to={routes.account(d)}
             label={d === store.viewer ? 'You' : store.displayName(d)}
             style={[a.flex_row, a.align_center, a.gap_xs, a.rounded_full, a.px_sm, a.py_2xs, t.atoms.bg_contrast_25]}>
             <Avatar image={store.profile(d)?.value.avatar} size={20} colorKey={d} name={store.displayName(d)} />
@@ -180,7 +181,7 @@ export function Messages({space}: {space: Space}) {
             ) : null}
             <View style={[a.flex_row, a.gap_sm, mine ? a.justify_end : a.justify_start]}>
               {!mine && group ? (
-                <Link to={accountHref(run.author)} label={store.displayName(run.author)} style={[a.rounded_full, a.self_end]}>
+                <Link to={routes.account(run.author)} label={store.displayName(run.author)} style={[a.rounded_full, a.self_end]}>
                   <Avatar image={store.profile(run.author)?.value.avatar} size={28} colorKey={run.author} name={store.displayName(run.author)} />
                 </Link>
               ) : null}
@@ -189,7 +190,7 @@ export function Messages({space}: {space: Space}) {
                 {run.messages.map(m => (
                   <Bubble key={m.uri} message={m} mine={mine} showMenu />
                 ))}
-                <Text style={[a.text_2xs, t.atoms.text_contrast_medium, mine ? a.text_right : a.text_left]}>{formatClock(String(last.value.createdAt))}</Text>
+                <Text style={[a.text_xs, t.atoms.text_contrast_medium, mine ? a.text_right : a.text_left]}>{formatClock(String(last.value.createdAt))}</Text>
               </View>
             </View>
           </View>

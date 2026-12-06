@@ -1,21 +1,23 @@
 /**
- * A record, addressed as its AT-URI is: `/at/{repo}/{collection}/{rkey}`.
- * The collection picks the layout.
+ * A record, addressed as its AT-URI is: `/at/{repo}/{collection}/{rkey}`,
+ * with `?cid=` for one version of it. The collection picks the layout. A
+ * profile record is the account it belongs to, so its current version opens
+ * as the account.
  */
 import {View} from 'react-native'
-import {useLocalSearchParams} from 'expo-router'
+import {Redirect, useLocalSearchParams} from 'expo-router'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {History} from '#/components/icons'
-import {InlineLink} from '#/components/Link'
 import * as Layout from '#/components/Layout'
+import {InlineLink} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {ActivityClaimView} from '#/hypercert/ActivityClaimView'
 import {CollectionView} from '#/hypercert/CollectionView'
 import {GenericRecordView} from '#/hypercert/GenericRecordView'
 import {typeName} from '#/lexicon'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
-import {AccountScreen} from '#/screens/Account'
 
 export function RecordScreen() {
   const t = useTheme()
@@ -34,7 +36,7 @@ export function RecordScreen() {
   const earlier = !!record && record.cid !== current?.cid
 
   // A profile record is the account it belongs to.
-  if (record && !earlier && collection === 'app.certified.actor.profile') return <AccountScreen did={repo} />
+  if (record && !earlier && collection === 'app.certified.actor.profile') return <Redirect href={routes.account(repo)} />
 
   return (
     <Layout.Screen>
@@ -56,7 +58,7 @@ export function RecordScreen() {
               {current ? (
                 <>
                   {' '}
-                  <InlineLink to={`/at/${repo}/${collection}/${encodeURIComponent(rkey)}`}>See the current version</InlineLink>.
+                  <InlineLink to={routes.record(uri)}>See the current version</InlineLink>.
                 </>
               ) : null}
             </Text>

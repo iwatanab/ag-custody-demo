@@ -11,7 +11,7 @@ import {SeriesChart, seriesOf} from '#/hypercert/MeasurementSeries'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {Section} from '#/hypercert/Section'
 import {propertyName, SECTIONS, typeName} from '#/lexicon'
-import {type AtRecord, parseAtUri} from '#/lib/at'
+import {parseAtUri} from '#/lib/at'
 import {type Backlink, useStore} from '#/state/store'
 
 /**
@@ -93,5 +93,3 @@ export function BacklinkGroupSection({group, limit}: {group: BacklinkGroup; limi
     </Section>
   )
 }
-
-export const recordsOf = (links: Backlink[]): AtRecord[] => links.map(l => l.record)

@@ -12,24 +12,24 @@ import {useLocalSearchParams} from 'expo-router'
 import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {ChevronRight, Download} from '#/components/icons'
-import {IS_WEB} from '#/env'
-import {headline} from '#/hypercert/summary'
-import {type AtRecord} from '#/lib/at'
-import {measurementsCsv} from '#/lib/csv'
-import {download, fileName} from '#/lib/download'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {MapPreview} from '#/components/Map'
 import {Text} from '#/components/Typography'
-import {locationShapes} from '#/hypercert/Geometry'
+import {IS_WEB} from '#/env'
 import {SeriesChart, seriesSummary, Sparkbars} from '#/hypercert/MeasurementSeries'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {typeName} from '#/lexicon'
-import {formatNumber, formatPeriod} from '#/lib/format'
+import {type AtRecord} from '#/lib/at'
+import {measurementsCsv} from '#/lib/csv'
+import {fileName, formatNumber, formatPeriod} from '#/lib/format'
+import {locationShapes} from '#/lib/geometry'
+import {routes} from '#/lib/routes'
 import {locationsIn, measurementsIn, metricGroups, valueByLocation} from '#/lib/scope'
-import {ExploreViews} from '#/shell/ExploreViews'
+import {headline} from '#/lib/summary'
+import {ExploreScope, ExploreViews} from '#/shell/ExploreViews'
+import {download} from '#/state/storage'
 import {useStore} from '#/state/store'
-import {ScopeLine} from '#/screens/Locations'
 
 const NSID = 'org.hypercerts.context.measurement'
 
@@ -55,7 +55,6 @@ export function MeasurementsScreen() {
   const params = useLocalSearchParams<{of?: string; metric?: string; unit?: string}>()
   const target = params.of ? String(params.of) : store.viewer
   const groups = useMemo(() => metricGroups(measurementsIn(target, store)), [target, store])
-  const of = `&of=${encodeURIComponent(target)}`
   const group = params.metric ? groups.find(g => g.metric === String(params.metric) && g.unit === String(params.unit ?? g.unit)) : undefined
 
   if (params.metric) {
@@ -81,7 +80,7 @@ export function MeasurementsScreen() {
           </Layout.Header.Slot>
         </Layout.Header.Outer>
         <Layout.Content>
-          {params.of ? <ScopeLine target={target} /> : null}
+          {params.of ? <ExploreScope target={target} /> : null}
           {!group || !series ? (
             <Text style={[gutters, a.py_2xl, a.text_md, t.atoms.text_contrast_medium]}>No measurements of this metric here.</Text>
           ) : (
@@ -98,7 +97,7 @@ export function MeasurementsScreen() {
                 </View>
                 {group.records.length > 1 ? <SeriesChart series={series} height={140} bare /> : null}
                 {values.size > 1 && shapes.length > 0 ? (
-                  <MapPreview shapes={shapes} height={260} to={`/locations?metric=${encodeURIComponent(group.metric)}&unit=${encodeURIComponent(group.unit)}${of}`} />
+                  <MapPreview shapes={shapes} height={260} to={routes.map({of: target, metric: group})} />
                 ) : null}
               </View>
               <View style={[a.border_t, t.atoms.border_contrast_low]}>
@@ -129,7 +128,7 @@ export function MeasurementsScreen() {
       </Layout.Header.Outer>
       <Layout.Content>
         <ExploreViews />
-        {params.of ? <ScopeLine target={target} /> : null}
+        {params.of ? <ExploreScope target={target} /> : null}
         <View style={[gutters, a.pt_md, a.pb_xs]}>
           <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
             {groups.reduce((n, g) => n + g.records.length, 0)} {typeName(NSID, 2).toLowerCase()} of {groups.length} metrics
@@ -140,7 +139,7 @@ export function MeasurementsScreen() {
           return (
             <Link
               key={`${g.metric}${g.unit}`}
-              to={`/measurements?metric=${encodeURIComponent(g.metric)}&unit=${encodeURIComponent(g.unit)}${of}`}
+              to={routes.measurements({of: target, metric: g})}
               label={`${g.metric}: ${g.records.length} ${typeName(NSID, g.records.length).toLowerCase()}, ${seriesSummary(series)}`}
               style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
               hoverStyle={t.atoms.bg_contrast_25}>
@@ -161,7 +160,7 @@ export function MeasurementsScreen() {
           <View style={[gutters, a.py_2xl, a.gap_sm]}>
             <Text style={[a.text_lg, a.font_semi_bold]}>No {typeName(NSID, 2).toLowerCase()} yet</Text>
             <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>A measurement records a metric, a unit and a value about one or more records.</Text>
-            <Link to={`/new/${NSID}`} label={`New ${typeName(NSID).toLowerCase()}`} style={[a.self_start]}>
+            <Link to={routes.composeType(NSID)} label={`New ${typeName(NSID).toLowerCase()}`} style={[a.self_start]}>
               <Text style={[a.text_md, a.font_semi_bold, a.underline]}>New {typeName(NSID).toLowerCase()}</Text>
             </Link>
           </View>

@@ -11,12 +11,13 @@ import {Avatar} from '#/components/Avatar'
 import {typeIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
+import {AuthorLine} from '#/hypercert/AuthorLine'
 import {RecordBody} from '#/hypercert/bodies'
 import {AnswerLines} from '#/hypercert/Thread'
-import {headline} from '#/hypercert/summary'
 import {propertyName, typeName} from '#/lexicon'
-import {type AtRecord, parseAtUri, recordHref} from '#/lib/at'
-import {formatDate, formatRelative} from '#/lib/format'
+import {type AtRecord, parseAtUri} from '#/lib/at'
+import {routes} from '#/lib/routes'
+import {headline} from '#/lib/summary'
 import {useStore} from '#/state/store'
 
 export function RecordRow({record, path, first, showType = true, footer}: {record: AtRecord; path?: string; first?: boolean; showType?: boolean; footer?: ReactNode}) {
@@ -27,27 +28,13 @@ export function RecordRow({record, path, first, showType = true, footer}: {recor
   const Icon = typeIcon(collection)
   return (
     <Link
-      to={recordHref(record.uri)}
+      to={routes.record(record.uri)}
       label={`${typeName(collection)} by ${store.displayName(repo)}: ${headline(record)}`}
       style={[gutters, a.py_md, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>
       <Avatar image={store.profile(repo)?.value.avatar} size={42} colorKey={repo} name={store.displayName(repo)} />
       <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
-        {/* As in Bluesky's post meta: the handle gives way first, then the
-            name; the date is always whole. */}
-        <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-          <Text style={[a.text_md, a.font_semi_bold, {flexShrink: 0, maxWidth: '72%'}]} numberOfLines={1}>
-            {store.displayName(repo)}
-          </Text>
-          <Text style={[a.text_md, t.atoms.text_contrast_medium, {flexShrink: 10}]} numberOfLines={1}>
-            @{store.handle(repo)}
-          </Text>
-          {record.value.createdAt ? (
-            <Text style={[a.text_md, t.atoms.text_contrast_medium, a.flex_shrink_0]} numberOfLines={1} accessibilityLabel={formatDate(String(record.value.createdAt))}>
-              · {formatRelative(String(record.value.createdAt))}
-            </Text>
-          ) : null}
-        </View>
+        <AuthorLine did={repo} date={record.value.createdAt ? String(record.value.createdAt) : undefined} />
         {showType && (
           <View style={[a.flex_row, a.align_center, a.gap_xs]}>
             <Icon size="xs" style={t.atoms.text_contrast_medium} />

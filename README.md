@@ -21,6 +21,11 @@ only as the lexicons and the Hypercerts documentation name them, and the code
 holds no word of any subject matter: the demo data has a subject, the app
 does not (see "Vocabulary policy" in [`CLAUDE.md`](CLAUDE.md)).
 
+New to the code? Start with
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how data flows, the layers
+and what each may use, where each decision is made, the tests that hold all
+of it, and recipes for the common changes.
+
 The previous app in this repo, Custody Lab, is archived unchanged in
 [`archive/custody-lab/`](archive/custody-lab/).
 
@@ -38,14 +43,15 @@ screen shows both. Passwords are set in `demo/data.mjs` and kept in
 download them or discard them.
 
 ```sh
-npm run check        # types
-npm test             # unit tests, lexicon validation of the demo data, vocabulary policy
+npm run check        # types; unused code is an error
+npm test             # unit tests, every account, the demo data, vocabulary, architecture, routes
 npm run vocab        # the vocabulary policy alone
+npm run structure    # the architecture and route tests alone
 npm run build:web    # static export to dist/
 node scripts/serve.mjs 8081           # serve dist/ with deep links
 python3 scripts/critique.py           # screenshots and automated UI checks
 python3 scripts/tasks.py              # tasks, with a press budget each
-python3 scripts/smoke.py              # every write and its undo, no page errors
+python3 scripts/smoke.py              # every write and its undo at four widths, no page errors
 ```
 
 ## What the app does
@@ -70,7 +76,9 @@ python3 scripts/smoke.py              # every write and its undo, no page errors
 | Lexicons | `/lexicons`, `/lexicons/{nsid}` | Each record type with its records and its schema |
 | Settings | `/settings` | The account, its repo (download, discard device changes), appearance |
 
-Record routes mirror AT-URIs: replace `at://` with `/at/`.
+Record routes mirror AT-URIs: replace `at://` with `/at/`. Every route is
+built by `src/lib/routes.ts`, checked against the route files by
+`tests/routes.test.ts`.
 
 ## Design system
 
@@ -121,10 +129,11 @@ on the network, not only the one that signs in.
 ## Critique
 
 [`docs/CRITIQUE.md`](docs/CRITIQUE.md) is the loop every interface change
-goes through: `scripts/critique.py` photographs every route at four widths
-and three themes and checks errors, overflow, wrong-theme surfaces, text
-contrast, target size and accessible names; a rubric covers what needs a
-person's eye. Findings are logged in
+goes through: `scripts/critique.py` photographs every route at five widths
+(360 to 1920) and three themes and checks errors, overflow, wrong-theme
+surfaces, text contrast, target size, accessible names, that everything of
+a screen stays in its centre column, and that no control clips what it
+shows; a rubric covers what needs a person's eye. Findings are logged in
 [`docs/critique-log.md`](docs/critique-log.md).
 
 ## Demo data
@@ -145,17 +154,25 @@ logos are drawn by `python3 demo/images.py`.
 
 ## Layout
 
+Each folder of `src` is a layer that imports only the layers above it in
+this list; [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) says why, and
+`tests/architecture.test.ts` holds it.
+
 ```
 demo/            the demo data's subject matter, and nothing else
 lexicons/        the app's own lexicons (chat in spaces), with the Hypercerts lexicons bundled at build
-src/alf          tokens, themes, breakpoints, fonts, accessible tones
-src/components   Layout, Button, Text, Input, TabBar, Avatar, Logo, icons
-src/shell        left nav, right rail, bottom bar, drawer
-src/hypercert    views of records, driven by the lexicons; editor/ writes any record
-src/screens      screens; src/app holds their routes
+src/demo         the demo network, built from demo/ by npm run demo:build
+src/env.ts       the platform
+src/alf          Bluesky's design tokens, themes, breakpoints, fonts; every colour (tones.ts)
 src/lexicon      lexicon documents, documented names, validation
-src/state        session, store and device storage
-src/lib          pure functions with tests
-tests            unit tests, every account's experience, demo data validity, vocabulary policy
-docs             principles, UX framework, critique rubric and log
+src/lib          pure functions, each module tested; every route (routes.ts)
+src/state        session, store of records, conversations, shell state, device storage
+src/components   Bluesky-style primitives: Layout, Button, Text, Link, Menu, Toast, Map…
+src/hypercert    views of records, driven by the lexicons; editor/ writes any record
+src/shell        left nav, right rail, bottom bar, drawer, Explore's chrome
+src/screens      one screen per route
+src/app          the routes, one line each
+tests            every account, the demo data, vocabulary, architecture, routes, and lib
+scripts          the demo build, critique, tasks, smoke, icons, a static server
+docs             principles, UX framework, architecture, critique rubric and log
 ```

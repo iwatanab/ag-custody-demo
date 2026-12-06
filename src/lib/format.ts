@@ -1,4 +1,4 @@
-/** Formatting for dates, periods and numeric strings. Pure, with tests. */
+/** Formatting for dates, periods, numeric strings and file names. Pure, with tests. */
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -135,3 +135,10 @@ export function firstSentence(text: string) {
   const m = masked.match(/^.*?[.!?](\s|$)/)
   return (m ? m[0] : masked).trim().replace(/\u0001/g, '.')
 }
+
+/** A file name from any text: lowercase words joined by hyphens. */
+export const fileName = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '') || 'records'

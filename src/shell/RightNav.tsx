@@ -7,24 +7,24 @@
  */
 import {useState} from 'react'
 import {View} from 'react-native'
-import {type Href, usePathname, useRouter} from 'expo-router'
+import {usePathname, useRouter} from 'expo-router'
 
 import {atoms as a, useGutters, useLayoutBreakpoints, useTheme, web} from '#/alf'
 import {tones} from '#/alf/tones'
+import {Avatar} from '#/components/Avatar'
 import {Divider} from '#/components/Divider'
 import {Search} from '#/components/icons'
+import {Input} from '#/components/Input'
 import {CENTER_COLUMN_OFFSET} from '#/components/Layout/const'
 import {Link} from '#/components/Link'
-import {Input} from '#/components/Input'
 import {Text} from '#/components/Typography'
-import {Avatar} from '#/components/Avatar'
 import {FollowButton} from '#/hypercert/FollowButton'
-import {unanswered} from '#/hypercert/Responses'
-import {following} from '#/hypercert/social'
-import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
-import {parseAtUri, recordHref} from '#/lib/at'
+import {parseAtUri} from '#/lib/at'
 import {TIE_LABEL, workOf} from '#/lib/involvement'
+import {isUnder, routes} from '#/lib/routes'
+import {following} from '#/lib/social'
+import {headline} from '#/lib/summary'
 import {useStore} from '#/state/store'
 
 export function RightNav() {
@@ -42,8 +42,8 @@ export function RightNav() {
   for (const r of repo) counts.set(r.value.$type, (counts.get(r.value.$type) ?? 0) + 1)
   const top = [...counts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6)
   // Home already shows what waits and your work: the rail repeats neither there.
-  const home = path === '/'
-  const waiting = unanswered(store)
+  const home = path === routes.home()
+  const waiting = store.waiting()
   const latest = home ? [] : waiting.slice(0, 3)
   const work = home || waiting.length ? [] : workOf(viewer, store).slice(0, 3)
   const follows = following(store)
@@ -71,6 +71,8 @@ export function RightNav() {
         gutters,
         a.gap_lg,
         a.pr_2xs,
+        // The rail starts where the search box does, also where the search screen hides it.
+        a.pt_md,
         web({
           position: 'fixed',
           left: '50%',
@@ -82,7 +84,7 @@ export function RightNav() {
         }),
       ]}>
       {/* Search has its own box on the search screen. */}
-      <View style={[a.pt_md, path.startsWith('/search') && {display: 'none'}]}>
+      <View style={[isUnder(path, routes.search()) && {display: 'none'}]}>
         <Input
           label="Search records"
           icon={Search}
@@ -90,17 +92,17 @@ export function RightNav() {
           value={q}
           onChangeText={setQ}
           returnKeyType="search"
-          onSubmitEditing={() => router.push(`/search?q=${encodeURIComponent(q)}` as Href)}
+          onSubmitEditing={() => router.push(routes.search(q))}
         />
       </View>
 
       {latest.length > 0 && (
         <View style={[a.gap_xs]}>
-          {heading(`Needs your answer ${waiting.length}`, '/', 'Answer')}
+          {heading(`Needs your answer ${waiting.length}`, routes.home(), 'Answer')}
           {latest.map(n => {
             const {repo: author, collection} = parseAtUri(n.record.uri)
             return (
-              <Link key={n.record.uri} to={recordHref(n.record.uri)} label={`${typeName(collection)} by ${store.displayName(author)}`} style={[a.py_xs]}>
+              <Link key={n.record.uri} to={routes.record(n.record.uri)} label={`${typeName(collection)} by ${store.displayName(author)}`} style={[a.py_xs]}>
                 {({hovered}) => (
                   <View style={[a.flex_row, a.gap_sm, a.align_start]}>
                     <Avatar image={store.profile(author)?.value.avatar} size={28} colorKey={author} name={store.displayName(author)} />
@@ -122,9 +124,9 @@ export function RightNav() {
 
       {work.length > 0 && (
         <View style={[a.gap_xs]}>
-          {heading('Your work', '/', 'Home')}
+          {heading('Your work', routes.home(), 'Home')}
           {work.map(w => (
-            <Link key={w.record.uri} to={recordHref(w.record.uri)} label={`${typeName(w.record.value.$type)}: ${headline(w.record)}`} style={[a.py_xs]}>
+            <Link key={w.record.uri} to={routes.record(w.record.uri)} label={`${typeName(w.record.value.$type)}: ${headline(w.record)}`} style={[a.py_xs]}>
               {({hovered}) => (
                 <View>
                   <Text style={[a.text_sm, a.font_medium, a.leading_snug, hovered && a.underline]} numberOfLines={2}>
@@ -147,7 +149,7 @@ export function RightNav() {
             {heading('Accounts writing about yours')}
             {toFollow.map(d => (
               <View key={d} style={[a.flex_row, a.align_center, a.gap_sm]}>
-                <Link to={`/at/${d}`} label={store.displayName(d)} style={[a.flex_1, a.flex_row, a.align_center, a.gap_sm, {minWidth: 0}]}>
+                <Link to={routes.account(d)} label={store.displayName(d)} style={[a.flex_1, a.flex_row, a.align_center, a.gap_sm, {minWidth: 0}]}>
                   {({hovered}) => (
                     <>
                       <Avatar image={store.profile(d)?.value.avatar} size={28} colorKey={d} name={store.displayName(d)} />
@@ -167,9 +169,9 @@ export function RightNav() {
       <Divider />
 
       <View style={[a.gap_xs]}>
-        {heading('Your repo', `/at/${viewer}`, `${repo.length} records`)}
+        {heading('Your repo', routes.account(viewer), `${repo.length} records`)}
         {top.map(([nsid, n]) => (
-          <Link key={nsid} to={`/at/${viewer}?collection=${nsid}`} label={`${n} ${typeName(nsid, n)}`} style={[a.py_2xs]}>
+          <Link key={nsid} to={routes.account(viewer, {collection: nsid})} label={`${n} ${typeName(nsid, n)}`} style={[a.py_2xs]}>
             {({hovered}) => (
               <View style={[a.flex_row, a.justify_between, a.gap_sm]}>
                 <Text style={[a.text_sm, hovered && a.underline]} numberOfLines={1}>
@@ -186,9 +188,9 @@ export function RightNav() {
         <>
           <Divider />
           <View style={[a.gap_xs]}>
-            {heading(typeName('org.hypercerts.collection', 2), '/collections')}
+            {heading(typeName('org.hypercerts.collection', 2), routes.collections())}
             {collections.map(c => (
-              <Link key={c.uri} to={recordHref(c.uri)} label={String(c.value.title)} style={[a.py_xs]}>
+              <Link key={c.uri} to={routes.record(c.uri)} label={String(c.value.title)} style={[a.py_xs]}>
                 {({hovered}) => (
                   <View>
                     <Text style={[a.text_sm, a.font_medium, hovered && a.underline]} numberOfLines={1}>
@@ -212,10 +214,10 @@ export function RightNav() {
           Signed in to this app’s demo PDS. Records are valid against @hypercerts-org/lexicon 2.1.0.
         </Text>
         <View style={[a.flex_row, a.gap_sm]}>
-          <Link to="/lexicons" label="Lexicons">
+          <Link to={routes.lexicons()} label="Lexicons">
             {({hovered}) => <Text style={[a.text_xs, t.atoms.text_contrast_medium, hovered && a.underline]}>Lexicons</Text>}
           </Link>
-          <Link to="/settings" label="Settings">
+          <Link to={routes.settings()} label="Settings">
             {({hovered}) => <Text style={[a.text_xs, t.atoms.text_contrast_medium, hovered && a.underline]}>Settings</Text>}
           </Link>
         </View>

@@ -1,8 +1,8 @@
 import {describe, expect, it} from 'vitest'
 
 import records from '../src/demo/records.json'
-import {headline} from '#/hypercert/summary'
-import {recordTitle} from '#/hypercert/title'
+import {headline} from '#/lib/summary'
+import {recordTitle} from '#/lib/title'
 import {prune, validateRecord} from '#/lexicon/validate'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
@@ -110,5 +110,47 @@ describe('undo', () => {
     const undone = revertWrites(after, before, ['at://a/x/1', 'at://a/x/2'])
     expect(undone.records).toEqual({'at://a/x/1': rec('at://a/x/1', 'c1'), 'at://a/x/3': rec('at://a/x/3', 'c3')})
     expect(undone.history).toEqual([])
+  })
+})
+
+import {following, FOLLOW, LIKE, mineAbout, recordsAbout, togglePointer} from '#/lib/social'
+
+describe('pointer records', () => {
+  const me = 'did:plc:me'
+  const you = 'did:plc:you'
+  const target: AtRecord = {uri: `at://${you}/org.hypercerts.claim.activity/1`, cid: 'bafyone', value: {$type: 'org.hypercerts.claim.activity'}}
+  let records: AtRecord[] = [target]
+  let n = 0
+  const repo = {
+    viewer: me,
+    backlinks: (t: string) => buildIndex(records).inbound.get(t) ?? [],
+    repo: (did: string) => records.filter(r => parseAtUri(r.uri).repo === did),
+    createRecord: (collection: string, value: Record<string, unknown>) => {
+      const r = {uri: `at://${me}/${collection}/${++n}`, cid: `bafy${n}`, value: {$type: collection, ...value}}
+      records = [...records, r]
+      return r
+    },
+    deleteRecord: (uri: string) => {
+      records = records.filter(r => r.uri !== uri)
+    },
+  }
+  it('writes a like on the first press and deletes it on the second', () => {
+    expect(togglePointer(repo, LIKE, target)).toBe(true)
+    expect(mineAbout(repo, LIKE, target.uri)?.value.subject).toEqual({uri: target.uri, cid: target.cid})
+    expect(togglePointer(repo, LIKE, target)).toBe(false)
+    expect(mineAbout(repo, LIKE, target.uri)).toBeUndefined()
+  })
+  it('follows an account by its DID', () => {
+    togglePointer(repo, FOLLOW, you)
+    expect(following(repo)).toEqual(new Set([you]))
+  })
+  it('tells records about a target apart from pointers at it', () => {
+    togglePointer(repo, LIKE, target)
+    records = [
+      ...records,
+      {uri: `at://${you}/org.hypercerts.context.evaluation/2`, cid: 'bafytwo', value: {$type: 'org.hypercerts.context.evaluation', subject: {uri: target.uri, cid: target.cid}}},
+    ]
+    expect(recordsAbout(repo, target.uri).map(r => r.value.$type)).toEqual(['org.hypercerts.context.evaluation'])
+    expect(recordsAbout(repo, target.uri, LIKE)).toHaveLength(1)
   })
 })

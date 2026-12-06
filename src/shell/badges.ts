@@ -6,7 +6,6 @@
  */
 import {useMemo} from 'react'
 
-import {useWaitingCount} from '#/hypercert/Responses'
 import {type Place} from '#/lib/nav'
 import {unseen} from '#/lib/notifications'
 import {useChats} from '#/state/spaces'
@@ -15,9 +14,8 @@ import {useStore} from '#/state/store'
 export function useNavBadges(): Partial<Record<Place, number>> {
   const store = useStore()
   const chats = useChats()
-  const waiting = useWaitingCount()
   const fresh = useMemo(() => unseen(store.inbound(), store.seenAt).length, [store])
-  return {home: waiting, chat: chats.unreadConversations, notifications: fresh}
+  return {home: store.waiting().length, chat: chats.unreadConversations, notifications: fresh}
 }
 
 /** A nav item's name with its count in words: "Home, 3 waiting for your answer". */
