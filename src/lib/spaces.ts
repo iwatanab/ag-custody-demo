@@ -116,9 +116,6 @@ export function newConversation(authority: string, members: string[], now = new 
   }
 }
 
-/** A conversation's route: /messages/{authority}/{key}. */
-export const conversationHref = (space: SpaceInfo) => `/messages/${space.authority}/${space.key}`
-
 export type Run = {author: string; day: string; messages: SpaceRecord[]}
 
 /**

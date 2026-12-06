@@ -12,6 +12,7 @@ import {View} from 'react-native'
 
 import {atoms as a, useBreakpoints, useLayoutBreakpoints, useTheme, web} from '#/alf'
 import {IS_WEB} from '#/env'
+import {routes} from '#/lib/routes'
 import {BottomBar} from '#/shell/BottomBar'
 import {ComposeButton} from '#/shell/ComposeButton'
 import {Drawer} from '#/shell/Drawer'
@@ -32,9 +33,9 @@ function useShortcuts() {
       if (e.metaKey || e.ctrlKey || e.altKey || (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable))) return
       if (e.key === '/') {
         e.preventDefault()
-        router.push('/search' as never)
+        router.push(routes.search())
       } else if (e.key === 'n') {
-        router.push('/new' as never)
+        router.push(routes.compose())
       }
     }
     window.addEventListener('keydown', onKey)

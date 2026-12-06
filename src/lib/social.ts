@@ -4,7 +4,7 @@
  * write and one to take back (docs/PRINCIPLES.md, 11).
  */
 import {type AtRecord, parseAtUri} from '#/lib/at'
-import {type Store} from '#/state/store'
+import {type Backlink} from '#/lib/repo'
 
 export const LIKE = 'app.certified.feed.like'
 export const REPOST = 'app.certified.feed.repost'
@@ -12,10 +12,13 @@ export const FOLLOW = 'app.certified.graph.follow'
 export const ENTITY_FOLLOW = 'app.certified.graph.entityFollow'
 export const POINTERS = new Set([LIKE, REPOST, FOLLOW, ENTITY_FOLLOW])
 
-type Reader = Pick<Store, 'backlinks' | 'viewer'>
+/** What the pointer functions read: who is signed in, and what references a target. */
+export type PointerReader = {viewer: string; backlinks: (target: string) => Backlink[]}
+/** What `togglePointer` writes with: the signed-in account's repo. */
+export type PointerWriter = PointerReader & {createRecord: (collection: string, value: Record<string, unknown>) => AtRecord; deleteRecord: (uri: string) => void}
 
 /** Distinct records of a type (or of any type but the pointers) that reference a target. */
-export function recordsAbout(store: Reader, target: string, collection?: string): AtRecord[] {
+export function recordsAbout(store: PointerReader, target: string, collection?: string): AtRecord[] {
   const seen = new Map<string, AtRecord>()
   for (const b of store.backlinks(target)) {
     const type = b.record.value.$type
@@ -26,7 +29,7 @@ export function recordsAbout(store: Reader, target: string, collection?: string)
 }
 
 /** The signed-in account's own pointer of a type at a target, if it wrote one. */
-export function mineAbout(store: Reader, collection: string, target: string): AtRecord | undefined {
+export function mineAbout(store: PointerReader, collection: string, target: string): AtRecord | undefined {
   return recordsAbout(store, target, collection).find(r => parseAtUri(r.uri).repo === store.viewer)
 }
 
@@ -40,7 +43,7 @@ export function pointerValue(collection: string, target: AtRecord | string): Rec
 }
 
 /** Writes the pointer, or deletes it if the account already wrote one. Returns whether it now exists. */
-export function togglePointer(store: Store, collection: string, target: AtRecord | string): boolean {
+export function togglePointer(store: PointerWriter, collection: string, target: AtRecord | string): boolean {
   const key = typeof target === 'string' ? target : target.uri
   const mine = mineAbout(store, collection, key)
   if (mine) {
@@ -52,7 +55,7 @@ export function togglePointer(store: Store, collection: string, target: AtRecord
 }
 
 /** Accounts the signed-in account follows. */
-export function following(store: Pick<Store, 'repo' | 'viewer'>): Set<string> {
+export function following(store: {viewer: string; repo: (did: string) => AtRecord[]}): Set<string> {
   return new Set(
     store
       .repo(store.viewer)

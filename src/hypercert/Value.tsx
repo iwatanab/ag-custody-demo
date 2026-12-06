@@ -15,8 +15,9 @@ import {Text} from '#/components/Typography'
 import {Pill} from '#/hypercert/Pills'
 import {AccountChip, RecordChip} from '#/hypercert/RecordChip'
 import {absoluteRef, propertyName, type LexProp, lexiconDoc, resolveRef, STRONG_REF} from '#/lexicon'
-import {isAtUri, isDid, isStrongRef, lexiconHref} from '#/lib/at'
+import {isAtUri, isDid, isStrongRef} from '#/lib/at'
 import {formatDate, formatNumber} from '#/lib/format'
+import {routes} from '#/lib/routes'
 
 export function Value({prop, value, base}: {prop: LexProp; value: unknown; base: string}): ReactNode {
   if (value === undefined || value === null) return null
@@ -59,7 +60,7 @@ function StringValue({prop, value}: {prop: LexProp; value: string}) {
     case 'tid':
       return <Text mono selectable style={[a.text_sm]}>{value}</Text>
     case 'nsid':
-      return <InlineLink to={lexiconHref(value)} mono style={[a.text_sm]}>{value}</InlineLink>
+      return <InlineLink to={routes.lexicon(value)} mono style={[a.text_sm]}>{value}</InlineLink>
   }
   if (prop.knownValues?.length || prop.enum?.length) {
     const known = (prop.knownValues ?? prop.enum ?? []).includes(value)
@@ -79,16 +80,21 @@ function StringValue({prop, value}: {prop: LexProp; value: string}) {
   )
 }
 
+/**
+ * A web address, as a link that opens in a new tab: shown whole, wrapping
+ * where it must, so a file's name is never cut off. Inside another link it
+ * keeps to one line and is plain text, since the outer link goes somewhere.
+ */
 export function ExternalUri({uri}: {uri: string}) {
   const t = useTheme()
   const inside = useInsideLink()
   return (
-    <View style={[a.flex_row, a.align_center, a.gap_xs, {maxWidth: '100%'}]}>
-      <ExternalLink size="xs" style={t.atoms.text_contrast_medium} />
+    <View style={[a.flex_row, a.align_start, a.gap_xs, {maxWidth: '100%'}]}>
+      <ExternalLink size="xs" style={[t.atoms.text_contrast_medium, {marginTop: 6}]} />
       <Text
         selectable
-        numberOfLines={1}
-        style={[a.text_sm, {color: inside ? (t.atoms.text_contrast_medium.color as string) : tones(t).link, lineHeight: 24}, a.flex_shrink]}
+        numberOfLines={inside ? 1 : undefined}
+        style={[a.text_sm, {color: inside ? (t.atoms.text_contrast_medium.color as string) : tones(t).link}, a.leading_target, a.flex_shrink, web({overflowWrap: 'anywhere'})]}
         {...(inside ? {} : (web({href: uri, hrefAttrs: {target: '_blank', rel: 'noopener noreferrer'}}) ?? {}))}>
         {uri.replace(/^https?:\/\//, '')}
       </Text>
@@ -145,8 +151,9 @@ function ArrayValue({items, value, base}: {items?: LexProp; value: unknown[]; ba
 function ObjectValue({def, value, base}: {def: LexProp; value: Record<string, unknown>; base: string}) {
   const t = useTheme()
   const keys = Object.keys(def.properties ?? {}).filter(k => value?.[k] !== undefined)
-  // `uri` objects read best as the link itself.
-  if (keys.length === 1 && keys[0] === 'uri' && typeof value.uri === 'string') return <ExternalUri uri={value.uri} />
+  // An object that holds only a URI reads best as the URI itself, drawn by its
+  // format: an AT-URI (a `recordSubject`, say) as the record it names.
+  if (keys.length === 1 && keys[0] === 'uri' && typeof value.uri === 'string') return <Value prop={def.properties!.uri} value={value.uri} base={base} />
   if (keys.length === 1 && def.properties?.[keys[0]]?.type === 'blob') return <BlobValue value={value[keys[0]]} />
   if (keys.length === 1 && def.properties?.[keys[0]]?.type === 'string' && !def.properties[keys[0]].format) {
     return <Value prop={def.properties[keys[0]]} value={value[keys[0]]} base={base} />

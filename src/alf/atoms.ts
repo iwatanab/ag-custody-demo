@@ -45,6 +45,9 @@ export const atoms = {
     borderWidth: 0,
   }),
 
+  /** A line of text that is a target on its own, such as a lone link: 24px tall, the WCAG 2.5.8 minimum. */
+  leading_target: {lineHeight: 24},
+
   /** Offsets fixed elements by half the scrollbar width, as Bluesky does. */
   scrollbar_offset: web({
     transform: [{translateX: 'calc(-1 * var(--removed-body-scroll-bar-size, 0px) / 2)'}],

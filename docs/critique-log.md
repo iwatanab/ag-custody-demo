@@ -3,6 +3,51 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 8: every device, and a structure that explains itself (December 2026)
+
+A tab bar drawn beside Notifications' column on wide screens and a clipped
+"New chat" button were reported. Neither was caught, because no check
+looked for either, so two checks were added first (`column` and `clipped`),
+with a fifth width, 1920 px; then every route was swept at five widths and
+three themes, every write done at four widths, and the code compared with
+Bluesky's ALF and its own layers. What was found in the code is in the
+second table; docs/ARCHITECTURE.md now says how the code is built, and
+tests/architecture.test.ts and tests/routes.test.ts hold it.
+
+Automated: 870 screens at five widths and three themes. The first light
+sweep found 24 screens failing (the first five rows below). The first full
+sweep after the fixes flagged the nav counts on 171 tablet screens: a count
+placed over its icon's edge on purpose, which the check now tells from
+content, while the counts moved clear of their labels. The final sweep: 870
+screens, 0 failures in every check. Smoke: 97 steps over four widths (22 at
+a phone, 25 at each wider one), no page or console errors. Tasks: 22 of 22
+within budget. Unit tests: 199, among them the architecture and every
+route. iOS and Android bundles compile.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Notifications, 820 px and wider | The tabs (All, Needs your answer) sat outside the centre column, at the window's left edge. | 7 | must fix | Inside `Layout.Content` with the rest of the screen. The new `column` check fails on anything of a screen outside its column. |
+| Chat, 820 px and wider | "New chat" was squeezed into the header's one-icon slot and cut off. | 7 | must fix | `Layout.Header.Action`, a header place as wide as a button with words. The new `clipped` check fails on any control that cuts off what it shows. |
+| New record, 820 px and wider | "Review" in the header was cut off the same way. | 7 | must fix | The same. |
+| Entity follow, every width | The record followed showed as its raw AT-URI behind a web-link icon, cut off on phones. | 1 | must fix | An object that holds only a URI is drawn by the URI's format: an AT-URI as the record it names. |
+| Attachment and rights records, phones | A file's web address was cut off at its end, hiding the file's name. | 7 | should fix | A web address shown as a value wraps whole; inside another link it keeps to one line. |
+| Lists and record pages, 360 px | A long name left a bare "@" where its handle was cut, and a gap before the date. | 7 | should fix | Name and handle are one run of text that shortens from its end, as in Bluesky's post meta, drawn by one component (`NameAndHandle`) everywhere. |
+| Explore, 1440 px and wider | The right rail's first heading touched the top of the window: its padding belonged to the search box the search screen hides. | 7 | should fix | The rail carries the padding. |
+| Attachment and measurement pages | The body under the title repeated it. | 5 | should fix | A body under its record's title leaves out the property the title is made from. |
+| Chat, record chips, contributors, work scope | Times, statuses and labels at 9.4 px. | 8 | should fix | 11.3 px (`text_xs`), as Bluesky sets the times in its conversations; 9.4 px is kept for chart ticks and protocol strings. |
+| Navigation | Three counts drawn three ways; on the desktop nav a two-digit count ran into its label. | 6 | should fix | One `CountBadge`, placed as Bluesky places its counts: over the icon and clear of the label, ringed on the phone's tabs. |
+
+| Code | Finding | Severity | Fix |
+| --- | --- | --- | --- |
+| Layers | Components imported the shell and the demo data; the store imported a component; a view of records imported a screen; three screens imported other screens. | must fix | Each module moved to the layer it belongs to (the shell's state and blob files to `src/state`, the collection row to `src/hypercert`, the scope line to Explore's chrome); a profile record redirects to its account instead of rendering another screen. `tests/architecture.test.ts` holds the layers. |
+| Routes | Paths were written out by hand in every layer from the shell to the views, the same route's query built several ways. | must fix | `src/lib/routes.ts` builds every route; `tests/routes.test.ts` checks each builder against `src/app` and each route file against a builder. |
+| One source | The store and the tests each computed what refers to an account, in two copies; four places computed what waits for an answer on every render. | should fix | `inboundTo` and `waitingFor` in `src/lib/answers.ts`, computed once in the store as `inbound()` and `waiting()`; the tests check the same function the app runs. |
+| Pure functions | Record names, titles and pointer records lived among the views; a browser download lived among the pure functions. | should fix | `summary`, `title` and `social` in `src/lib` with reader types; the download with device storage. |
+| Colours and type | Raw colours in five files outside `src/alf`, raw line heights in four. | should fix | `FIXED`, `scrims` and `keyColors` in `src/alf/tones.ts`; `leading_target` for a lone link's 24 px line. |
+| Dead code | Nine unused exports (a whole list screen among them), six unused icons, and unused variables, props and imports. | should fix | Removed; `noUnusedLocals` and `noUnusedParameters` make it a type error. |
+| Headers | Thirteen files did not say what they hold. | should fix | Every file opens with what it holds; the architecture test requires it. |
+| Duplicates | Two filter chips and an Explore chip drawn by hand beside `FilterChip`. | note | `FilterChip` everywhere a filter is chosen. |
+
 ## Round 7: notifications and chat (December 2026)
 
 A Notifications tab joined Home's inbox, and chat arrived, built on atproto

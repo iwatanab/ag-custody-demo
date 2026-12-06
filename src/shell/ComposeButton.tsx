@@ -9,7 +9,8 @@ import {usePathname, useRouter} from 'expo-router'
 import {atoms as a, useTheme, web} from '#/alf'
 import {tones} from '#/alf/tones'
 import {Plus} from '#/components/icons'
-import {useShellLayout} from '#/shell/context'
+import {routes} from '#/lib/routes'
+import {useShellLayout} from '#/state/shell'
 
 const HIDDEN = [/^\/new/, /\/edit$/, /^\/locations/, /^\/settings/, /^\/messages/]
 
@@ -24,7 +25,7 @@ export function ComposeButton() {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="New record"
-        onPress={() => router.push('/new' as never)}
+        onPress={() => router.push(routes.compose())}
         style={({pressed, hovered}: any) => [
           a.rounded_full,
           a.align_center,

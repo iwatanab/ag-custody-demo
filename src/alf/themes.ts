@@ -1,3 +1,9 @@
+/**
+ * Bluesky's three themes, light, dim and dark, built by `@bsky.app/alf` from
+ * its published default palettes. Light is the default (src/lib/appearance.ts).
+ * Every colour in the app comes from these palettes, through `t.atoms`,
+ * `t.palette` or `tones(t)` (src/alf/tones.ts).
+ */
 import {createThemes, DEFAULT_PALETTE, DEFAULT_SUBDUED_PALETTE} from '@bsky.app/alf'
 
 /** Bluesky's three themes, built from the published default palettes. */

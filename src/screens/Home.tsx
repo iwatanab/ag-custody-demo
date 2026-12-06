@@ -23,6 +23,7 @@ import {H2, Text} from '#/components/Typography'
 import {NeedsYou} from '#/hypercert/Answers'
 import {WorkList} from '#/hypercert/WorkCard'
 import {workOf} from '#/lib/involvement'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 /** Bluesky's "What's up?" box on wider screens: the way to write, where reading starts. */
@@ -32,7 +33,7 @@ function ComposePrompt() {
   const gutters = useGutters([0, 'base'])
   return (
     <Link
-      to="/new"
+      to={routes.compose()}
       label="New record"
       style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, a.border_b, t.atoms.border_contrast_low]}
       hoverStyle={t.atoms.bg_contrast_25}>
@@ -86,11 +87,11 @@ export function HomeScreen() {
                 Work comes here when you record it, contribute to it, write about it, gather it, fund it or follow it.
               </Text>
               <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
-                <Button label="New record" size="small" color="primary" onPress={() => router.push('/new' as never)}>
+                <Button label="New record" size="small" color="primary" onPress={() => router.push(routes.compose())}>
                   <ButtonIcon icon={Plus} />
                   <ButtonText>New record</ButtonText>
                 </Button>
-                <Button label="Explore the network" size="small" color="secondary" onPress={() => router.push('/search' as never)}>
+                <Button label="Explore the network" size="small" color="secondary" onPress={() => router.push(routes.search())}>
                   <ButtonIcon icon={Search} />
                   <ButtonText>Explore</ButtonText>
                 </Button>
@@ -100,7 +101,7 @@ export function HomeScreen() {
         />
         {work.length > 0 ? (
           <Link
-            to={`/timeline?of=${encodeURIComponent(store.viewer)}`}
+            to={routes.byDate({of: store.viewer})}
             label="Everything about your records, by date"
             style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_sm, a.border_t, t.atoms.border_contrast_low]}
             hoverStyle={t.atoms.bg_contrast_25}>

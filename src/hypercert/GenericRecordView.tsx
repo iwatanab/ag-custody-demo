@@ -9,19 +9,20 @@ import {atoms as a} from '#/alf'
 import {typeIcon} from '#/components/icons'
 import {MapPreview} from '#/components/Map'
 import {BacklinkSections} from '#/hypercert/Backlinks'
-import {SeriesChart} from '#/hypercert/MeasurementSeries'
-import {locationsIn, measurementsIn, metricGroups} from '#/lib/scope'
-import {RecordBody} from '#/hypercert/bodies'
 import {BoardPreview} from '#/hypercert/BoardView'
-import {Properties, hasProperties} from '#/hypercert/Properties'
-import {locationShapes} from '#/hypercert/Geometry'
+import {RecordBody} from '#/hypercert/bodies'
 import {Hero} from '#/hypercert/Hero'
+import {SeriesChart} from '#/hypercert/MeasurementSeries'
+import {Properties, hasProperties} from '#/hypercert/Properties'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
-import {imageProperty} from '#/hypercert/summary'
-import {recordTitle} from '#/hypercert/title'
 import {recordType, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
+import {locationShapes} from '#/lib/geometry'
+import {routes} from '#/lib/routes'
+import {locationsIn, measurementsIn, metricGroups} from '#/lib/scope'
+import {imageProperty} from '#/lib/summary'
+import {recordTitle} from '#/lib/title'
 import {useStore} from '#/state/store'
 
 /** Types whose body says more than their headline, and so stands in for it. */
@@ -50,8 +51,8 @@ export function GenericRecordView({record}: {record: AtRecord}) {
   return (
     <View>
       <Hero record={record} title={title} icon={typeIcon(collection)} image={collection === 'org.hyperboards.board' ? undefined : imageProperty(v)}>
-        {WITH_BODY.has(collection) ? <RecordBody record={record} /> : null}
-        {shapes.length ? <MapPreview shapes={shapes} height={220} to={`/locations?of=${encodeURIComponent(record.uri)}`} /> : null}
+        {WITH_BODY.has(collection) ? <RecordBody record={record} titled /> : null}
+        {shapes.length ? <MapPreview shapes={shapes} height={220} to={routes.map({of: record.uri})} /> : null}
         {collection === 'org.hyperboards.board' ? <BoardPreview board={v} /> : null}
       </Hero>
       {siblings && siblings.records.length > 1 && subject ? (
@@ -59,7 +60,7 @@ export function GenericRecordView({record}: {record: AtRecord}) {
           <SeriesChart
             series={{metric: siblings.metric, unit: siblings.unit, points: siblings.records}}
             highlight={record.uri}
-            to={`/measurements?metric=${encodeURIComponent(siblings.metric)}&unit=${encodeURIComponent(siblings.unit)}&of=${encodeURIComponent(subject)}`}
+            to={routes.measurements({of: subject, metric: siblings})}
           />
         </Section>
       ) : null}

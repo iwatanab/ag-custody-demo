@@ -77,7 +77,16 @@ subject; the app must never take it on.
   Do not copy Bluesky's icons, logos or images: see `NOTICE.md`. The app's
   mark is its own (`src/components/Logo.tsx`, `scripts/icons.py`).
 - Text and solid fills use `tones(t)` (`src/alf/tones.ts`) where contrast
-  matters, so they pass WCAG AA in light, dim and dark.
+  matters, so they pass WCAG AA in light, dim and dark. Every colour is
+  chosen in `src/alf`, and type is set only with ALF atoms.
+- The source is in layers, and each imports only the layers below it
+  (`docs/ARCHITECTURE.md`, held by `tests/architecture.test.ts`): `lib` is
+  pure and tested, components read no records, no screen imports another,
+  and each route file only renders its screen. Every file opens with a
+  comment saying what it holds.
+- Every route is built by `src/lib/routes.ts` (`routes.record(uri)`,
+  `routes.map({of})`…); never write a path out. `tests/routes.test.ts`
+  checks the builders against `src/app`.
 - Views aggregate by scope (`src/lib/scope.ts`): the same map and charts take
   a record, a collection or an account. Do not build a view for one record
   type's use; add to the scope functions instead.
@@ -93,44 +102,58 @@ subject; the app must never take it on.
 - Use the shared interaction layer: `useToast` for what a write did (with
   Undo through `store.checkpoint()`/`store.revert()`), `MenuButton` for
   secondary actions, `ActionBar` under records, `FollowButton` for accounts.
-  Pointer records (like, repost, follow) go through `src/hypercert/social.ts`.
+  Pointer records (like, repost, follow) go through `src/lib/social.ts`.
+  What refers to the account and what waits for its answer are read from
+  `store.inbound()` and `store.waiting()`, computed once in the store.
 - Work on a feature branch and open a pull request. Do not push to `main`.
 
 ## Commands
 
-- `npm run check` types, `npm test` unit tests, `npm run vocab` the
-  vocabulary policy alone.
+- `npm run check` types (unused code is an error), `npm test` unit tests,
+  `npm run vocab` the vocabulary policy alone, `npm run structure` the
+  architecture and route tests alone.
 - `npm run web` starts the dev server; `npm run build:web` exports to `dist/`.
 - `node scripts/serve.mjs 8081` serves `dist/` with deep links.
 - `python3 scripts/critique.py` photographs every route at phone and desktop
   in light and dark and runs the automated checks (`--all-widths
-  --all-themes` before a pull request).
+  --all-themes`, five widths up to 1920 and three themes, before a pull
+  request).
 - `python3 scripts/tasks.py` walks the task list at phone width and counts
   presses against each task's budget.
 - `python3 scripts/smoke.py` does every kind of write and its undo in a
-  browser at phone and desktop width, and fails on any page error. Run it
-  before merging.
+  browser at phone, tablet, desktop and wide widths, and fails on any page
+  error. Run it before merging.
 - `python3 scripts/icons.py` redraws the app icons from the mark.
 
 ## Where things go
+
+`docs/ARCHITECTURE.md` has the layers, what each holds, and recipes for the
+common changes.
 
 - `demo/`: the demo data's subject matter, and nothing else: `data.mjs`
   (records, and conversations in spaces), `images.py`, and `expected.mjs`
   (what each demo account finds).
 - `lexicons/`: the app's own lexicons (the chat space type and message),
   bundled with the Hypercerts lexicons by `npm run demo:build`.
-- `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF), `tones`.
-- `src/components`: Bluesky-style primitives (Layout, Button, Text, Input…).
-- `src/shell`: left nav, right rail, bottom bar, drawer.
+- `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF), `tones`
+  (every colour).
+- `src/components`: Bluesky-style primitives (Layout, Button, Text, Input,
+  Link, Menu, Toast, Map, FilterChip, CountBadge…). They read no records.
+- `src/shell`: left nav, right rail, bottom bar, drawer, nav counts, and
+  Explore's views strip and scope line.
 - `src/hypercert`: views of records, driven by the lexicons; `editor/` writes
   any record type from its schema.
-- `src/screens` and `src/app`: screens and their routes. Record routes mirror
-  AT-URIs: `/at/{did}/{collection}/{rkey}`, with `?cid=` for a version and
-  `/edit` to update one.
-- `src/state`: the session, the store (demo records plus the account's writes),
-  the account's conversations (`spaces.tsx`) and device storage.
-- `src/lib`: pure functions with tests (repo index and undo, relations, what
-  asks for an answer and the inbox's groups, involvement in work,
-  notification groups, spaces and conversations, editor helpers and memory,
-  formatting, series, treemap, search, navigation, scopes, maps, image
-  thumbnails).
+- `src/screens` and `src/app`: one screen per route, and the routes, one
+  line each. Record routes mirror AT-URIs: `/at/{did}/{collection}/{rkey}`,
+  with `?cid=` for a version and `/edit` to update one; all are built by
+  `src/lib/routes.ts`.
+- `src/state`: the session, the store (demo records plus the account's
+  writes, with what refers to the account and what waits for its answer),
+  the account's conversations (`spaces.tsx`), the shell's state, blob files
+  and device storage (including saved files).
+- `src/lib`: pure functions, each module tested (repo index and undo,
+  relations, what refers to an account and what waits for its answer,
+  involvement in work, notification groups, spaces and conversations,
+  pointer records, record names and titles, routes and navigation places,
+  editor helpers and memory, formatting, series, treemap, search, scopes,
+  location shapes, maps and imagery, image thumbnails).

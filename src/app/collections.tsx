@@ -1,3 +1,3 @@
-import {CollectionsScreen} from '#/screens/Lists'
+import {CollectionsScreen} from '#/screens/Collections'
 
 export default CollectionsScreen

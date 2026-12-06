@@ -1,3 +1,8 @@
+/**
+ * Breakpoints on iOS and Android: the same thresholds as web
+ * (src/alf/breakpoints.shared.ts), from the app window. The native shell has
+ * no right rail, so the layout never offsets for one.
+ */
 import {useWindowDimensions} from 'react-native'
 
 import {getBreakpoints, getLayoutBreakpoints} from '#/alf/breakpoints.shared'

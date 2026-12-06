@@ -12,11 +12,11 @@ import {Text} from '#/components/Typography'
 import {PeriodText} from '#/hypercert/Period'
 import {Pill} from '#/hypercert/Pills'
 import {AccountChip, RecordChip} from '#/hypercert/RecordChip'
-import {headline, subline} from '#/hypercert/summary'
 import {ExternalUri} from '#/hypercert/Value'
 import {propertyName} from '#/lexicon'
 import {type AtRecord, isStrongRef} from '#/lib/at'
 import {formatDate, formatNumber} from '#/lib/format'
+import {headline, subline} from '#/lib/summary'
 import {useStore} from '#/state/store'
 
 type V = Record<string, any>
@@ -74,7 +74,12 @@ function Muted({children}: {children: ReactNode}) {
   return <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>{children}</Text>
 }
 
-export function RecordBody({record}: {record: AtRecord}) {
+/**
+ * A record's body. `titled` says the record's title is already shown just
+ * above it (on the record's own page), so the body leaves out the property
+ * that title is made from rather than repeat it.
+ */
+export function RecordBody({record, titled = false}: {record: AtRecord; titled?: boolean}) {
   const t = useTheme()
   const store = useStore()
   const v = record.value as V
@@ -82,7 +87,7 @@ export function RecordBody({record}: {record: AtRecord}) {
     case 'org.hypercerts.context.measurement':
       return (
         <View style={[a.gap_sm]}>
-          <Figure value={String(v.value)} unit={v.unit} label={v.metric} />
+          <Figure value={String(v.value)} unit={v.unit} label={titled ? undefined : v.metric} />
           <PeriodText startDate={v.startDate} endDate={v.endDate} />
           {v.comment ? <Muted>{v.comment}</Muted> : null}
           {v.methodType ? (
@@ -115,7 +120,7 @@ export function RecordBody({record}: {record: AtRecord}) {
             {v.contentType ? <Pill label={v.contentType} tone="primary" /> : null}
             {v.capturedAt ? <Muted>{`${propertyName('capturedAt')} ${formatDate(v.capturedAt)}`}</Muted> : null}
           </View>
-          <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>{v.title}</Text>
+          {titled ? null : <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>{v.title}</Text>}
           {v.shortDescription ? <Muted>{v.shortDescription}</Muted> : null}
           {(v.content ?? []).map((c: V, i: number) =>
             typeof c.uri === 'string' ? <ExternalUri key={i} uri={c.uri} /> : null,

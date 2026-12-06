@@ -21,7 +21,8 @@ import {Banner} from '#/hypercert/Hero'
 import {PeriodBar, PeriodText, type Span} from '#/hypercert/Period'
 import {ScopeLine} from '#/hypercert/WorkScope'
 import {typeName} from '#/lexicon'
-import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
+import {type AtRecord, isStrongRef, parseAtUri} from '#/lib/at'
+import {routes} from '#/lib/routes'
 import {type Backlink, useStore} from '#/state/store'
 
 /** The record types whose counts a claim shows, in documentation order. */
@@ -79,7 +80,7 @@ export function ActivityClaimItem({record, span, first, footer}: {record: AtReco
   const contributors = (v.contributors ?? []) as unknown[]
   return (
     <Link
-      to={recordHref(record.uri)}
+      to={routes.record(record.uri)}
       label={`${typeName(v.$type)} by ${store.displayName(repo)}: ${v.title}`}
       style={[gutters, a.py_md, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>

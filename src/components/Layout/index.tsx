@@ -10,7 +10,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {atoms as a, useBreakpoints, useLayoutBreakpoints, useTheme, web} from '#/alf'
 import {CENTER_COLUMN_OFFSET, CENTER_COLUMN_WIDTH} from '#/components/Layout/const'
 import {IS_WEB} from '#/env'
-import {useShellLayout} from '#/shell/context'
+import {useShellLayout} from '#/state/shell'
 
 export * from '#/components/Layout/const'
 export * as Header from '#/components/Layout/Header'
@@ -24,7 +24,8 @@ export const Screen = memo(function Screen({style, noInsetTop, ...props}: ViewPr
   return (
     <>
       {IS_WEB ? <WebCenterBorders /> : gtMobile ? <NativeCenterBorders /> : null}
-      <View style={[a.flex_1, {paddingTop: noInsetTop ? 0 : top}, style]} {...props} />
+      {/* `data-screen` and `data-column` let scripts/critique.py check that a screen keeps to its column. */}
+      <View style={[a.flex_1, {paddingTop: noInsetTop ? 0 : top}, style]} {...props} {...(web({dataSet: {screen: 'true'}}) ?? {})} />
     </>
   )
 })
@@ -83,7 +84,8 @@ export const Center = memo(function Center({children, style, ...props}: ViewProp
         !isWithinOffsetView && {transform: [{translateX: centerColumnOffset ? CENTER_COLUMN_OFFSET : 0}]},
         style,
       ]}
-      {...props}>
+      {...props}
+      {...(web({dataSet: {column: 'center'}}) ?? {})}>
       <OffsetContext.Provider value={ctx}>{children}</OffsetContext.Provider>
     </View>
   )

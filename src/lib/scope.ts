@@ -4,7 +4,7 @@
  * the locations, measurements and funding receipts that belong to a scope,
  * so the same map and charts work at every level. Pure, with tests.
  */
-import {type AtRecord, isDid, parseAtUri} from '#/lib/at'
+import {type AtRecord, isDid} from '#/lib/at'
 import {isRatio} from '#/lib/series'
 
 export type Reader = {
@@ -114,9 +114,6 @@ export function fundingTotals(receipts: AtRecord[]): {currency: string; amount: 
   }
   return [...by.values()].sort((x, y) => y.amount - x.amount)
 }
-
-/** A short name for a scope's kind of target. */
-export const scopeRepo = (target: string) => (isDid(target) ? target : parseAtUri(target).repo)
 
 /**
  * Everything that happened in a scope: its records and the records written

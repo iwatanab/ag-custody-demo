@@ -21,8 +21,9 @@ import {Link} from '#/components/Link'
 import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {propertyName, typeName} from '#/lexicon'
-import {type Ask, answerFor, askFor, AWAITED, waitsFor} from '#/lib/answers'
-import {type AtRecord, recordHref} from '#/lib/at'
+import {type Ask, answerFor, askFor, waitsFor} from '#/lib/answers'
+import {type AtRecord} from '#/lib/at'
+import {routes} from '#/lib/routes'
 import {type Store, useStore} from '#/state/store'
 
 const ACK = 'org.hypercerts.context.acknowledgement'
@@ -44,7 +45,7 @@ export function AnswerPill({answer}: {answer: AtRecord}) {
   const Icon = yes ? CircleCheck : CircleX
   const color = yes ? tones(t).positiveText : tones(t).negativeText
   return (
-    <Link to={recordHref(answer.uri)} label={`${word} by you: ${typeName(answer.value.$type)}`} style={[a.flex_row, a.align_center, a.gap_xs, a.self_start]}>
+    <Link to={routes.record(answer.uri)} label={`${word} by you: ${typeName(answer.value.$type)}`} style={[a.flex_row, a.align_center, a.gap_xs, a.self_start]}>
       {({hovered}) => (
         <>
           <Icon size="sm" style={{color}} />
@@ -141,18 +142,3 @@ export function ResponseControls({record, compact, comment: offerComment = true}
 
 /** Whether a record is one the lexicons expect the viewer to answer. */
 export const awaits = (record: AtRecord, store: Store) => waitsFor(record, store.viewer, store)
-
-/** Records about the viewer's that wait for its answer and have none, newest first. */
-export function unanswered(store: Store) {
-  return store.inbound().filter(n => {
-    if (!AWAITED.has(n.record.value.$type)) return false
-    const ask = askOf(n.record, store)
-    return !!ask && !answerOf(ask, store)
-  })
-}
-
-/** How many records wait for the viewer's answer: the count on the Home tab, wherever the viewer is. */
-export function useWaitingCount() {
-  const store = useStore()
-  return unanswered(store).length
-}

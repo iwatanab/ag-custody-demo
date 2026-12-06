@@ -2,6 +2,10 @@
  * Ported from Bluesky's `src/components/Layout/Header/index.tsx` (MIT, see
  * NOTICE.md): a sticky 52px header in the center column, with slots for a
  * back or menu button on the left and an action on the right.
+ *
+ * A `Slot` is exactly one icon button wide, so the title stays centred on
+ * iOS: put only an icon button in it. A button with words goes in an
+ * `Action`, which is as wide as it needs to be.
  */
 import {createContext, type ReactNode, useContext, useEffect} from 'react'
 import {View} from 'react-native'
@@ -16,10 +20,11 @@ import {
   CENTER_COLUMN_WIDTH,
   HEADER_SLOT_SIZE,
 } from '#/components/Layout/const'
+import {APP_NAME} from '#/components/Logo'
 import {Text} from '#/components/Typography'
 import {IS_IOS, IS_WEB} from '#/env'
-import {useSetDrawerOpen} from '#/shell/context'
-import {APP_NAME} from '#/components/Logo'
+import {routes} from '#/lib/routes'
+import {useSetDrawerOpen} from '#/state/shell'
 
 const HITSLOP = {top: 30, bottom: 10, left: 30, right: 30}
 
@@ -44,7 +49,8 @@ export function Outer({children, noBottomBorder}: {children: ReactNode; noBottom
         t.atoms.border_contrast_low,
         gtMobile && [a.mx_auto, {maxWidth: CENTER_COLUMN_WIDTH}],
         web({transform: [{translateX: centerColumnOffset ? CENTER_COLUMN_OFFSET : 0}]}),
-      ]}>
+      ]}
+      {...(web({dataSet: {column: 'center'}}) ?? {})}>
       {children}
     </View>
   )
@@ -60,8 +66,14 @@ export function Content({children, align = 'platform'}: {children?: ReactNode; a
   )
 }
 
+/** Room for one icon button (or none), so both sides of the title stay the same width. */
 export function Slot({children}: {children?: ReactNode}) {
   return <View style={[a.z_50, {width: HEADER_SLOT_SIZE}]}>{children}</View>
+}
+
+/** A header action with words in it, such as "New chat" or "Review": as wide as its button. */
+export function Action({children}: {children?: ReactNode}) {
+  return <View style={[a.z_50, a.flex_shrink_0, a.align_end, {minWidth: HEADER_SLOT_SIZE}]}>{children}</View>
 }
 
 export function BackButton() {
@@ -75,7 +87,7 @@ export function BackButton() {
         color="secondary"
         shape="round"
         hitSlop={HITSLOP}
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        onPress={() => (router.canGoBack() ? router.back() : router.replace(routes.home()))}
         style={[{marginLeft: -BUTTON_VISUAL_ALIGNMENT_OFFSET}, a.bg_transparent]}>
         <ButtonIcon icon={ArrowLeft} size="lg" />
       </Button>

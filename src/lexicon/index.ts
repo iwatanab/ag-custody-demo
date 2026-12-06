@@ -81,13 +81,6 @@ export function absoluteRef(ref: string, base: string) {
   return ref.endsWith('#main') ? ref.slice(0, -5) : ref
 }
 
-/** The description of a definition: `#name` in `nsid`, or the record type. */
-export function defDescription(id: string) {
-  const [nsid, name = 'main'] = id.split('#')
-  const def = byId.get(nsid)?.defs[name]
-  return def?.description ?? (name === 'main' ? byId.get(nsid)?.description : undefined)
-}
-
 export const STRONG_REF = 'com.atproto.repo.strongRef'
 
 /** A short type label for a property, e.g. "string · datetime" or "array of strongRef". */

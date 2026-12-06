@@ -16,6 +16,7 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {ArrowLeft, Check, ChevronRight, Clock, Close, Globe, typeIcon, Warning} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
+import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {RecordEditor} from '#/hypercert/editor/RecordEditor'
@@ -24,15 +25,15 @@ import {Json} from '#/hypercert/Value'
 import {propertyName, recordType, SECTIONS, typeName} from '#/lexicon'
 import {prune, validateRecord} from '#/lexicon/validate'
 import {standingOf} from '#/lib/answers'
-import {isDid, parseAtUri, recordHref, tid} from '#/lib/at'
+import {isDid, parseAtUri, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
 import {errorPath, finishValue, startValue, typesAbout} from '#/lib/compose'
 import {firstSentence} from '#/lib/format'
+import {routes} from '#/lib/routes'
+import {POINTERS} from '#/lib/social'
 import {recentTypes} from '#/lib/suggest'
-import {POINTERS} from '#/hypercert/social'
-import {useStore} from '#/state/store'
 import {read, readNow, write} from '#/state/storage'
-import {useToast} from '#/components/Toast'
+import {useStore} from '#/state/store'
 
 const literalKey = (nsid: string) => {
   const k = recordType(nsid)?.key ?? 'tid'
@@ -92,8 +93,8 @@ export function NewRecordScreen() {
                 const key = literalKey(nsid)
                 const existing = key ? store.get(`at://${store.viewer}/${nsid}/${key}`) : undefined
                 const href = existing
-                  ? `${recordHref(existing.uri)}/edit`
-                  : `/new/${nsid}${target ? `?about=${encodeURIComponent(target)}` : ''}`
+                  ? routes.edit(existing.uri)
+                  : routes.composeType(nsid, {about: target})
                 return (
                   <Link
                     key={nsid}
@@ -234,12 +235,12 @@ function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initia
   // Who the record will wait on (docs/PRINCIPLES.md, 6): the accounts it is about or names, where the lexicons ask them.
   const asks = useMemo(() => (reviewing && cid ? standingOf({uri, cid, value: {...full, $type: nsid}}, store).map(s => s.did) : []), [reviewing, cid, uri, full, store])
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const close = () => (router.canGoBack() ? router.back() : router.replace(routes.home()))
   const save = () => {
     const {$type: _t, ...v} = full
     const record = editing ? store.putRecord(editing, v) : store.createRecord(nsid, v, rkey)
     clearDraft()
-    router.replace(recordHref(record.uri) as never)
+    router.replace(routes.record(record.uri))
     toast.show(`${typeName(nsid)} ${editing ? 'updated' : 'created'}`)
   }
 
@@ -280,13 +281,15 @@ function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initia
           </Layout.Header.TitleText>
           <Layout.Header.SubtitleText mono>{nsid}</Layout.Header.SubtitleText>
         </Layout.Header.Content>
-        <Layout.Header.Slot>
-          {!reviewing && gtMobile && (
+        {!reviewing && gtMobile ? (
+          <Layout.Header.Action>
             <Button label="Review record" size="small" color="primary" onPress={() => (problem ? setAttempted(true) : review(true))}>
               <ButtonText>Review</ButtonText>
             </Button>
-          )}
-        </Layout.Header.Slot>
+          </Layout.Header.Action>
+        ) : (
+          <Layout.Header.Slot />
+        )}
       </Layout.Header.Outer>
       <Layout.Content key={reviewing ? 'review' : 'edit'}>
         {reviewing ? (

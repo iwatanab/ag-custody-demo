@@ -26,8 +26,9 @@ import {RecordChip} from '#/hypercert/RecordChip'
 import {typeName} from '#/lexicon'
 import {isAtUri, isDid, parseAtUri, type StrongRef} from '#/lib/at'
 import {formatDate, formatRelative} from '#/lib/format'
-import {authorOf, CHAT, conversationHref, lastMessage, type Space, spaceUri} from '#/lib/spaces'
-import {useShellLayout} from '#/shell/context'
+import {routes} from '#/lib/routes'
+import {authorOf, CHAT, lastMessage, type Space, spaceUri} from '#/lib/spaces'
+import {useShellLayout} from '#/state/shell'
 import {useChats} from '#/state/spaces'
 import {useStore} from '#/state/store'
 
@@ -38,7 +39,6 @@ function useShared(param?: string): StrongRef | undefined {
   const record = store.get(param)
   return record ? {uri: record.uri, cid: record.cid} : undefined
 }
-const withShare = (href: string, share?: StrongRef) => (share ? `${href}?share=${encodeURIComponent(share.uri)}` : href)
 
 function Privacy() {
   const t = useTheme()
@@ -66,7 +66,7 @@ function ConversationRow({space, share, first}: {space: Space; share?: StrongRef
   const at = last ? String(last.value.createdAt) : space.createdAt
   return (
     <Link
-      to={withShare(conversationHref(space), share)}
+      to={routes.conversation(space, {share: share?.uri})}
       label={`${title}${unread ? `, ${unread} unread` : ''}${last ? `: ${prefix}${preview(last, store)}` : ''}`}
       style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>
@@ -108,12 +108,20 @@ export function ChatListScreen() {
         <Layout.Header.Content>
           <Layout.Header.TitleText>{shared ? 'Send in a message' : 'Chat'}</Layout.Header.TitleText>
         </Layout.Header.Content>
-        <Layout.Header.Slot>
-          <Button label="New chat" size="small" color="primary" shape={gtMobile ? 'default' : 'round'} onPress={() => router.push(withShare('/messages/new', shared) as never)}>
-            <ButtonIcon icon={Plus} />
-            {gtMobile ? <ButtonText>New chat</ButtonText> : null}
-          </Button>
-        </Layout.Header.Slot>
+        {gtMobile ? (
+          <Layout.Header.Action>
+            <Button label="New chat" size="small" color="primary" onPress={() => router.push(routes.newChat({share: shared?.uri}))}>
+              <ButtonIcon icon={Plus} />
+              <ButtonText>New chat</ButtonText>
+            </Button>
+          </Layout.Header.Action>
+        ) : (
+          <Layout.Header.Slot>
+            <Button label="New chat" size="small" color="primary" shape="round" onPress={() => router.push(routes.newChat({share: shared?.uri}))}>
+              <ButtonIcon icon={Plus} />
+            </Button>
+          </Layout.Header.Slot>
+        )}
       </Layout.Header.Outer>
       <Layout.Content>
         {sharedRecord ? (
@@ -122,7 +130,7 @@ export function ChatListScreen() {
               {`Choose a conversation to share this ${typeName(parseAtUri(sharedRecord.uri).collection).toLowerCase()} in.`}
             </Text>
             <RecordChip value={shared!} />
-            <Link to="/messages" label="Cancel sharing" style={[a.self_start, a.py_xs]}>
+            <Link to={routes.chat()} label="Cancel sharing" style={[a.self_start, a.py_xs]}>
               <Text style={[a.text_sm, a.font_medium, {color: tones(t).link}]}>Cancel</Text>
             </Link>
           </View>
@@ -133,7 +141,7 @@ export function ChatListScreen() {
           <View style={[gutters, a.py_2xl, a.gap_md]}>
             <Text style={[a.text_xl, a.font_bold]}>No conversations yet</Text>
             <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>Start one with any account on the network.</Text>
-            <Button label="New chat" size="small" color="secondary" style={[a.self_start]} onPress={() => router.push('/messages/new' as never)}>
+            <Button label="New chat" size="small" color="secondary" style={[a.self_start]} onPress={() => router.push(routes.newChat())}>
               <ButtonText>New chat</ButtonText>
             </Button>
           </View>
@@ -255,7 +263,7 @@ function NotFound() {
     <View style={[gutters, a.py_2xl, a.gap_sm]}>
       <Text style={[a.text_xl, a.font_bold]}>Conversation not found</Text>
       <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>It does not exist, or you are not one of its members.</Text>
-      <Link to="/messages" label="Your conversations" style={[a.self_start, a.py_xs]}>
+      <Link to={routes.chat()} label="Your conversations" style={[a.self_start, a.py_xs]}>
         <Text style={[a.text_md, a.font_medium, {color: tones(t).link}]}>Your conversations</Text>
       </Link>
     </View>
@@ -312,7 +320,7 @@ export function NewChatScreen() {
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<string[]>([])
   const existing = to.length === 1 ? chats.directWith(to[0]) : undefined
-  if (existing) return <Redirect href={withShare(conversationHref(existing), shared) as never} />
+  if (existing) return <Redirect href={routes.conversation(existing, {share: shared?.uri})} />
 
   if (to.length) {
     const draft = {members: [store.viewer, ...to]}
@@ -334,7 +342,7 @@ export function NewChatScreen() {
             onUnshare={() => router.setParams({share: undefined} as never)}
             onSend={text => {
               const space = chats.start(to, text, shared)
-              router.replace(conversationHref(space) as never)
+              router.replace(routes.conversation(space))
             }}
           />
         }>

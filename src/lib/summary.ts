@@ -67,13 +67,6 @@ export function subline(record: AtRecord): string | undefined {
   }
 }
 
-/** The properties that hold a record's period, if it has one. */
-export function periodOf(v: V): {startDate?: string; endDate?: string} | undefined {
-  if (v.startDate || v.endDate) return {startDate: v.startDate, endDate: v.endDate}
-  if (v.validFrom || v.validUntil) return {startDate: v.validFrom, endDate: v.validUntil}
-  return undefined
-}
-
 /** The property holding a record's main image, for list thumbnails. */
 export function imageProperty(v: V): unknown {
   return v.image ?? v.avatar ?? v.icon ?? v.logo

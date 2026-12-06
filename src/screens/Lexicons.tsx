@@ -16,7 +16,7 @@ import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {propertyName, type LexProp, lexiconDoc, recordType, SECTIONS, typeLabel, typeName} from '#/lexicon'
-import {lexiconHref} from '#/lib/at'
+import {routes} from '#/lib/routes'
 import {useStore} from '#/state/store'
 
 export function LexiconsScreen() {
@@ -49,7 +49,7 @@ export function LexiconsScreen() {
               return (
                 <Link
                   key={nsid}
-                  to={lexiconHref(nsid)}
+                  to={routes.lexicon(nsid)}
                   label={typeName(nsid)}
                   style={[gutters, a.py_md, a.flex_row, a.gap_md]}
                   hoverStyle={t.atoms.bg_contrast_25}>

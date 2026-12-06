@@ -6,6 +6,7 @@
 import {Image, View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
+import {keyColors} from '#/alf/tones'
 import {BlobImage, imageOf} from '#/components/BlobImage'
 import {type Icon} from '#/components/icons'
 import {Text} from '#/components/Typography'
@@ -53,8 +54,7 @@ export function Avatar({
   }
   const h = hue(colorKey)
   const dark = t.scheme === 'dark'
-  const bg = `hsl(${h}, ${dark ? 30 : 55}%, ${dark ? 26 : 90}%)`
-  const fg = `hsl(${h}, ${dark ? 60 : 45}%, ${dark ? 78 : 32}%)`
+  const {background: bg, ink: fg} = keyColors(h, dark)
   return (
     <View
       accessibilityElementsHidden

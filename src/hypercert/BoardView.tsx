@@ -4,7 +4,7 @@
  * the board's own `config` (colours, image shape, aspect ratio) and each
  * contributor's `contributorConfigs` entry taken into account.
  */
-import {RECORD_CONTENT} from '#/alf/tones'
+import {FIXED, RECORD_CONTENT} from '#/alf/tones'
 import {useState} from 'react'
 import {type LayoutChangeEvent, View} from 'react-native'
 
@@ -102,8 +102,8 @@ export function BoardPreview({board}: {board: V}) {
               <Avatar image={r.item.image} size={avatar} shape={cfg.imageShape === 'square' ? 'record' : 'account'} colorKey={r.item.key} name={r.item.name} />
             </View>
             {small > 70 && (
-              <View style={[a.rounded_sm, a.px_xs, {backgroundColor: 'rgba(255,255,255,0.85)'}]}>
-                <Text style={[a.text_xs, a.font_semi_bold, a.text_center, {color: '#000'}]} numberOfLines={2}>
+              <View style={[a.rounded_sm, a.px_xs, {backgroundColor: FIXED.board.plate}]}>
+                <Text style={[a.text_xs, a.font_semi_bold, a.text_center, {color: FIXED.board.ink}]} numberOfLines={2}>
                   {r.item.name}
                 </Text>
               </View>

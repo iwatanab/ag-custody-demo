@@ -14,8 +14,8 @@
     "test": "vitest run",
     "build:web": "expo export -p web",
     "build:native": "expo export -p ios -p android --output-dir dist-native",
-    "shots": "node scripts/screenshots.mjs",
-    "vocab": "vitest run tests/vocabulary.test.ts"
+    "vocab": "vitest run tests/vocabulary.test.ts",
+    "structure": "vitest run tests/architecture.test.ts tests/routes.test.ts"
   },
   "dependencies": {
     "@atproto/lexicon": "0.7.23",

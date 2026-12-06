@@ -5,7 +5,7 @@
  */
 import {Button, ButtonIcon, ButtonText, type ButtonSize} from '#/components/Button'
 import {Following, Plus} from '#/components/icons'
-import {FOLLOW, mineAbout, togglePointer} from '#/hypercert/social'
+import {FOLLOW, mineAbout, togglePointer} from '#/lib/social'
 import {useStore} from '#/state/store'
 
 export function FollowButton({did, size = 'small'}: {did: string; size?: ButtonSize}) {

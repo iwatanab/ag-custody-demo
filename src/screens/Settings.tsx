@@ -6,17 +6,18 @@ import {useState} from 'react'
 import {Pressable, View} from 'react-native'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
+import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {tones} from '#/alf/tones'
 import {Download, SignOut, Trash} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {H2, Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
-import {download} from '#/lib/download'
-import {useShell} from '#/shell/context'
+import {routes} from '#/lib/routes'
+import {useShell} from '#/state/shell'
 import {useChats} from '#/state/spaces'
+import {download} from '#/state/storage'
 import {useSession, useStore} from '#/state/store'
 
 function Segmented<T extends string>({label, options, value, onChange}: {label: string; options: {value: T; label: string}[]; value: T; onChange: (v: T) => void}) {
@@ -186,8 +187,8 @@ export function SettingsScreen() {
             The design system is ported from Bluesky&apos;s open-source app (MIT). Text is set in Inter (SIL Open Font License). Icons are Lucide (ISC).
           </Text>
           <View style={[a.flex_row]}>
-            <Link to="/lexicons" label="Lexicons: every record type and property">
-              {({hovered}) => <Text style={[a.text_md, {color: tones(t).link, lineHeight: 24}, hovered && a.underline]}>Lexicons: every record type and property</Text>}
+            <Link to={routes.lexicons()} label="Lexicons: every record type and property">
+              {({hovered}) => <Text style={[a.text_md, a.leading_target, {color: tones(t).link}, hovered && a.underline]}>Lexicons: every record type and property</Text>}
             </Link>
           </View>
         </View>

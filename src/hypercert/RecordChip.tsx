@@ -10,9 +10,11 @@ import {Avatar} from '#/components/Avatar'
 import {typeIcon, Warning} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
-import {headline, imageProperty} from '#/hypercert/summary'
+import {NameAndHandle} from '#/hypercert/AuthorLine'
 import {typeName} from '#/lexicon'
-import {accountHref, isDid, parseAtUri, recordHref, shorten, type StrongRef} from '#/lib/at'
+import {isDid, parseAtUri, shorten, type StrongRef} from '#/lib/at'
+import {routes} from '#/lib/routes'
+import {headline, imageProperty} from '#/lib/summary'
 import {useStore} from '#/state/store'
 
 export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: string}}) {
@@ -27,7 +29,7 @@ export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: stri
   const gone = !current
   return (
     <Link
-      to={stale || (gone && pinned) ? `${recordHref(value.uri)}?cid=${value.cid}` : recordHref(value.uri)}
+      to={stale || (gone && pinned) ? routes.record(value.uri, value.cid) : routes.record(value.uri)}
       label={`${typeName(collection)}: ${record ? headline(record) : value.uri}`}
       style={[a.flex_row, a.align_center, a.gap_sm, a.rounded_md, a.border, t.atoms.border_contrast_low, a.px_sm, a.py_xs, {alignSelf: 'flex-start', maxWidth: '100%'}]}
       hoverStyle={t.atoms.bg_contrast_25}>
@@ -48,7 +50,7 @@ export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: stri
       {(stale || gone) && (
         <View style={[a.flex_row, a.align_center, a.gap_2xs]}>
           <Warning size="xs" style={t.atoms.text_contrast_medium} />
-          <Text style={[a.text_2xs, t.atoms.text_contrast_medium]}>{gone ? (pinned ? 'Deleted' : 'Not found') : 'Earlier version'}</Text>
+          <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>{gone ? (pinned ? 'Deleted' : 'Not found') : 'Earlier version'}</Text>
         </View>
       )}
     </Link>
@@ -57,20 +59,14 @@ export function RecordChip({value}: {value: StrongRef | {uri: string; cid?: stri
 
 /** An account by DID: avatar, display name and handle, linking to its repo. */
 export function AccountChip({did, size = 20}: {did: string; size?: number}) {
-  const t = useTheme()
   const store = useStore()
   if (!isDid(did)) return <Text mono>{did}</Text>
   return (
-    <Link to={accountHref(did)} label={store.displayName(did)} style={[a.flex_row, a.align_center, a.gap_xs, {alignSelf: 'flex-start', maxWidth: '100%'}]}>
+    <Link to={routes.account(did)} label={store.displayName(did)} style={[a.flex_row, a.align_center, a.gap_xs, {alignSelf: 'flex-start', maxWidth: '100%'}]}>
       {({hovered}) => (
         <>
           <Avatar image={store.profile(did)?.value.avatar} size={size} colorKey={did} name={store.displayName(did)} />
-          <Text style={[a.text_sm, a.font_semi_bold, hovered && a.underline, a.flex_shrink]} numberOfLines={1}>
-            {store.displayName(did)}
-          </Text>
-          <Text style={[a.text_sm, t.atoms.text_contrast_medium, a.flex_shrink]} numberOfLines={1}>
-            @{store.handle(did)}
-          </Text>
+          <NameAndHandle did={did} size="sm" underline={hovered} />
         </>
       )}
     </Link>

@@ -15,25 +15,26 @@ import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonText} from '#/components/Button'
 import {ChevronRight, Clock, Close, Search as SearchIcon, typeIcon} from '#/components/icons'
-import * as Layout from '#/components/Layout'
 import {Input} from '#/components/Input'
+import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
+import {IS_WEB} from '#/env'
 import {ActivityClaimItem} from '#/hypercert/ActivityClaimItem'
 import {FollowButton} from '#/hypercert/FollowButton'
 import {Sparkbars} from '#/hypercert/MeasurementSeries'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {Section} from '#/hypercert/Section'
+import {claimSpan, WorkCard} from '#/hypercert/WorkCard'
 import {TYPE_ORDER, typeName} from '#/lexicon'
-import {accountHref, type AtRecord, parseAtUri} from '#/lib/at'
+import {type AtRecord, parseAtUri} from '#/lib/at'
 import {formatNumber} from '#/lib/format'
+import {networkWork} from '#/lib/involvement'
+import {routes} from '#/lib/routes'
 import {metricGroups} from '#/lib/scope'
 import {matches} from '#/lib/search'
-import {readNow, read, write} from '#/state/storage'
-import {IS_WEB} from '#/env'
-import {claimSpan, WorkCard} from '#/hypercert/WorkCard'
-import {networkWork} from '#/lib/involvement'
 import {ExploreViews} from '#/shell/ExploreViews'
+import {readNow, read, write} from '#/state/storage'
 import {useStore} from '#/state/store'
 
 const RECENT_KEY = 'search.recent'
@@ -63,7 +64,7 @@ function AccountRow({did, first}: {did: string; first?: boolean}) {
   const profile = store.profile(did)?.value
   return (
     <View style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}>
-      <Link to={accountHref(did)} label={store.displayName(did)} style={[a.flex_1, a.flex_row, a.align_center, a.gap_md, {minWidth: 0}]}>
+      <Link to={routes.account(did)} label={store.displayName(did)} style={[a.flex_1, a.flex_row, a.align_center, a.gap_md, {minWidth: 0}]}>
         {({hovered}) => (
           <>
             <Avatar image={profile?.avatar} size={42} colorKey={did} name={store.displayName(did)} />
@@ -166,7 +167,7 @@ function Landing({recent, onPick, onClear}: {recent: string[]; onPick: (q: strin
             {metrics.map((g, i) => (
               <Link
                 key={`${g.metric} ${g.unit}`}
-                to={`/measurements?metric=${encodeURIComponent(g.metric)}&unit=${encodeURIComponent(g.unit)}&of=${encodeURIComponent(parseAtUri(g.records[0].uri).repo)}`}
+                to={routes.measurements({of: parseAtUri(g.records[0].uri).repo, metric: g})}
                 label={`${g.metric}: ${g.records.length} ${typeName('org.hypercerts.context.measurement', g.records.length).toLowerCase()}`}
                 style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
                 hoverStyle={t.atoms.bg_contrast_25}>
@@ -183,7 +184,7 @@ function Landing({recent, onPick, onClear}: {recent: string[]; onPick: (q: strin
               </Link>
             ))}
             <Link
-              to="/measurements"
+              to={routes.measurements()}
               label={`Every metric: ${typeName('org.hypercerts.context.measurement', 2)}`}
               style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_sm, a.border_t, t.atoms.border_contrast_low]}
               hoverStyle={t.atoms.bg_contrast_25}>

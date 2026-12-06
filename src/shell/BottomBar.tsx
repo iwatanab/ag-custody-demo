@@ -10,11 +10,11 @@ import {usePathname} from 'expo-router'
 
 import {atoms as a, tokens, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
+import {CountBadge} from '#/components/CountBadge'
 import {Link} from '#/components/Link'
-import {BOTTOM_BAR_KEYS, navItems} from '#/shell/nav'
 import {badgeLabel, useNavBadges} from '#/shell/badges'
-import {NavBadge} from '#/shell/LeftNav'
-import {useShell} from '#/shell/context'
+import {BOTTOM_BAR_KEYS, navItems} from '#/shell/nav'
+import {useShell} from '#/state/shell'
 import {useStore} from '#/state/store'
 
 export function BottomBar() {
@@ -63,7 +63,7 @@ export function BottomBar() {
               ) : (
                 <View>
                   <Icon width={selected ? 29 : 28} filled={selected} style={selected ? t.atoms.text : t.atoms.text_contrast_medium} />
-                  <NavBadge count={badges[item.key] ?? 0} />
+                  <CountBadge count={badges[item.key] ?? 0} place="tab" />
                 </View>
               )}
           </Link>

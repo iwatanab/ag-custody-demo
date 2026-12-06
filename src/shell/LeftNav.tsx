@@ -8,42 +8,25 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {usePathname, useRouter} from 'expo-router'
 
 import {atoms as a, tokens, useLayoutBreakpoints, useTheme, web} from '#/alf'
-import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {CountBadge} from '#/components/CountBadge'
 import {Plus} from '#/components/icons'
-import {APP_NAME, Logo, LogoMark} from '#/components/Logo'
-import {Link} from '#/components/Link'
 import {
   CENTER_COLUMN_OFFSET,
   CENTER_COLUMN_WIDTH,
   LEFT_NAV_MINIMAL_WIDTH,
   LEFT_NAV_STANDARD_WIDTH,
 } from '#/components/Layout/const'
+import {Link} from '#/components/Link'
+import {APP_NAME, Logo, LogoMark} from '#/components/Logo'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {typeName} from '#/lexicon'
-import {badgeText, DRAWER_ONLY, navItems, type NavItem as Item} from '#/shell/nav'
+import {routes} from '#/lib/routes'
 import {badgeLabel, useNavBadges} from '#/shell/badges'
+import {DRAWER_ONLY, navItems, type NavItem as Item} from '#/shell/nav'
 import {useStore} from '#/state/store'
-
-/** A count on a nav icon, as Bluesky draws it: a number in a primary pill. */
-export function NavBadge({count, minimal}: {count: number; minimal?: boolean}) {
-  const t = useTheme()
-  if (!count) return null
-  return (
-    <View
-      style={[
-        a.absolute,
-        a.rounded_full,
-        a.align_center,
-        a.justify_center,
-        {top: -5, left: 14, minWidth: 18, height: 18, paddingHorizontal: 4, backgroundColor: tones(t).primarySolid},
-      ]}>
-      <Text style={[a.text_2xs, a.font_bold, {color: t.palette.white, lineHeight: 13}]}>{badgeText(count)}</Text>
-    </View>
-  )
-}
 
 function NavItem({item, minimal, count = 0}: {item: Item; minimal: boolean; count?: number}) {
   const t = useTheme()
@@ -60,7 +43,7 @@ function NavItem({item, minimal, count = 0}: {item: Item; minimal: boolean; coun
       hoverStyle={t.atoms.bg_contrast_25}>
       <View style={[a.align_center, a.justify_center, {width: 24, height: 24}]}>
         <Icon width={28} filled={selected} style={t.atoms.text} />
-        <NavBadge count={count} minimal={minimal} />
+        <CountBadge count={count} place="icon" />
       </View>
       {!minimal && <Text style={[a.text_xl, selected ? a.font_bold : a.font_normal]}>{item.label}</Text>}
     </Link>
@@ -74,7 +57,7 @@ function ProfileCard({minimal}: {minimal: boolean}) {
   const profile = store.profile(did)?.value
   return (
     <Link
-      to={`/at/${did}`}
+      to={routes.account(did)}
       label={`${typeName('app.certified.actor.profile')}: ${store.displayName(did)}`}
       style={[a.flex_row, a.align_center, a.gap_sm, a.pb_lg, a.pt_xs, !minimal && a.pl_xs]}>
         <Avatar image={profile?.avatar} size={48} colorKey={did} name={store.displayName(did)} />
@@ -103,7 +86,7 @@ function CreateButton({minimal}: {minimal: boolean}) {
         variant="solid"
         color="primary"
         shape={minimal ? 'round' : 'default'}
-        onPress={() => router.push('/new')}>
+        onPress={() => router.push(routes.compose())}>
         <ButtonIcon icon={Plus} size={minimal ? 'lg' : 'sm'} />
         {!minimal && <ButtonText>{label}</ButtonText>}
       </Button>
@@ -119,7 +102,7 @@ export function LeftNav() {
   const items = navItems(store.viewer).filter(i => !DRAWER_ONLY.includes(i.key))
   const content = (
     <>
-      <Link to="/" label={`${APP_NAME}, home`} style={[a.pb_lg, a.pt_xs, !leftNavMinimal && a.pl_sm, a.self_start]}>
+      <Link to={routes.home()} label={`${APP_NAME}, home`} style={[a.pb_lg, a.pt_xs, !leftNavMinimal && a.pl_sm, a.self_start]}>
         {leftNavMinimal ? <LogoMark size={30} /> : <Logo size={26} />}
       </Link>
       <ProfileCard minimal={leftNavMinimal} />

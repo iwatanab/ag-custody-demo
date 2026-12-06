@@ -9,7 +9,7 @@ import {Pressable, View} from 'react-native'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
-import {useShellLayout} from '#/shell/context'
+import {useShellLayout} from '#/state/shell'
 
 type Action = {label: string; onPress: () => void}
 type Toast = {id: number; text: string; action?: Action}

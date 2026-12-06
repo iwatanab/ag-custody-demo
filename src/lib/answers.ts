@@ -11,6 +11,7 @@
  */
 import {type AtRecord, isAtUri, isDid, isStrongRef, parseAtUri, type StrongRef} from '#/lib/at'
 import {ACKNOWLEDGEMENT, ACTIVITY, BADGE_AWARD, BADGE_RESPONSE, COLLECTION, CONTRIBUTOR_INFO, EVALUATION, isAbout, namesAccount, referencesOf} from '#/lib/relations'
+import {type Backlink, newest} from '#/lib/repo'
 
 export type Ask = {kind: 'acknowledgement'; subject: StrongRef; context?: StrongRef} | {kind: 'badge'; award: StrongRef}
 
@@ -92,20 +93,35 @@ export function standingOf(record: AtRecord, reader: AnswerReader): Standing[] {
   })
 }
 
+/** A record another account wrote that refers to an account: which of the account's records it refers to (or its DID), and through which property. */
+export type Inbound = Backlink & {target: string}
+
+/** What reads inbound records: an account's repo, and what references a target. */
+export type InboundReader = AnswerReader & {backlinks: (target: string) => Backlink[]}
+
 /**
  * Records other accounts wrote that refer to `did` or to its records, by any
  * relation, newest first: including records that name it through someone
- * else's contributor information record.
+ * else's contributor information record. Each once, at the most telling
+ * target: one of the account's records before the account itself. This is
+ * the store's `inbound()` for the signed-in account, and what every account's
+ * inbox and notifications are built from.
  */
-export function referringTo(did: string, reader: AnswerReader & {backlinks: (target: string) => {record: AtRecord}[]}): AtRecord[] {
-  const out = new Map<string, AtRecord>()
-  const add = (r: AtRecord) => {
-    if (parseAtUri(r.uri).repo !== did) out.set(r.uri, r)
+export function inboundTo(did: string, reader: InboundReader): Inbound[] {
+  const seen = new Set<string>()
+  const out: Inbound[] = []
+  const add = (b: Backlink, target: string) => {
+    if (parseAtUri(b.record.uri).repo === did || seen.has(b.record.uri)) return
+    seen.add(b.record.uri)
+    out.push({...b, target})
   }
-  for (const target of [...reader.repo(did).map(r => r.uri), did]) for (const b of reader.backlinks(target)) add(b.record)
-  for (const b of reader.backlinks(did)) if (b.record.value.$type === CONTRIBUTOR_INFO) for (const c of reader.backlinks(b.record.uri)) add(c.record)
-  return [...out.values()].sort((x, y) => String(y.value.createdAt ?? '').localeCompare(String(x.value.createdAt ?? '')))
+  for (const target of [...reader.repo(did).map(r => r.uri), did]) for (const b of reader.backlinks(target)) add(b, target)
+  for (const b of reader.backlinks(did)) if (b.record.value.$type === CONTRIBUTOR_INFO) for (const c of reader.backlinks(b.record.uri)) add(c, did)
+  return out.sort((x, y) => newest(x.record, y.record))
 }
+
+/** The records of `inboundTo`. */
+export const referringTo = (did: string, reader: InboundReader): AtRecord[] => inboundTo(did, reader).map(n => n.record)
 
 /** Records that each ask on their own, however many one account writes. */
 const ASKS_ALONE = new Set([ACTIVITY, COLLECTION, BADGE_AWARD])

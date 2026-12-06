@@ -10,7 +10,8 @@ import {type Icon, typeIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {typeName} from '#/lexicon'
-import {type AtRecord, lexiconHref, recordHref} from '#/lib/at'
+import {type AtRecord} from '#/lib/at'
+import {routes} from '#/lib/routes'
 
 export function Pill({label, icon: Icon, mono, tone = 'neutral'}: {label: string; icon?: Icon; mono?: boolean; tone?: 'neutral' | 'primary' | 'positive' | 'negative'}) {
   const t = useTheme()
@@ -32,7 +33,7 @@ export function Pill({label, icon: Icon, mono, tone = 'neutral'}: {label: string
 export function TypePill({nsid, link = true}: {nsid: string; link?: boolean}) {
   const pill = <Pill label={typeName(nsid)} icon={typeIcon(nsid)} />
   return link ? (
-    <Link to={lexiconHref(nsid)} label={`Lexicon: ${typeName(nsid)}`}>
+    <Link to={routes.lexicon(nsid)} label={`Lexicon: ${typeName(nsid)}`}>
       {pill}
     </Link>
   ) : (
@@ -45,7 +46,7 @@ export function TagPill({tag}: {tag: AtRecord}) {
   const t = useTheme()
   return (
     <Link
-      to={recordHref(tag.uri)}
+      to={routes.record(tag.uri)}
       label={`${typeName(tag.value.$type)}: ${tag.value.name}`}
       style={[a.rounded_full, a.border, t.atoms.border_contrast_low, {paddingHorizontal: 10, paddingVertical: 4}]}
       hoverStyle={t.atoms.bg_contrast_25}>

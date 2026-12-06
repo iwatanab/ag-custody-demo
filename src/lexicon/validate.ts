@@ -1,3 +1,9 @@
+/**
+ * Validation against the lexicons, with `@atproto/lexicon`: every record the
+ * signed-in account writes is checked before it is written, and the editor
+ * shows the first problem. (tests/demo.test.ts validates the demo records
+ * against the same documents.)
+ */
 import {jsonToLex, type LexiconDoc, Lexicons} from '@atproto/lexicon'
 
 import raw from './lexicons.json'

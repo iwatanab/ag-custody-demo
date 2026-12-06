@@ -4,18 +4,20 @@
  * own property: an evaluation's `subject`, a funding receipt's `for`, a badge
  * award's `badge`.
  */
-import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
 import {type AtRecord, isStrongRef, parseAtUri} from '#/lib/at'
-import {type Store} from '#/state/store'
+import {headline} from '#/lib/summary'
 
-function about(ref: unknown, store: Store) {
+/** What a title reads: records by AT-URI, and accounts' names. */
+export type TitleReader = {get: (uri: string) => AtRecord | undefined; displayName: (did: string) => string}
+
+function about(ref: unknown, store: TitleReader) {
   if (!isStrongRef(ref)) return undefined
   const r = store.get(ref.uri)
   return r ? headline(r) : undefined
 }
 
-export function recordTitle(record: AtRecord, store: Store): string {
+export function recordTitle(record: AtRecord, store: TitleReader): string {
   const v = record.value
   const type = typeName(parseAtUri(record.uri).collection)
   switch (v.$type) {

@@ -31,6 +31,59 @@ export function tones(t: Theme) {
 }
 
 /**
+ * Colours that do not follow the theme, because what they sit on does not.
+ * Map imagery is dark in every theme, so shapes on it are white with a dark
+ * casing; a board (`org.hyperboards.board`) draws its own colours, so a
+ * label on it sits on a light plate.
+ */
+export const FIXED = {
+  imagery: {
+    /** Shapes, points and labels. */
+    ink: '#FFFFFF',
+    /** The outline under a line or a polygon's edge. */
+    casing: 'rgba(0,0,0,0.55)',
+    /** A polygon's fill. */
+    wash: 'rgba(255,255,255,0.14)',
+    /** The halo behind a label, and a point's ring. */
+    halo: 'rgba(0,0,0,0.7)',
+    /** The selected shape's outline. */
+    selected: '#FFD84D',
+    /** The backdrop shown while tiles load. */
+    backdrop: '#20262C',
+    /** The plate behind the attribution. */
+    plate: 'rgba(0,0,0,0.55)',
+  },
+  board: {
+    /** The plate behind a label on a board's own colours, and its ink. */
+    plate: 'rgba(255,255,255,0.85)',
+    ink: '#000000',
+  },
+}
+
+/**
+ * The scrims that dim the app behind what sits over it, as Bluesky draws
+ * them: a menu shown as a sheet, and the drawer.
+ */
+export function scrims(t: Theme) {
+  return {
+    sheet: 'rgba(0, 0, 0, 0.35)',
+    drawer: t.name === 'light' ? 'rgba(0, 57, 117, 0.1)' : t.name === 'dim' ? 'rgba(10, 13, 16, 0.8)' : 'rgba(1, 82, 168, 0.1)',
+  }
+}
+
+/**
+ * The colours of an avatar with no image: a hue drawn from its key (a DID or
+ * an AT-URI), pale with a dark letter in the light theme and the reverse in
+ * the dark ones, so every account and record keeps one recognisable colour.
+ */
+export function keyColors(hue: number, dark: boolean) {
+  return {
+    background: `hsl(${hue}, ${dark ? 30 : 55}%, ${dark ? 26 : 90}%)`,
+    ink: `hsl(${hue}, ${dark ? 60 : 45}%, ${dark ? 78 : 32}%)`,
+  }
+}
+
+/**
  * Marks an element as showing a record's own colours or images (on web, a
  * `data-content` attribute), so scripts/critique.py does not judge it
  * against the theme.

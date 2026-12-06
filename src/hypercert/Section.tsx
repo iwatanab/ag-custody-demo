@@ -1,3 +1,7 @@
+/**
+ * The block every record screen is built from (docs/PRINCIPLES.md, 7): a
+ * hairline above, gutters at the sides, and a heading naming what it holds.
+ */
 import {type ReactNode} from 'react'
 import {View} from 'react-native'
 

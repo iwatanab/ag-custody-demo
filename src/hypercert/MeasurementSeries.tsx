@@ -13,8 +13,9 @@ import {atoms as a, useTheme} from '#/alf'
 import {ChevronRight} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
-import {type AtRecord, recordHref} from '#/lib/at'
+import {type AtRecord} from '#/lib/at'
 import {formatNumber} from '#/lib/format'
+import {routes} from '#/lib/routes'
 import {isRatio, samePeriod, type Series, shortPeriod} from '#/lib/series'
 import {useStore} from '#/state/store'
 
@@ -90,7 +91,7 @@ export function SeriesChart({series, to, highlight, height = 96, bare}: {series:
               key={p.uri}
               accessibilityRole="link"
               accessibilityLabel={`${labelOf(p)}: ${p.value.value} ${series.unit}`}
-              onPress={() => router.push(recordHref(p.uri) as never)}
+              onPress={() => router.push(routes.record(p.uri) as never)}
               onHoverIn={() => setHovered(p.uri)}
               onHoverOut={() => setHovered(null)}
               style={[a.flex_1, a.align_center, a.justify_end, a.gap_2xs, {height: height + 20}]}>
