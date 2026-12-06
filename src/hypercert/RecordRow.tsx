@@ -3,6 +3,7 @@
  * account may publish a record about another's work: the avatar and handle are
  * the record's repo. Then the type, the date, and the type's body.
  */
+import {type ReactNode} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
@@ -18,7 +19,7 @@ import {type AtRecord, parseAtUri, recordHref} from '#/lib/at'
 import {formatDate, formatRelative} from '#/lib/format'
 import {useStore} from '#/state/store'
 
-export function RecordRow({record, path, first, showType = true}: {record: AtRecord; path?: string; first?: boolean; showType?: boolean}) {
+export function RecordRow({record, path, first, showType = true, footer}: {record: AtRecord; path?: string; first?: boolean; showType?: boolean; footer?: ReactNode}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
@@ -58,6 +59,7 @@ export function RecordRow({record, path, first, showType = true}: {record: AtRec
         )}
         <RecordBody record={record} />
         <AnswerLines record={record} />
+        {footer}
       </View>
     </Link>
   )

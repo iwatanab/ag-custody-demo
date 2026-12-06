@@ -1,17 +1,23 @@
 /**
- * An activity claim in a list. The claim leads: its image and title, then
- * the properties that bound the work (period, work scope, contributors,
- * locations, rights), then how many records other accounts have written
- * about it, by type.
+ * An activity claim in a list, as a piece of work (docs/PRINCIPLES.md, 6 and
+ * 7). Who wrote it comes first, with when, as on every record; then what it
+ * claims (title, summary, period), then its image as media at its own shape,
+ * like a picture in a post, never in the author's place. Then what bounds the
+ * work (work scope, contributors, locations, rights) and how many records
+ * have been written about it, by type. `footer` adds the reader's ties to
+ * it, from a list of work.
  */
+import {type ReactNode} from 'react'
 import {View} from 'react-native'
 
-import {atoms as a, useBreakpoints, useGutters, useTheme} from '#/alf'
+import {atoms as a, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
-import {ActivityClaim, Location, Rights, typeIcon} from '#/components/icons'
+import {Location, Rights, typeIcon} from '#/components/icons'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
+import {AuthorLine, TypeLine} from '#/hypercert/AuthorLine'
 import {AvatarStack} from '#/hypercert/Contributors'
+import {Banner} from '#/hypercert/Hero'
 import {PeriodBar, PeriodText, type Span} from '#/hypercert/Period'
 import {ScopeLine} from '#/hypercert/WorkScope'
 import {typeName} from '#/lexicon'
@@ -62,42 +68,42 @@ export function ContextCounts({uri}: {uri: string}) {
   )
 }
 
-export function ActivityClaimItem({record, span, first}: {record: AtRecord; span?: Span; first?: boolean}) {
+export function ActivityClaimItem({record, span, first, footer}: {record: AtRecord; span?: Span; first?: boolean; footer?: ReactNode}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
-  const {gtPhone} = useBreakpoints()
   const v = record.value
   const {repo} = parseAtUri(record.uri)
-  const thumb = gtPhone ? 72 : 56
   const locations = (v.locations ?? []).filter(isStrongRef).map((r: {uri: string}) => store.get(r.uri)).filter(Boolean) as AtRecord[]
   const rights = isStrongRef(v.rights) ? store.get(v.rights.uri) : undefined
   const contributors = (v.contributors ?? []) as unknown[]
   return (
     <Link
       to={recordHref(record.uri)}
-      label={`${typeName(v.$type)}: ${v.title}`}
-      style={[gutters, a.py_lg, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
+      label={`${typeName(v.$type)} by ${store.displayName(repo)}: ${v.title}`}
+      style={[gutters, a.py_md, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>
-      <Avatar image={v.image} size={thumb} shape="record" colorKey={record.uri} icon={ActivityClaim} />
+      <Avatar image={store.profile(repo)?.value.avatar} size={42} colorKey={repo} name={store.displayName(repo)} />
       <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
         <View style={[a.gap_2xs]}>
-          <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug]} numberOfLines={2}>
-            {v.title}
-          </Text>
-          <Text style={[a.text_sm, t.atoms.text_contrast_medium]} numberOfLines={1}>
-            {store.displayName(repo)} · @{store.handle(repo)}
-          </Text>
+          <AuthorLine did={repo} date={v.createdAt} />
+          <TypeLine collection={v.$type} />
         </View>
-        <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]} numberOfLines={3}>
-          {v.shortDescription}
+        <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug]} numberOfLines={2}>
+          {v.title}
         </Text>
+        {v.shortDescription ? (
+          <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]} numberOfLines={3}>
+            {v.shortDescription}
+          </Text>
+        ) : null}
         {(v.startDate || v.endDate) && (
           <View style={[a.gap_xs]}>
             <PeriodText startDate={v.startDate} endDate={v.endDate} />
             {span && <PeriodBar startDate={v.startDate} endDate={v.endDate} span={span} />}
           </View>
         )}
+        {v.image ? <Banner image={v.image} maxRatio={2.4} minRatio={1.6} /> : null}
         <ScopeLine workScope={v.workScope} />
         {(contributors.length > 0 || locations.length > 0 || rights) && (
           <View style={[a.flex_row, a.flex_wrap, a.align_center, {columnGap: 14, rowGap: 6}]}>
@@ -128,6 +134,7 @@ export function ActivityClaimItem({record, span, first}: {record: AtRecord; span
           </View>
         )}
         <ContextCounts uri={record.uri} />
+        {footer}
       </View>
     </Link>
   )

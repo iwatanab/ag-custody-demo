@@ -25,6 +25,7 @@ import {Pill, TagPill, TypePill} from '#/hypercert/Pills'
 import {RecordActions} from '#/hypercert/RecordActions'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
+import {StoryAuthors} from '#/hypercert/StoryAuthors'
 import {headline, subline} from '#/hypercert/summary'
 import {propertyName, typeName} from '#/lexicon'
 import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
@@ -78,6 +79,7 @@ export function CollectionView({record}: {record: AtRecord}) {
         <RecordActions record={record} />
       </View>
       <Stats stats={scope.stats} />
+      <StoryAuthors record={record} caption="about it and its items" />
 
       <Section
         title={propertyName('items')}

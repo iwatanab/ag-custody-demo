@@ -3,6 +3,40 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 6: a Hypercerts app for everyone (December 2026)
+
+The first principles were rewritten around what Hypercerts are for, and the
+app was restructured so that every account gets the same Home, Explore and
+profile (docs/UX.md, section 6). Findings came from walking every job as
+each demo account (through `tests/everyone.test.ts` and each account's
+profile), then the automated checks, the task walk and the smoke test.
+
+Automated: 612 screens at four widths and three themes, 0 failures; the two
+views retitled afterwards rechecked (60 screens, 0 failures). Smoke: 37 of 37
+steps, no page or console errors. Tasks: 17 of 17 within budget. Unit tests:
+143, among them every demo account's Home, inbox and profile. iOS and Android
+bundles compile.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| Inbox | Every reference asked for an answer alike: a claim using a tag asked the tag's author to acknowledge it (8 asks for the clearinghouse), and an evaluation citing measurements asked their measurer (1). | P12 | must fix | What a reference means comes from its property (`src/lib/relations.ts`); only the lexicons' own cases ask (`src/lib/answers.ts`). |
+| Home, every account but the doer | A timeline of followed accounts: the conservation district, which follows no one, never saw the claim it funded; evaluators saw their own work only as notifications. | P4, P9 | must fix | Home is what waits for your answer, then the work you are tied to, each card saying how (`src/lib/involvement.ts`). The same for every account. |
+| Home, the doer | Contributor and contribution records showed as work, because others wrote about the claims that name them. | P7 | must fix | A record is work when it is a claim or a collection, or others wrote about it directly. |
+| Home, the cooperative | Measurements the doer wrote, naming the cooperative as measurer, were tied as "Wrote about": the cooperative wrote none of them. | P6 | must fix | A tie of its own, "Named". |
+| Inbox | An account named through someone else's contributor information record was never asked. | P6 | must fix | Such records are found and ask it, in the app and in the tests. |
+| Inbox | Runs split by a time window: one account's evaluations of the same fields, written weeks apart, fell into separate groups below "Show all". | P12 | should fix | One account's records of one type are one group; each claim, collection and badge award asks alone (`inboxGroups`, tested). |
+| Profiles | Tabs for activity claims and collections, the shape of the account that did the work; a funder's profile had only its raw records. | P4 | must fix | Work (the list that account's Home shows), About (what others wrote, by author, with answers; use counted apart), All records. Tabs can be linked (`?tab=`). |
+| Work pages | Nothing said who stands behind a piece of work, or whether its contributors agreed to being named. | P6, P8 | should fix | "Who wrote about it" by account, with what each paid; each contributor's answer, in words and an icon. |
+| Activity claim cards | The claim's image sat where an author's picture sits and read as one. | 5 | should fix | The author's picture leads; the claim's image is media in the card. |
+| Record review | Did not say the record is public, or whom it would ask to answer. | P5, P6 | should fix | "Public" and "Asks for an answer", naming the accounts. |
+| Right rail, desktop Home | Repeated Home's inbox beside it. | P16 | should fix | Not shown on Home. |
+| Work cards, phone | Latest-activity and answer lines cut at one line ("wrote a f…"). | 5 | should fix | Two lines. |
+| Profiles of small accounts | Tie filters over a list of one item. | P16 | should fix | Filters appear for more than three items with more than one tie. |
+| Profile, About | "Uses … 8 · 8 activity claims" said the count twice. | 9 | note | The caption names the type once. |
+| Explore's views | The Map chip opened a screen titled Locations, and By date one titled Records, by date. | 9 | should fix | Each view is titled as its chip names it; the subtitle counts what it holds. |
+| Vocabulary | "credit", denied as a market word, named the relation and a tie. | – | must fix | The relation is *names*; the tie is "Contributed". |
+| Tasks | The restructure moved two jobs one press deeper: the map is one of Explore's views, and likes are given on a record's page, since work cards carry no action bar. | P11, P13, P16 | note | Their budgets rose from 2 to 3 as a foundations decision; answering a run held at 2 once the inbox grouped by account. Five tasks are new. |
+
 ## Round 5: profile pictures and logos (December 2026)
 
 Ken's photographs and the organizations' brandmarks, logos and banners

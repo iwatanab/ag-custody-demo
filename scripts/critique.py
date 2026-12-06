@@ -18,14 +18,15 @@ Serve a web build first (`npm run build:web`, `node scripts/serve.mjs 8081`),
 then:
 
     python3 scripts/critique.py                     # every route, phone and desktop, light and dark
-    python3 scripts/critique.py / /notifications --widths phone --themes dim
+    python3 scripts/critique.py / /search --widths phone --themes dim
     python3 scripts/critique.py --all-widths --all-themes
 
 Writes screenshots, one contact sheet per width and theme, and report.md to
 --out (default shots/critique). Exits 1 when any check fails.
 
-Routes are chosen from the demo data without naming anything in it: the home
-screens, the signed-in account, and the first record of every collection.
+Routes are chosen from the demo data without naming anything in it: Home,
+Explore and its views, every account's profile (whose Work tab is the list
+that account's own Home shows), and the first record of every collection.
 """
 import argparse
 import asyncio
@@ -49,8 +50,10 @@ def demo(name):
 def default_routes():
     records = demo('records.json')
     viewer = demo('pds.json')['accounts'][0]
-    routes = ['/', '/notifications', '/locations', '/measurements', '/collections', '/lexicons', '/lexicons/org.hypercerts.claim.activity',
-              '/settings', '/timeline', '/notifications?show=unanswered', '/search', '/new', '/new/org.hypercerts.claim.activity', f'/at/{viewer}']
+    routes = ['/', '/search', '/locations', '/timeline', '/measurements', '/collections', '/lexicons', '/lexicons/org.hypercerts.claim.activity',
+              '/settings', f'/timeline?of={viewer}', '/new', '/new/org.hypercerts.claim.activity']
+    # Every account's profile: its Work tab is the work list its own Home would show (docs/PRINCIPLES.md, 4).
+    routes += [f'/at/{did}' for did in demo('identities.json')]
     seen = set()
     for r in records:
         _, _, repo, collection, rkey = r['uri'].split('/', 4)

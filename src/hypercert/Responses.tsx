@@ -21,56 +21,20 @@ import {Link} from '#/components/Link'
 import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {propertyName, typeName} from '#/lexicon'
-import {type AtRecord, isStrongRef, parseAtUri, recordHref, type StrongRef} from '#/lib/at'
+import {type Ask, answerFor, askFor, AWAITED, waitsFor} from '#/lib/answers'
+import {type AtRecord, recordHref} from '#/lib/at'
 import {type Store, useStore} from '#/state/store'
 
 const ACK = 'org.hypercerts.context.acknowledgement'
 const BADGE_RESPONSE = 'app.certified.badge.response'
 
-/** Record types whose existence about your record calls for an acknowledgement. */
-const ACKNOWLEDGEABLE = new Set([
-  'org.hypercerts.context.evaluation',
-  'org.hypercerts.context.attachment',
-  'org.hypercerts.context.measurement',
-  'org.hypercerts.funding.receipt',
-  'org.hypercerts.claim.activity',
-  'org.hypercerts.claim.contribution',
-])
+export type {Ask}
 
-export type Ask =
-  | {kind: 'acknowledgement'; subject: StrongRef; context?: StrongRef}
-  | {kind: 'badge'; award: StrongRef}
+/** What the viewer can answer to a record someone else wrote, if anything (src/lib/answers.ts). */
+export const askOf = (record: AtRecord, store: Store): Ask | undefined => askFor(record, store.viewer, store)
 
-/** What the viewer can answer to a record someone else wrote, if anything. */
-export function askOf(record: AtRecord, store: Store): Ask | undefined {
-  const {repo, collection} = parseAtUri(record.uri)
-  if (repo === store.viewer) return undefined
-  const ref = {uri: record.uri, cid: record.cid}
-  const mine = (uri: string) => parseAtUri(uri).repo === store.viewer
-  if (collection === 'app.certified.badge.award') {
-    const s = record.value.subject
-    const forViewer = s?.did === store.viewer || (typeof s?.uri === 'string' && mine(s.uri))
-    return forViewer ? {kind: 'badge', award: ref} : undefined
-  }
-  if (collection === 'org.hypercerts.collection') {
-    const item = (record.value.items ?? []).map((i: any) => i.itemIdentifier).find((r: unknown) => isStrongRef(r) && mine(r.uri))
-    return item ? {kind: 'acknowledgement', subject: {uri: item.uri, cid: item.cid}, context: ref} : undefined
-  }
-  if (ACKNOWLEDGEABLE.has(collection)) return {kind: 'acknowledgement', subject: ref}
-  return undefined
-}
-
-/** The viewer's existing answer to an ask, newest first. */
-export function answerOf(ask: Ask, store: Store): AtRecord | undefined {
-  const own = store.repo(store.viewer)
-  if (ask.kind === 'badge') return own.find(r => r.value.$type === BADGE_RESPONSE && r.value.badgeAward?.uri === ask.award.uri)
-  return own.find(
-    r =>
-      r.value.$type === ACK &&
-      r.value.subject?.uri === ask.subject.uri &&
-      (ask.context ? r.value.context?.uri === ask.context.uri : !r.value.context),
-  )
-}
+/** The viewer's answer to an ask, if it has given one. */
+export const answerOf = (ask: Ask, store: Store): AtRecord | undefined => answerFor(ask, store.viewer, store)
 
 /** "Acknowledged" or "Rejected", with an icon so it does not rely on colour. */
 export function AnswerPill({answer}: {answer: AtRecord}) {
@@ -175,20 +139,10 @@ export function ResponseControls({record, compact, comment: offerComment = true}
   )
 }
 
-/**
- * The cases the lexicons name as calling for an answer: an evaluation of your
- * record, your record's inclusion in a collection, being named in an activity
- * claim, and a badge award. Other records about yours can still be answered,
- * but do not wait for one.
- */
-const AWAITED = new Set(['org.hypercerts.context.evaluation', 'org.hypercerts.collection', 'org.hypercerts.claim.activity', 'app.certified.badge.award'])
-
 /** Whether a record is one the lexicons expect the viewer to answer. */
-export function awaits(record: AtRecord, store: Store) {
-  return AWAITED.has(record.value.$type) && !!askOf(record, store)
-}
+export const awaits = (record: AtRecord, store: Store) => waitsFor(record, store.viewer, store)
 
-/** Records about the viewer's that wait for an answer and have none, newest first. */
+/** Records about the viewer's that wait for its answer and have none, newest first. */
 export function unanswered(store: Store) {
   return store.inbound().filter(n => {
     if (!AWAITED.has(n.record.value.$type)) return false
@@ -196,3 +150,12 @@ export function unanswered(store: Store) {
     return !!ask && !answerOf(ask, store)
   })
 }
+
+/** How many records wait for the viewer's answer: the count on the Home tab, wherever the viewer is. */
+export function useWaitingCount() {
+  const store = useStore()
+  return unanswered(store).length
+}
+
+/** A nav item's label with what waits on it, said in words so it never relies on the badge alone. */
+export const waitingLabel = (label: string, count: number) => (count ? `${label}, ${count} waiting for your answer` : label)

@@ -15,8 +15,10 @@ principle wins.
 2. Run the automated checks:
    `python3 scripts/critique.py` (phone and desktop, light and dark), or
    `python3 scripts/critique.py --all-widths --all-themes` before a pull
-   request. It signs in as the account the demo PDS hosts, visits the home
-   screens and the first record of every collection, and writes screenshots,
+   request. It signs in as the account the demo PDS hosts, visits Home,
+   Explore and its views, every account's profile (whose Work tab is the
+   list that account's own Home shows) and the first record of every
+   collection, and writes screenshots,
    one contact sheet per width and theme, and `report.md` to
    `shots/critique/`.
 3. Review the contact sheets and a few full pages (`--full`) against the
@@ -54,27 +56,37 @@ data set.
 | --- | --- |
 | Sign in | 2 |
 | Find what is waiting for an answer | 1 |
+| Answer a record someone wrote about yours | 2 |
+| Acknowledge every waiting record from one account | 2 |
 | See everything about your records in date order | 2 |
-| See what is recorded at one location | 2 |
+| See who has written about a piece of work | 2 |
+| Like a record | 3 |
+| Show only the work of accounts you follow | 2 |
+| See whether each contributor has answered | 2 |
+| See what others wrote about you, by who wrote it | 2 |
+| See what is recorded at one location | 3 |
 | Compare a metric across locations on the map | 1 |
 | See every value of one metric | 2 |
-| Answer a record someone wrote about yours | 2 |
-| Like a record | 2 |
-| Acknowledge every waiting record from one account | 2 |
 | Stop following an account, and follow it again | 3 |
 | Find a record by searching | 2 |
 | Write a measurement about an activity claim | 6 |
 | Open the map of one activity claim | 3 |
 
 Add a task when a new kind of view or action is added; lower a budget when
-a shortcut is found, never raise one to make a change pass.
+a shortcut is found. Never raise one to make a change pass: a budget rises
+only when a foundations review (docs/UX.md, section 6) moves the job on
+purpose, and the critique log says which budget rose and why. Round 6 raised
+two: the map is one of Explore's views (principle 11), and liking is done
+from a record's page, since work cards carry no action bar (principles 13
+and 16).
 
 ## Smoke test (scripts/smoke.py)
 
 `python3 scripts/smoke.py` does every kind of write once, in a browser at
 phone and then desktop width: sign in (a wrong password, then the right
-one), like, repost, follow a record, copy, answer one record and a run,
-withdraw, edit, delete (with and without other accounts' records citing
+one), like, repost, follow another account's record, copy, answer one
+record and a run, withdraw an answer from the record it answers, profile
+tabs and filters, edit, delete (with and without other accounts' records citing
 it), drafts, values in use, Today, search and recent searches, keyboard
 shortcuts, menus and the CSV download. Each write's Undo is pressed and its
 result checked. Any failed step, page error or console error fails the run.

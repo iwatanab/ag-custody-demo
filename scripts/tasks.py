@@ -32,6 +32,9 @@ async def main():
     handle = demo('identities.json')[viewer]['handle']
     mine = [r for r in records if r['uri'].startswith(f'at://{viewer}/')]
     claim = next(r for r in mine if r['value']['$type'] == 'org.hypercerts.claim.activity')
+    # The claim of the viewer's that names the most other accounts among its contributors, each asked to answer.
+    named = max((r for r in mine if r['value']['$type'] == 'org.hypercerts.claim.activity'),
+                key=lambda r: sum(c.get('contributorIdentity', {}).get('identity', viewer) != viewer for c in r['value'].get('contributors', [])))
     located = next(r for r in records if r['value']['$type'] == 'org.hypercerts.context.measurement' and r['value'].get('locations'))
     place = next(r for r in records if r['uri'] == located['value']['locations'][0]['uri'])
     results = []
@@ -75,46 +78,75 @@ async def main():
             await press(page.get_by_role('button', name='Sign in'))
         await task('Sign in', 2, sign_in, lambda: page.get_by_role('heading', name='Home').count())
 
+        home = lambda: page.get_by_role('link', name=re.compile(r'^Home(, \d+ waiting for your answer)?$'))
+        explore = lambda: page.get_by_role('link', name='Explore', exact=True)
+        profile = lambda: page.get_by_role('link', name='Profile', exact=True)
+        any_claim = lambda: page.get_by_role('link', name=re.compile('^Activity claim by '))
+        claim_link = lambda r: page.get_by_role('link', name=re.compile('^Activity claim by .*: ' + re.escape(r['value']['title']) + '$'))
+        toast = lambda text: page.get_by_role('status').filter(has_text=re.compile(text))
+
         async def waiting():
-            await press(page.get_by_role('link', name=re.compile('unanswered')))
-        await task('Find what is waiting for an answer', 1, waiting, lambda: page.get_by_role('tab', name=re.compile('^Unanswered'), selected=True).count())
+            await press(home())
+        await task('Find what is waiting for an answer', 1, waiting, lambda: page.get_by_role('heading', name='Needs your answer').count())
+
+        async def answer():
+            await press(home())
+            await press(page.get_by_role('button', name=re.compile('^(Acknowledge|Accept)$')))
+        await task('Answer a record someone wrote about yours', 2, answer, lambda: toast('^(Acknowledged|Accepted)').count())
+
+        async def answer_all():
+            await press(home())
+            await press(page.get_by_role('button', name=re.compile('^Acknowledge all')))
+        await task('Acknowledge every waiting record from one account', 2, answer_all, lambda: toast(r'^\d+ acknowledged').count())
 
         async def by_date():
-            await press(page.get_by_role('link', name=re.compile('^Profile')))
-            await press(page.get_by_role('link', name=re.compile('Records, by date$')))
+            await press(home())
+            await press(page.get_by_role('link', name='Everything about your records, by date'))
         await task('See everything about your records in date order', 2, by_date, lambda: page.get_by_role('radiogroup', name='Record type').count())
 
+        async def who_wrote():
+            await press(home())
+            await press(any_claim())
+        await task('See who has written about a piece of work', 2, who_wrote, lambda: page.get_by_role('heading', name='Who wrote about it').count())
+
+        async def like():
+            await press(home())
+            await press(any_claim())
+            await press(page.get_by_role('button', name=re.compile('^Like')))
+        await task('Like a record', 3, like, lambda: page.get_by_role('button', name=re.compile('^Unlike')).count())
+
+        async def by_tie():
+            await press(home())
+            await press(page.get_by_role('radio', name=re.compile('^Following')))
+        await task('Show only the work of accounts you follow', 2, by_tie, lambda: page.get_by_role('radio', name=re.compile('^Following'), checked=True).count())
+
+        async def contributors():
+            await press(profile())
+            await press(claim_link(named))
+        await task('See whether each contributor has answered', 2, contributors, lambda: page.get_by_text('Not answered yet').count())
+
+        async def about_you():
+            await press(profile())
+            await press(page.get_by_role('tab', name=re.compile('^About')))
+        await task('See what others wrote about you, by who wrote it', 2, about_you, lambda: page.get_by_text(re.compile('^What other accounts wrote about you')).count())
+
         async def see_place():
-            await press(page.get_by_role('link', name='Locations'))
+            await press(explore())
+            await press(page.get_by_role('link', name='Explore: Map'))
             await press(page.get_by_role('button', name=f"Show {place['value']['name']} on the map"))
-        await task('See what is recorded at one location', 2, see_place, lambda: page.get_by_role('link', name=re.compile('^Location: ')).count())
+        await task('See what is recorded at one location', 3, see_place, lambda: page.get_by_role('link', name=re.compile('^Location: ')).count())
 
         async def shade():
             await press(page.get_by_role('radio', name=located['value']['metric']))
         await task('Compare a metric across locations on the map', 1, shade, lambda: page.get_by_text(located['value']['unit']).count())
 
         async def metric():
-            await press(page.get_by_role('link', name='Search', exact=True))
+            await press(explore())
             await press(page.get_by_role('link', name=re.compile('^' + re.escape(located['value']['metric']) + ':')))
         await task('See every value of one metric', 2, metric, lambda: page.get_by_role('link', name='Open the map').count())
 
-        async def respond():
-            await press(page.get_by_role('link', name=re.compile('^Notifications')))
-            await press(page.get_by_role('button', name=re.compile('^(Acknowledge|Accept)$')))
-        await task('Answer a record someone wrote about yours', 2, respond, lambda: page.get_by_text(re.compile('^(Acknowledged|Accepted)$')).count())
-
-        async def like():
-            await press(page.get_by_role('link', name='Home', exact=True))
-            await press(page.get_by_role('button', name=re.compile('^Like')))
-        await task('Like a record', 2, like, lambda: page.get_by_role('button', name=re.compile('^Unlike')).count())
-
-        async def answer_all():
-            await press(page.get_by_role('link', name=re.compile('unanswered')))
-            await press(page.get_by_role('button', name=re.compile('^Acknowledge all')))
-        await task('Acknowledge every waiting record from one account', 2, answer_all, lambda: page.get_by_text(re.compile(r'^\d+ acknowledged$')).count())
-
         async def follow():
-            await press(page.get_by_role('link', name='Search', exact=True))
+            await press(explore())
             await press(page.get_by_role('button', name=re.compile('^Unfollow')))
             await press(page.get_by_role('button', name=re.compile('^Follow ')))
         async def following_again():
@@ -122,14 +154,14 @@ async def main():
         await task('Stop following an account, and follow it again', 3, follow, following_again)
 
         async def find():
-            await press(page.get_by_role('link', name='Search', exact=True))
+            await press(explore())
             await page.get_by_label('Search accounts and records', exact=True).locator('visible=true').first.fill(claim['value']['title'])
-            await press(page.get_by_role('link', name=f"Activity claim: {claim['value']['title']}"))
+            await press(claim_link(claim))
         await task('Find a record by searching', 2, find, lambda: page.get_by_role('heading', name=claim['value']['title']).count())
 
         async def write_about():
-            await press(page.get_by_role('link', name=re.compile('^Profile')))
-            await press(page.get_by_role('link', name=f"Activity claim: {claim['value']['title']}"))
+            await press(profile())
+            await press(any_claim())
             await press(page.get_by_role('button', name=re.compile('^Write a record about this')))
             await press(page.get_by_role('link', name='New measurement'))
             await page.get_by_label('Metric', exact=True).fill('Count')
@@ -140,8 +172,8 @@ async def main():
         await task('Write a measurement about an activity claim', 6, write_about, lambda: page.get_by_role('heading', name=re.compile('^Count')).count())
 
         async def scope_map():
-            await press(page.get_by_role('link', name=re.compile('^Profile')))
-            await press(page.get_by_role('link', name=f"Activity claim: {claim['value']['title']}"))
+            await press(profile())
+            await press(any_claim())
             await press(page.get_by_role('link', name='Open the map'))
         await task('Open the map of one activity claim', 3, scope_map, lambda: page.get_by_role('button', name='Zoom in').count())
 

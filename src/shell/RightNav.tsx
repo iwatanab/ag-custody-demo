@@ -2,8 +2,8 @@
  * The desktop right rail, after Bluesky's `src/view/shell/desktop/RightNav.tsx`
  * (MIT, see NOTICE.md): fixed beside the center column, 300px wide (250px at
  * the offset breakpoint), with search and short lists: what waits for your
- * answer (or else the latest notifications), accounts to follow, your repo
- * and your collections.
+ * answer (or else the work of yours with the latest activity), accounts that
+ * write about your work, your repo and your collections.
  */
 import {useState} from 'react'
 import {View} from 'react-native'
@@ -24,6 +24,7 @@ import {following} from '#/hypercert/social'
 import {headline} from '#/hypercert/summary'
 import {typeName} from '#/lexicon'
 import {parseAtUri, recordHref} from '#/lib/at'
+import {TIE_LABEL, workOf} from '#/lib/involvement'
 import {useStore} from '#/state/store'
 
 export function RightNav() {
@@ -40,8 +41,11 @@ export function RightNav() {
   const counts = new Map<string, number>()
   for (const r of repo) counts.set(r.value.$type, (counts.get(r.value.$type) ?? 0) + 1)
   const top = [...counts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6)
+  // Home already shows what waits and your work: the rail repeats neither there.
+  const home = path === '/'
   const waiting = unanswered(store)
-  const latest = (waiting.length ? waiting : store.inbound()).slice(0, 3)
+  const latest = home ? [] : waiting.slice(0, 3)
+  const work = home || waiting.length ? [] : workOf(viewer, store).slice(0, 3)
   const follows = following(store)
   const toFollow = [...new Set(store.inbound().map(n => parseAtUri(n.record.uri).repo))].filter(d => !follows.has(d) && d !== viewer).slice(0, 3)
   const mine = (uri: string) => uri.startsWith(`at://${viewer}/`)
@@ -92,9 +96,7 @@ export function RightNav() {
 
       {latest.length > 0 && (
         <View style={[a.gap_xs]}>
-          {waiting.length
-            ? heading(`Unanswered ${waiting.length}`, '/notifications?show=unanswered', 'Answer')
-            : heading('Notifications', '/notifications')}
+          {heading(`Needs your answer ${waiting.length}`, '/', 'Answer')}
           {latest.map(n => {
             const {repo: author, collection} = parseAtUri(n.record.uri)
             return (
@@ -115,6 +117,26 @@ export function RightNav() {
               </Link>
             )
           })}
+        </View>
+      )}
+
+      {work.length > 0 && (
+        <View style={[a.gap_xs]}>
+          {heading('Your work', '/', 'Home')}
+          {work.map(w => (
+            <Link key={w.record.uri} to={recordHref(w.record.uri)} label={`${typeName(w.record.value.$type)}: ${headline(w.record)}`} style={[a.py_xs]}>
+              {({hovered}) => (
+                <View>
+                  <Text style={[a.text_sm, a.font_medium, a.leading_snug, hovered && a.underline]} numberOfLines={2}>
+                    {headline(w.record)}
+                  </Text>
+                  <Text style={[a.text_xs, t.atoms.text_contrast_medium]} numberOfLines={1}>
+                    {w.ties.map(x => TIE_LABEL[x]).join(' · ')}
+                  </Text>
+                </View>
+              )}
+            </Link>
+          ))}
         </View>
       )}
 

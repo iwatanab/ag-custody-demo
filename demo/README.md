@@ -28,6 +28,18 @@ Every other account is invented and writes records about his:
 Ken's answers are records too: acknowledgements (one rejection, with his
 reason), badge responses, follows.
 
+## What each account finds
+
+Only Ken signs in, but the app is the same for every account, and
+`expected.mjs` says what each one finds: what waits for its answer, how its
+Home ties it to work, who wrote about it and what only uses its records.
+`tests/everyone.test.ts` builds every account's Home, inbox and profile and
+checks them against it. Every account needs an entry, so adding one means
+deciding what its experience should be; between them the accounts cover
+every way of taking part (doing the work, contributing, measuring,
+evaluating, gathering, funding, following). The app's code never reads the
+file.
+
 ## What it is modelled on
 
 - OpenTEAM's Ag Data Wallet research (openteamag.gitlab.io/agricultural-data-wallet):
