@@ -25,7 +25,7 @@ const RUST = ['#FBEAE2', '#EFA889', '#C0532A', '#5E2512']
 const SLATE = ['#F1F3F6', '#C6CFDB', '#5D6C82', '#252F3D']
 const PLUM = ['#F4ECF7', '#CDA9DC', '#7E4A99', '#3D2049']
 
-export default function data({actor, put, sref, didObj, text, link, image, smallImage, largeImage, smallFile, largeFile, earlier}) {
+export default function data({actor, put, sref, didObj, text, link, image, smallImage, largeImage, smallFile, largeFile, earlier, space}) {
   // ------------------------------------------------------------- accounts
   const ken = actor('ken', 'kenhenderson.test')
   const clearing = actor('clearing', 'parcelmark.test')
@@ -634,7 +634,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
 
   // ------------------------------------------------------ Ken's attachments
   const attach = (repo, v, createdAt) => put(repo, 'org.hypercerts.context.attachment', {langs: ['en'], createdAt, ...v})
-  attach(
+  const asPlanted = attach(
     ken,
     {
       subjects: [aCorn],
@@ -673,7 +673,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     },
     at('06-22', '15:00'),
   )
-  attach(
+  const yieldExport = attach(
     ken,
     {
       subjects: [aHarvest],
@@ -764,7 +764,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     validUntil: '2027-12-31T00:00:00.000Z',
     createdAt: at('11-24'),
   })
-  evaluate(
+  const eStacking = evaluate(
     clearing,
     {
       subject: crop,
@@ -820,7 +820,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       at('04-15', `1${i}:30`),
     )
   }
-  attach(
+  const labReport = attach(
     lab,
     {
       subjects: [aSampling],
@@ -833,7 +833,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
   )
 
   // -------------------------------------------------------- the crop advisor
-  attach(
+  const nutrientPlan = attach(
     advisor,
     {
       subjects: cornFields,
@@ -845,7 +845,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     },
     at('03-30'),
   )
-  evaluate(
+  const ePlan = evaluate(
     advisor,
     {
       subject: aNitrogen,
@@ -892,7 +892,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     },
     at('05-28'),
   )
-  evaluate(
+  const eRevised = evaluate(
     quant,
     {
       subject: aSoy,
@@ -948,7 +948,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     },
     at('11-26'),
   )
-  attach(
+  const quantReport = attach(
     quant,
     {
       subjects: [crop],
@@ -990,7 +990,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     validUntil: '2027-03-31T00:00:00.000Z',
     createdAt: at('12-03', '10:00'),
   })
-  attach(
+  const statement = attach(
     verifier,
     {
       subjects: [crop, ci],
@@ -1002,7 +1002,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
   )
 
   // ----------------------------------------------- the conservation district
-  evaluate(
+  const eCoverStandard = evaluate(
     district,
     {
       subject: aRye,
@@ -1012,7 +1012,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     },
     at('11-18'),
   )
-  put(district, 'org.hypercerts.funding.receipt', {
+  const grant = put(district, 'org.hypercerts.funding.receipt', {
     from: didObj(district),
     to: didObj(ken),
     type: 'grant',
@@ -1051,7 +1051,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     items: [{itemIdentifier: aHarvest, itemWeight: String(bushels)}],
     createdAt: at('11-12', '15:00'),
   })
-  put(coop, 'org.hypercerts.funding.receipt', {
+  const premium = put(coop, 'org.hypercerts.funding.receipt', {
     from: didObj(coop),
     to: didObj(ken),
     type: 'premium',
@@ -1123,5 +1123,74 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     createdAt: at('12-03', '11:30'),
   })
 
-  return {hosted: [ken], passwords: {[ken]: 'password'}}
+  // ------------------------------------------------------------------ chat
+  // Conversations held in atproto spaces (src/demo/spaces.json): each a space
+  // of type com.example.chat whose members write messages to their own repos
+  // in it. Only members can read a space; the last one below is between two
+  // other accounts, and Ken cannot see it. A message may share a public record.
+  const CHAT = 'com.example.chat'
+  const MESSAGE = 'com.example.chat.message'
+  const conversation = (authority, others, createdAt, lines) => {
+    const s = space(authority, CHAT, {members: [authority, ...others], createdAt})
+    for (const [author, when, text, embed] of lines) s.write(author, MESSAGE, {text, ...(embed ? {embed: sref(embed)} : {}), createdAt: when})
+    return s
+  }
+  conversation(lab, [ken], at('03-18', '09:00'), [
+    [lab, at('03-18', '09:10'), 'Cores from all six fields are in. Results in about three weeks.'],
+    [ken, at('03-18', '12:40'), 'Thanks. Same depths as last time, 0–30 cm?'],
+    [lab, at('03-18', '13:05'), 'Yes, 0–30 cm, with bulk density on every composite so carbon can be reported by mass.'],
+    [lab, at('04-15', '17:20'), 'The report is posted, and each field has its measurements.', labReport],
+    [ken, at('04-16', '07:15'), 'Creek bottom bulk density looks high. Compaction from the wet harvest last fall?'],
+    [lab, at('04-16', '10:30'), 'Likely. It is within range for that soil, but worth sampling again there next spring.'],
+    [ken, at('04-16', '11:02'), 'Will do. Put me down for March again.'],
+  ])
+  conversation(clearing, [ken], at('04-02', '09:00'), [
+    [clearing, at('04-02', '09:20'), 'We found a 2.1-acre overlap on Creek bottom with another registered source. The details are in the evaluation.', eOverlap],
+    [ken, at('04-02', '15:45'), 'That is the old fence line. The creek moved after the 2019 flood; I will redraw the east side to follow it.'],
+    [ken, at('04-06', '10:10'), 'The corrected boundary is up.', bCreek],
+    [clearing, at('04-09', '09:30'), 'Checked again: no overlap. Creek bottom is registered for 2026.'],
+    [clearing, at('12-01', '09:15'), 'The stacking check for the cooperative premium and the carbon claim is posted.', eStacking],
+    [ken, at('12-01', '18:20'), 'Thanks, I will read it this week.'],
+  ])
+  conversation(advisor, [ken], at('03-30', '09:00'), [
+    [advisor, at('03-30', '09:30'), 'Here is the 2026 nutrient plan for the three corn fields.', nutrientPlan],
+    [ken, at('03-31', '06:50'), 'Looks good. Same split as last year?'],
+    [advisor, at('03-31', '08:15'), 'Same split: a third banded at planting, the rest at V6, set by the nitrate tests.'],
+    [ken, at('06-12', '19:40'), 'Nitrate tests are back. Sidedressing West 40 on Thursday.'],
+    [advisor, at('06-25', '09:20'), 'I wrote up the evaluation. Rates came in under the plan’s ceiling on every field.', ePlan],
+    [advisor, at('12-04', '16:05'), 'Saw Halvard’s statement, congratulations. When you have a minute, acknowledge the nitrogen evaluation so it shows on the claim.'],
+  ])
+  conversation(verifier, [quant, ken], at('11-14', '09:30'), [
+    [verifier, at('11-14', '10:00'), 'Starting verification of the 2026 season. Ken, could you share the planter and yield monitor exports?'],
+    [ken, at('11-14', '14:30'), 'Both are on the claims. Here is the planter export.', asPlanted],
+    [ken, at('11-14', '14:31'), 'And the yield export.', yieldExport],
+    [quant, at('11-26', '12:20'), 'I revised the no-till evaluation: the April signal was rolled rye, not tillage.', eRevised],
+    [quant, at('11-26', '12:25'), 'The full report for the year.', quantReport],
+    [verifier, at('12-03', '11:10'), 'The statement is posted and the badge is awarded: reasonable assurance on all six fields.', statement],
+    [ken, at('12-04', '08:40'), 'Accepted the badge. Thank you both.'],
+  ])
+  conversation(district, [ken], at('11-18', '09:00'), [
+    [district, at('11-18', '09:20'), 'Your cover crop practice checks out on every enrolled acre.', eCoverStandard],
+    [district, at('11-24', '14:10'), 'The cost-share check is in the mail.', grant],
+    [ken, at('11-24', '19:30'), 'Received, thank you. Same enrollment next year.'],
+  ])
+  conversation(coop, [ken], at('11-10', '09:00'), [
+    [coop, at('11-10', '09:15'), 'Scale tickets are in: 61,840 bushels delivered.'],
+    [coop, at('11-12', '15:10'), 'Your harvest claim is in the premium program.', program],
+    [coop, at('12-02', '16:15'), 'The premium is paid.', premium],
+    [ken, at('12-02', '18:00'), 'Got it. Thanks.'],
+    [coop, at('12-05', '10:30'), 'Signup for the 2027 premium opens in January. Want us to hold your spot?'],
+  ])
+  conversation(verifier, [quant], at('11-20', '09:30'), [
+    [verifier, at('11-20', '10:00'), 'Running soil carbon again on three fields from the source data. Can you send the model inputs?'],
+    [quant, at('11-20', '13:30'), 'Sent through the usual channel. Creek bottom uses the corrected boundary.'],
+    [verifier, at('11-27', '09:00'), 'All three agree within 4%.'],
+  ])
+
+  return {
+    hosted: [ken],
+    passwords: {[ken]: 'password'},
+    // When Ken last opened his notifications: what came after is new to him.
+    seen: {[ken]: at('11-30', '00:00')},
+  }
 }

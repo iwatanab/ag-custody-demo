@@ -56,13 +56,18 @@ have done.
 
 5. **Your repo is yours, and your record travels.** You can see everything
    in it, change it, take it away in open formats, and see exactly what a
-   record will be, and that anyone can read it, before it is written.
-   Updates keep the earlier version reachable. Records written by any app on
-   the network are read alike.
+   record will be, and who can read it, before it is written: anyone, for a
+   record in your repo; only its members, for a record in a space (an
+   atproto space, such as a conversation), which is access control, not
+   encryption, and the app says so. Nothing in a space ever reaches a public
+   view. Updates keep the earlier version reachable. Records written by any
+   app on the network are read alike.
    *Test: every record type can be created, edited and deleted; Settings
-   downloads the repo; strong references to old CIDs open the old version
-   and say so; the review before writing says the record is public; no code
-   reads which app wrote a record.*
+   downloads the repo and your messages; strong references to old CIDs open
+   the old version and say so; the review before writing says the record is
+   public, and every conversation says who can read it; no space record or
+   message reaches the public index (`tests/spaces.test.ts`); no code reads
+   which app wrote a record.*
 
 6. **Provenance and consent before content.** Any account may write about
    any record, so who wrote a record, and when, is shown before what it
@@ -114,9 +119,12 @@ have done.
     answer (an acknowledgement or a badge response) and that you have not
     answered are counted on the Home tab wherever you are, gathered at the
     top of Home, and answered in one press, singly or all of one account's
-    records of a kind at once. Nothing else asks for your answer.
+    records of a kind at once. Nothing else asks for your answer. What is
+    new about you is counted on Notifications, and conversations with
+    messages you have not read on Chat; each count is said in words too.
     *Test: the count is on the Home tab; answering takes one press; only
-    the lexicons' own cases ask (`tests/everyone.test.ts`).*
+    the lexicons' own cases ask (`tests/everyone.test.ts`); new
+    notifications and unread conversations are counted on their tabs.*
 
 13. **Effort follows meaning.** Records that only point (like, repost,
     follow, acknowledgement) take one press and are undone with one press.
@@ -125,18 +133,20 @@ have done.
     *Test: task budgets in `scripts/tasks.py`.*
 
 14. **Every write answers back.** The result shows where you are. A
-    pointer's state changes in place (a filled heart, a count, "Following");
-    every other write gets a short message saying what was written, with
-    Undo where it can be undone.
-    *Test: pointers toggle in place; creates, updates, deletes and answers
-    show a message, and deletes and answers offer Undo.*
+    pointer's state changes in place (a filled heart, a count, "Following"),
+    and a sent message appears in its conversation; every other write gets a
+    short message saying what was written, with Undo where it can be undone.
+    *Test: pointers toggle in place; a sent message shows in place;
+    creates, updates, deletes and answers show a message, and deletes and
+    answers offer Undo.*
 
 ## Presentation
 
 15. **Borrow the pattern the job already knows.** Each job gets the pattern
     people already know for it: answers come as an inbox, work as cards,
     funding as a ledger, a profile as a record of work with what others
-    said, places as a map, time as a timeline, an exchange as a thread.
+    said, places as a map, time as a timeline, an exchange as a thread,
+    what is new as notifications, and talking it over as a chat.
     Bluesky's design system is the visual language; its information
     architecture is not the model.
     *Test: each screen names the job it serves and the pattern it follows

@@ -37,6 +37,14 @@ async def main():
                 key=lambda r: sum(c.get('contributorIdentity', {}).get('identity', viewer) != viewer for c in r['value'].get('contributors', [])))
     located = next(r for r in records if r['value']['$type'] == 'org.hypercerts.context.measurement' and r['value'].get('locations'))
     place = next(r for r in records if r['uri'] == located['value']['locations'][0]['uri'])
+    # Conversations the viewer is a member of, and an account it has none with alone.
+    spaces = demo('spaces.json')
+    chats = [s for s in spaces if viewer in s['members']]
+    direct = next(s for s in chats if len(s['members']) == 2)
+    alone = [d for d in demo('identities.json') if d != viewer and not any(set(s['members']) == {viewer, d} for s in chats)]
+    names = {d: next((r['value'].get('displayName') for r in records if r['uri'] == f'at://{d}/app.certified.actor.profile/self'), None) or v['handle']
+             for d, v in demo('identities.json').items()}
+    conversation_name = lambda s: ', '.join(names[m] for m in s['members'] if m != viewer)
     results = []
 
     async with async_playwright() as pw:
@@ -170,6 +178,43 @@ async def main():
             await press(page.get_by_role('button', name='Review record'))
             await press(page.get_by_role('button', name='Create record'))
         await task('Write a measurement about an activity claim', 6, write_about, lambda: page.get_by_role('heading', name=re.compile('^Count')).count())
+
+        bell = lambda: page.get_by_role('link', name=re.compile(r'^Notifications(, \d+ new)?$'))
+        chat = lambda: page.get_by_role('link', name=re.compile(r'^Chat(, \d+ unread conversations?)?$'))
+
+        async def notifications():
+            await press(bell())
+        await task('See every notification', 1, notifications, lambda: page.get_by_role('heading', name='Notifications').count())
+
+        async def read_new():
+            await press(chat())
+            await press(page.get_by_role('link', name=re.compile(r', \d+ unread')))
+        await task('Read a new message', 2, read_new, lambda: page.get_by_label('Message', exact=True).count())
+
+        async def reply():
+            await press(chat())
+            await press(page.get_by_role('link', name=re.compile('^' + re.escape(conversation_name(direct)))))
+            await page.get_by_label('Message', exact=True).locator('visible=true').first.fill('Thanks, see you then.')
+            await press(page.get_by_role('button', name='Send message'))
+        await task('Reply in a conversation', 3, reply, lambda: page.get_by_text('Thanks, see you then.', exact=True).count())
+
+        async def share():
+            await page.goto(BASE + claim['uri'].replace('at://', '/at/'), wait_until='networkidle')
+            await press(page.get_by_role('button', name=re.compile('^More for this')))
+            await press(page.get_by_role('menuitem', name='Send in a message'))
+            await press(page.get_by_role('link', name=re.compile('^' + re.escape(conversation_name(direct)))))
+            await page.get_by_label('Message', exact=True).locator('visible=true').first.fill('This one.')
+            await press(page.get_by_role('button', name='Send message'))
+        await task('Share the record you are reading in a conversation', 4, share, lambda: page.get_by_text('This one.', exact=True).count())
+
+        async def start_chat():
+            await press(chat())
+            await press(page.get_by_role('button', name='New chat'))
+            await press(page.get_by_role('checkbox', name=re.compile('^' + re.escape(names[alone[0]]))))
+            await press(page.get_by_role('button', name=re.compile('^Chat with ')))
+            await page.get_by_label('Message', exact=True).locator('visible=true').first.fill('Hello.')
+            await press(page.get_by_role('button', name='Send message'))
+        await task('Start a conversation with an account', 5, start_chat, lambda: page.get_by_text('Hello.', exact=True).count())
 
         async def scope_map():
             await press(profile())

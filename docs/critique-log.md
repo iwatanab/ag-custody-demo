@@ -3,6 +3,30 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 7: notifications and chat (December 2026)
+
+A Notifications tab joined Home's inbox, and chat arrived, built on atproto
+Spaces (public beta since 1 December) and shaped after Bluesky's chat: five
+tabs, each counting what it means (docs/UX.md, section 6).
+
+Automated: 696 screens at four widths and three themes; the first run found
+18 failing (the two must-fix rows below), and after the fixes 696 screens
+pass. Smoke: 47 of 47 steps, no page or console errors. Tasks: 22 of 22
+within budget, five of them new. Unit tests: 170, among them every demo
+account's conversations and the privacy of spaces. iOS and Android bundles
+compile.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| New chat, every width and theme | A disabled primary button, "Choose who to chat with", put white on pale blue (1.65 to 1.95:1). | 8 | must fix | The button appears once someone is chosen; until then the line above the list says what to do. |
+| Notifications, phones | A record's headline on its own line was a 17 px link. | 8 | must fix | A 24 px link line. |
+| New chat, phones | "Next" in the header was squeezed into its 33 px slot and cut off. | 7 | must fix | A full-width button docked above the tab bar. |
+| A new or short conversation | The composer floated under the last message, halfway up the screen. | 7 | should fix | The messages take at least a screen, so the composer sits at the bottom. |
+| Conversation, on opening | The last message could sit half under the composer: the page grew after it scrolled to the end. | 7 | should fix | It scrolls to the end again once pictures and fonts settle. |
+| Record types | The chat message type would have been offered as a record for your public repo. | P5 | must fix | Types that live only in spaces are kept out of the repo's types (`spaceRecordTypes`, tested). |
+| Vocabulary | A comment used a demo-data noun and two demo names as an example. | – | must fix | Reworded: "A", "A and B". |
+| Navigation | Three counts could blur into one. | P12, 17 | note | Home counts what waits for an answer, Chat unread conversations, Notifications what is new; each says so in words. |
+
 ## Round 6: a Hypercerts app for everyone (December 2026)
 
 The first principles were rewritten around what Hypercerts are for, and the

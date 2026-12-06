@@ -12,7 +12,7 @@ import {usePathname, useRouter} from 'expo-router'
 import {atoms as a, useTheme} from '#/alf'
 import {tones} from '#/alf/tones'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Copy, EntityFollow, type Icon, Lexicon, Like, LinkIcon, Pencil, Reply, Repost, Trash} from '#/components/icons'
+import {Chat, Copy, EntityFollow, type Icon, Lexicon, Like, LinkIcon, Pencil, Reply, Repost, Trash} from '#/components/icons'
 import {type MenuItem, MenuButton} from '#/components/Menu'
 import {useToast} from '#/components/Toast'
 import {Text} from '#/components/Typography'
@@ -111,6 +111,7 @@ export function ActionBar({record}: {record: AtRecord}) {
       },
     })
   if (IS_WEB && Platform.OS === 'web') items.push({label: 'Copy link', icon: LinkIcon, onPress: () => copy(window.location.origin + recordHref(record.uri), 'Link')})
+  items.push({label: 'Send in a message', icon: Chat, onPress: () => router.push(`/messages?share=${encodeURIComponent(record.uri)}` as never)})
   items.push({label: 'Copy AT-URI', icon: Copy, onPress: () => copy(record.uri, 'AT-URI')})
   items.push({label: 'View the lexicon', icon: Lexicon, onPress: () => router.push(lexiconHref(collection) as never)})
   if (own) items.push({label: `Delete ${type}`, icon: Trash, destructive: true, onPress: () => (byOthers ? setConfirming(true) : remove())})

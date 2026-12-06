@@ -11,7 +11,7 @@ import {tones} from '#/alf/tones'
 import {Plus} from '#/components/icons'
 import {useShellLayout} from '#/shell/context'
 
-const HIDDEN = [/^\/new/, /\/edit$/, /^\/locations/, /^\/settings/]
+const HIDDEN = [/^\/new/, /\/edit$/, /^\/locations/, /^\/settings/, /^\/messages/]
 
 export function ComposeButton() {
   const t = useTheme()

@@ -1,0 +1,509 @@
+[
+ {
+  "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265",
+  "authority": "did:plc:67loenp5xdxq477lll4i6hcx",
+  "type": "com.example.chat",
+  "key": "3mhd4qo532265",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:67loenp5xdxq477lll4i6hcx",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-03-18T09:00:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat.message/3mhd5ckdmk266",
+    "cid": "bafyreidnbnqyip7te46akefpqu5xvzbiowtvjpdhnibcmg6x77rj44qbe4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Cores from all six fields are in. Results in about three weeks.",
+     "createdAt": "2026-03-18T09:10:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3mhdj22n42267",
+    "cid": "bafyreif6rawarhmt37h2abbeaqbzvgroy4a4kdjcahip5gw7sqqstaeafu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Thanks. Same depths as last time, 0–30 cm?",
+     "createdAt": "2026-03-18T12:40:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat.message/3mhdkgr5hs26a",
+    "cid": "bafyreianhii5lxbjmhleybo6haego2kbnt226nxfty4xupivi3muk37him",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Yes, 0–30 cm, with bulk density on every composite so carbon can be reported by mass.",
+     "createdAt": "2026-03-18T13:05:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat.message/3mjkfqjbg226b",
+    "cid": "bafyreicgwoc3mrtie3f4t43ho4oetzdmtxzbp5w7fo4tvnap2iljbejfya",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The report is posted, and each field has its measurements.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.attachment/3mjkemqud224q",
+      "cid": "bafyreie2ja5c55rjrkddn7fbq5of233op2ixirvc4o2quddyxfgx6drf6a"
+     },
+     "createdAt": "2026-04-15T17:20:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3mjlufme3c26c",
+    "cid": "bafyreihjthcrzvfdhx4afd5plfwjosgl6grz2tp46f4xtbxptefzv2lgo4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Creek bottom bulk density looks high. Compaction from the wet harvest last fall?",
+     "createdAt": "2026-04-16T07:15:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat.message/3mjm7ccdqk26d",
+    "cid": "bafyreig2ea3j3ty7uq5l7f543zqzzbasvqd33bd5w6a25si4rv5p3eziwi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Likely. It is within range for that soil, but worth sampling again there next spring.",
+     "createdAt": "2026-04-16T10:30:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:67loenp5xdxq477lll4i6hcx/com.example.chat/3mhd4qo532265/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3mjmb3jfik26e",
+    "cid": "bafyreicwnkkb7mguhxcmdwd3u72hcjmqb4fg3dvuxmifo3izzrzshsovtu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Will do. Put me down for March again.",
+     "createdAt": "2026-04-16T11:02:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f",
+  "authority": "did:plc:rasmyfpdymrul7p7zgff7gfn",
+  "type": "com.example.chat",
+  "key": "3miitqi2d226f",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:rasmyfpdymrul7p7zgff7gfn",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-04-02T09:00:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat.message/3miiuuahg226g",
+    "cid": "bafyreiavtfcmmurqqcyyxtm6ifwfhav5cmjirfr2e2z7errrbmxqmx2rxa",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "We found a 2.1-acre overlap on Creek bottom with another registered source. The details are in the evaluation.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/org.hypercerts.context.evaluation/3miitqi2d2242",
+      "cid": "bafyreicngdmv3hfjzzzk2bevlasif2ujo4xtfqgqbu5aod5zzlwgynywki"
+     },
+     "createdAt": "2026-04-02T09:20:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3mijkeodhs26h",
+    "cid": "bafyreib7k5jtojtrwndhbywnltkxruziehvtgznjjomif2c3zjrsp5d4ja",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "That is the old fence line. The creek moved after the 2019 flood; I will redraw the east side to follow it.",
+     "createdAt": "2026-04-02T15:45:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3miszjdd5k26i",
+    "cid": "bafyreibspayt4ykhuju22l76ku3od5cqzoxfos3uq3y5zvbxshq73sn6yq",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The corrected boundary is up.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/app.certified.location/3mbnym4skk22a",
+      "cid": "bafyreienfn42pjxx3ysvojgyl67zqxavzg6xfgfplmsvanustffq7vagqe"
+     },
+     "createdAt": "2026-04-06T10:10:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat.message/3mj2iokv7k26j",
+    "cid": "bafyreigdknjuusxkaifniggjcom3wxln4yh2uopyvkpbqydcdvpbrxpga4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Checked again: no overlap. Creek bottom is registered for 2026.",
+     "createdAt": "2026-04-09T09:30:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat.message/3n3lvuzefc26k",
+    "cid": "bafyreibfdo4kd7aev6huokbagogk4vh5msl4z6zr4yx6dhhyefot6vahqi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The stacking check for the cooperative premium and the carbon claim is posted.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/org.hypercerts.context.evaluation/3n3lv272l224d",
+      "cid": "bafyreiguttpx66otj5c6a5xpyb7ext3k4yvle3rssa5z4wzrjcrbrqrl2m"
+     },
+     "createdAt": "2026-12-01T09:15:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:rasmyfpdymrul7p7zgff7gfn/com.example.chat/3miitqi2d226f/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n3mudkj7226l",
+    "cid": "bafyreifelq4x33svnzpdmp3ncilaagp4m52337frshk32m2655whsqjkwu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Thanks, I will read it this week.",
+     "createdAt": "2026-12-01T18:20:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m",
+  "authority": "did:plc:4w5gliriwd4ua65qg6lbs4lu",
+  "type": "com.example.chat",
+  "key": "3mibcdpo3226m",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:4w5gliriwd4ua65qg6lbs4lu",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-03-30T09:00:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat.message/3mibdzebpk26n",
+    "cid": "bafyreif45kr6dqolzazuiqjb76gsndianq3qh3ru2auh3ub2ialiq3kyqi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Here is the 2026 nutrient plan for the three corn fields.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/org.hypercerts.context.attachment/3mibcdpo3224r",
+      "cid": "bafyreifgtpajdp2uu2hqiq2ndjsgz3ganuypt7muf3g7mxpeejbbx252qe"
+     },
+     "createdAt": "2026-03-30T09:30:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3midlk6hpk26o",
+    "cid": "bafyreieyff4iqys7gpl2ayfwb4ldibjy6ovyyex5ii3go6urbkukfgtvpy",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Looks good. Same split as last year?",
+     "createdAt": "2026-03-31T06:50:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat.message/3midqc67ec26p",
+    "cid": "bafyreib3daaqbuet7tjl5qa5lios5ipbl3w46kcho6bwsj62v2gakv2qbi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Same split: a third banded at planting, the rest at V6, set by the nitrate tests.",
+     "createdAt": "2026-03-31T08:15:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3mo4imaul226q",
+    "cid": "bafyreidygun4g7tqwgw3ols3lwdmmiilsb3n3mlgjuddk3qcci23nb7dza",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Nitrate tests are back. Sidedressing West 40 on Thursday.",
+     "createdAt": "2026-06-12T19:40:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat.message/3mp43zl6g226r",
+    "cid": "bafyreibyvdpfj7hmpv5zggbqjotfshmfo6jktns43qytcfnyn52cuh6hl4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "I wrote up the evaluation. Rates came in under the plan’s ceiling on every field.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/org.hypercerts.context.evaluation/3mp42vsrd224s",
+      "cid": "bafyreiah26qncl2xto36n5f7hvvlvjghmyjhghhfssou6j6w5m5oou5fwq"
+     },
+     "createdAt": "2026-06-25T09:20:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat/3mibcdpo3226m/did:plc:4w5gliriwd4ua65qg6lbs4lu/com.example.chat.message/3n3u66w52s26s",
+    "cid": "bafyreib6ecfermavfpeyntqd2bexo42fr2gfjrdaiim35wywkgoirwikyu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Saw Halvard’s statement, congratulations. When you have a minute, acknowledge the nitrogen evaluation so it shows on the claim.",
+     "createdAt": "2026-12-04T16:05:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t",
+  "authority": "did:plc:5n2gvx2z3y372abfp4zfloj4",
+  "type": "com.example.chat",
+  "key": "3n2b6s6thk26t",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:5n2gvx2z3y372abfp4zfloj4",
+   "did:plc:rjtacfjrke7exdxudjg7didp",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-11-14T09:30:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat.message/3n2bahth4226u",
+    "cid": "bafyreiarrne3k7blfatgnzsvs5gezki2cx2nh5bbhllgrtrnzcgkykhwpi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Starting verification of the 2026 season. Ken, could you share the planter and yield monitor exports?",
+     "createdAt": "2026-11-14T10:00:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n2bpkmxuk26v",
+    "cid": "bafyreicbm3zk7xez6e5w2mllqkrx6qypn6vjswdmvzsxubqk2w6lryzrlm",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Both are on the claims. Here is the planter export.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mlipjdao223u",
+      "cid": "bafyreigvwowmmb7greaqwzavyqxrfwa2uh5mbjjaqiacesfbhrgscnbg5u"
+     },
+     "createdAt": "2026-11-14T14:30:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n2bpmg6wc26w",
+    "cid": "bafyreie6lbxzmtlyul3zdbwa2mcw7javktdi2uspmp4vx6733odnfvneh4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "And the yield export.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mzsyimiu223x",
+      "cid": "bafyreihotzlyymyzck6lfe5wngucn3ardr7fp3wrpafvodxz4csrs5ff5q"
+     },
+     "createdAt": "2026-11-14T14:31:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:rjtacfjrke7exdxudjg7didp/com.example.chat.message/3n37nv7tr226x",
+    "cid": "bafyreibqt6jwjrrxh2e7lr4bmsjzc427gkuvcba2uyqyin4irirgzpi74a",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "I revised the no-till evaluation: the April signal was rolled rye, not tillage.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.evaluation/3mo3ettrl224z",
+      "cid": "bafyreihuooifhvedsiwzdo7rlqtru3w4quh2tf5biixvpayewhzibc6cri"
+     },
+     "createdAt": "2026-11-26T12:20:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:rjtacfjrke7exdxudjg7didp/com.example.chat.message/3n37o65wzs26y",
+    "cid": "bafyreidqprgyr56ap75dejlittl2zl7lrqqh3bhlwmclrgdrmqf4aobc5q",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The full report for the year.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.attachment/3n37mrhgo225b",
+      "cid": "bafyreia2zahweehw657y4parmtdyrqx5223jwdgksbhvmfh32f6yu2qv2q"
+     },
+     "createdAt": "2026-11-26T12:25:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat.message/3n3r5ain6k26z",
+    "cid": "bafyreih5sl54ldkzpeji6f345gkw3czi5f4iqooahhxl45bsxayifbokxq",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The statement is posted and the badge is awarded: reasonable assurance on all six fields.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/org.hypercerts.context.attachment/3n3r4omgn225g",
+      "cid": "bafyreiehx5mwsejcs7hrmlr7nvyudw7cepm4g2o2zyrudliptrhnf6765i"
+     },
+     "createdAt": "2026-12-03T11:10:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2b6s6thk26t/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n3tfd6zq2272",
+    "cid": "bafyreiedxkvzmtpszgn72bfls3qon26zotcpjjqhragaryuoawj5ffawee",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Accepted the badge. Thank you both.",
+     "createdAt": "2026-12-04T08:40:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat/3n2l6ya2t2273",
+  "authority": "did:plc:xeop745gp63kwzgez5iq47cu",
+  "type": "com.example.chat",
+  "key": "3n2l6ya2t2273",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:xeop745gp63kwzgez5iq47cu",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-11-18T09:00:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat/3n2l6ya2t2273/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat.message/3n2la3yhw2274",
+    "cid": "bafyreicjhuqqiuvwmnui2an7jkat5soft6gs376rxwesy4ky2phd7i6cxi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Your cover crop practice checks out on every enrolled acre.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/org.hypercerts.context.evaluation/3n2l6ya2t225h",
+      "cid": "bafyreidoizohhgrxy6d2j6jx3ba7uglphxpwajbnkbidis6i4u2vyeoena"
+     },
+     "createdAt": "2026-11-18T09:20:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat/3n2l6ya2t2273/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat.message/3n32t436bk275",
+    "cid": "bafyreigriii7kuenyfecd6axu3if6b544mmdn72u77vbaojaulbf7emmaq",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The cost-share check is in the mail.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/org.hypercerts.funding.receipt/3n32st52ys25i",
+      "cid": "bafyreibkom67cvtkqd4c63rt3nc3mhozlt3dzf47nxxoibk75n4bycnskm"
+     },
+     "createdAt": "2026-11-24T14:10:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:xeop745gp63kwzgez5iq47cu/com.example.chat/3n2l6ya2t2273/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n33eybprk276",
+    "cid": "bafyreigj4l2xt6eurg4rp7bzlynpvjzp2fti5hq72kckg2vwcd3akin3l4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Received, thank you. Same enrollment next year.",
+     "createdAt": "2026-11-24T19:30:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277",
+  "authority": "did:plc:2oezfpznyjdrr2cuzywzq6fi",
+  "type": "com.example.chat",
+  "key": "3mzx3auet2277",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:2oezfpznyjdrr2cuzywzq6fi",
+   "did:plc:zpht7fegerxhn6gqajkpc2ve"
+  ],
+  "createdAt": "2026-11-10T09:00:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat.message/3mzx43oonc27a",
+    "cid": "bafyreidn7puj5ncaxmeg6u6yqae3w4m6i5yvk77zkk3o4hb6hir2dyekty",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Scale tickets are in: 61,840 bushels delivered.",
+     "createdAt": "2026-11-10T09:15:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat.message/3n24qucukk27b",
+    "cid": "bafyreidqinhpdt5xembvyvinbldcxhayryda4thlv4qffdkwletuzbyobu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Your harvest claim is in the premium program.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.collection/3n24qcgnz225k",
+      "cid": "bafyreibekuea2zomch7v7qyxcmwxa6daddil4ikia3q7vedjkalqp5bkte"
+     },
+     "createdAt": "2026-11-12T15:10:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat.message/3n3p5sxg4c27c",
+    "cid": "bafyreigkc3ctgjqmc2lsmjimbqpzhfatwjigstkopiuijct76inwspgoa4",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "The premium is paid.",
+     "embed": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.funding.receipt/3n3p5jzctk25l",
+      "cid": "bafyreif4njyg7gdtqwupskbbrxj4s5nspbl5yoz5oerkpdylzmqkfwsirq"
+     },
+     "createdAt": "2026-12-02T16:15:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277/did:plc:zpht7fegerxhn6gqajkpc2ve/com.example.chat.message/3n3pdopku227d",
+    "cid": "bafyreiam327zukznzc5pi4uwr57bopfy2kyae6dulgkbqgrn7oq75vm7fe",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Got it. Thanks.",
+     "createdAt": "2026-12-02T18:00:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat/3mzx3auet2277/did:plc:2oezfpznyjdrr2cuzywzq6fi/com.example.chat.message/3n3w3wsqik27e",
+    "cid": "bafyreict4lwyfgs6bmbpy2ckd2zmr5j3fpyv2jdcllisg5cql4fjetjzfy",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Signup for the 2027 premium opens in January. Want us to hold your spot?",
+     "createdAt": "2026-12-05T10:30:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2qblplxk27f",
+  "authority": "did:plc:5n2gvx2z3y372abfp4zfloj4",
+  "type": "com.example.chat",
+  "key": "3n2qblplxk27f",
+  "policy": "memberspace",
+  "members": [
+   "did:plc:5n2gvx2z3y372abfp4zfloj4",
+   "did:plc:rjtacfjrke7exdxudjg7didp"
+  ],
+  "createdAt": "2026-11-20T09:30:00.000Z",
+  "records": [
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2qblplxk27f/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat.message/3n2qdbe7m227g",
+    "cid": "bafyreicltxhbztgvpiokmz7cxb3ax5ncnhliv5fr4bwdrkew4viikhsqxu",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Running soil carbon again on three fields from the source data. Can you send the model inputs?",
+     "createdAt": "2026-11-20T10:00:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2qblplxk27f/did:plc:rjtacfjrke7exdxudjg7didp/com.example.chat.message/3n2qoyuj3k27h",
+    "cid": "bafyreifuj6kdsweggpajs2jx2ftmjhclhvuii3r42pxeru3xdymzg62kwi",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "Sent through the usual channel. Creek bottom uses the corrected boundary.",
+     "createdAt": "2026-11-20T13:30:00.000Z"
+    }
+   },
+   {
+    "uri": "at:space/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat/3n2qblplxk27f/did:plc:5n2gvx2z3y372abfp4zfloj4/com.example.chat.message/3n3bt6j7l227i",
+    "cid": "bafyreiasgh2nl7kljrzv477j3cy2mkfo2erdsfu7ria2geuns5wtscyxjy",
+    "value": {
+     "$type": "com.example.chat.message",
+     "text": "All three agree within 4%.",
+     "createdAt": "2026-11-27T09:00:00.000Z"
+    }
+   }
+  ]
+ }
+]

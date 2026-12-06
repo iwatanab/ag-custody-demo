@@ -1,12 +1,17 @@
 import {describe, expect, it} from 'vitest'
 
-import {propertyName, recordTypes, SECTIONS, TYPE_NAMES, TYPE_ORDER, typeName} from '#/lexicon'
+import {propertyName, recordTypes, SECTIONS, spaceRecordTypes, TYPE_NAMES, TYPE_ORDER, typeName} from '#/lexicon'
 
 describe('record type names', () => {
   const nsids = recordTypes.map(t => t.nsid).filter(n => !n.startsWith('pub.leaflet.'))
 
   it('name every record type the lexicons define, and nothing else', () => {
-    expect(Object.keys(TYPE_NAMES).sort()).toEqual(nsids.sort())
+    expect(Object.keys(TYPE_NAMES).sort()).toEqual([...nsids, ...spaceRecordTypes].sort())
+  })
+
+  it('keep records that live only in spaces out of the types a repo record can be', () => {
+    expect([...spaceRecordTypes]).toEqual(['com.example.chat.message'])
+    for (const t of spaceRecordTypes) expect(TYPE_ORDER).not.toContain(t)
   })
 
   it('place every record type in exactly one documented section', () => {
@@ -74,7 +79,12 @@ describe('navigation', () => {
   const viewer = 'did:plc:viewer'
   it('puts each page in exactly one place', () => {
     expect(placeOf('/', viewer)).toBe('home')
-    expect(placeOf('/notifications', viewer)).toBe('home')
+    expect(placeOf('/notifications', viewer)).toBe('notifications')
+    expect(placeOf('/notifications?tab=answer', viewer)).toBe('notifications')
+    expect(placeOf('/messages', viewer)).toBe('chat')
+    expect(placeOf('/messages/new?to=did:plc:other', viewer)).toBe('chat')
+    expect(placeOf('/messages/did:plc:other/3abc', viewer)).toBe('chat')
+    expect(placeOf('/messageboard', viewer)).toBeUndefined()
     expect(placeOf('/at/did:plc:other/org.hypercerts.claim.activity/3abc', viewer)).toBeUndefined()
     expect(placeOf(`/at/${viewer}/org.hypercerts.claim.activity/3abc`, viewer)).toBe('profile')
     expect(placeOf('/search', viewer)).toBe('explore')

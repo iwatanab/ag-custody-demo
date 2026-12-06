@@ -17,8 +17,9 @@ principle wins.
    `python3 scripts/critique.py --all-widths --all-themes` before a pull
    request. It signs in as the account the demo PDS hosts, visits Home,
    Explore and its views, every account's profile (whose Work tab is the
-   list that account's own Home shows) and the first record of every
-   collection, and writes screenshots,
+   list that account's own Home shows), Notifications, Chat (the list, a
+   direct and a group conversation, a new one and a draft) and the first
+   record of every collection, and writes screenshots,
    one contact sheet per width and theme, and `report.md` to
    `shots/critique/`.
 3. Review the contact sheets and a few full pages (`--full`) against the
@@ -70,6 +71,11 @@ data set.
 | Stop following an account, and follow it again | 3 |
 | Find a record by searching | 2 |
 | Write a measurement about an activity claim | 6 |
+| See every notification | 1 |
+| Read a new message | 2 |
+| Reply in a conversation | 3 |
+| Share the record you are reading in a conversation | 4 |
+| Start a conversation with an account | 5 |
 | Open the map of one activity claim | 3 |
 
 Add a task when a new kind of view or action is added; lower a budget when
@@ -85,8 +91,11 @@ and 16).
 `python3 scripts/smoke.py` does every kind of write once, in a browser at
 phone and then desktop width: sign in (a wrong password, then the right
 one), like, repost, follow another account's record, copy, answer one
-record and a run, withdraw an answer from the record it answers, profile
-tabs and filters, edit, delete (with and without other accounts' records citing
+record and a run, withdraw an answer from the record it answers,
+notifications (new ones marked, the count cleared), send a message and
+delete it, share a record in a conversation, start a group conversation,
+message an account from its profile, profile tabs and filters, edit,
+delete (with and without other accounts' records citing
 it), drafts, values in use, Today, search and recent searches, keyboard
 shortcuts, menus and the CSV download. Each write's Undo is pressed and its
 result checked. Any failed step, page error or console error fails the run.

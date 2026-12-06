@@ -9,8 +9,10 @@ web, iOS and Android from one codebase.
 It is one app for everyone on a Hypercerts network: whoever did the work,
 contributed to it, measured, assessed, gathered or funded it, and whoever
 only reads. Every account gets the same screens, filled by what it has done:
-what waits for its answer, the work it is tied to and how, and what others
-wrote about it.
+what waits for its answer, the work it is tied to and how, what others
+wrote about it, and its conversations, held in
+[atproto spaces](https://atproto.com/guides/spaces) that only their members
+can read.
 
 The app runs its own demo PDS and network from data kept in this repo. Every
 demo record validates against `@hypercerts-org/lexicon` 2.1.0, and the app is
@@ -51,7 +53,11 @@ python3 scripts/smoke.py              # every write and its undo, no page errors
 | Screen | Route | What it presents |
 | --- | --- | --- |
 | Sign in | any, signed out | Sign in to an account the demo PDS hosts |
-| Home | `/` | Yours. First, what waits for your answer: only the lexicons' own cases (an evaluation of your record, a collection gathering it, an activity claim naming you, a badge award), answered in place, one account's records of a kind at once; the count is on the Home tab everywhere. Then the work you are tied to (wrote, contributed, wrote about, named, gathered, funded, following), the most recently active first, each card saying how and what was last written about it. `/notifications` opens Home |
+| Home | `/` | Yours. First, what waits for your answer: only the lexicons' own cases (an evaluation of your record, a collection gathering it, an activity claim naming you, a badge award), answered in place, one account's records of a kind at once; the count is on the Home tab everywhere. Then the work you are tied to (wrote, contributed, wrote about, named, gathered, funded, following), the most recently active first, each card saying how and what was last written about it |
+| Notifications | `/notifications` | Everything other accounts wrote about the account or its records, likes, reposts and follows included, newest first and grouped ("and 2 others"; a run of one account's records as one). What came since the account last looked is marked "New" and counted on the bell. A second tab (`?tab=answer`) holds what waits for an answer, answered in place as on Home |
+| Chat | `/messages` | The account's conversations, after Bluesky's chat: each with the last message, its time and an unread mark, the most recently active first; the Chat tab counts those with unread messages. `?share=` picks a conversation to share a record in |
+| Conversation | `/messages/{authority}/{key}` | A conversation: an atproto space of type `com.example.chat` whose members each write messages to their own repo in it. Who can read it is said at its top. Messages in bubbles by day and run, yours on the right; a shared record as a card; your messages can be deleted, with Undo |
+| New chat | `/messages/new`, `?to=` | Choose one account, or several for a group; a direct conversation that exists already opens instead. The first message starts the conversation. Every other account's profile has a Message button that lands here |
 | Explore | `/search` | The network's. Search (accounts, then records by type), with its views beside it: Map, By date, Measurements and Collections, all taking `?of=` a record, collection or account. Without a query: the network's work, newest activity first, the metrics measured and every account |
 | Any record | `/at/{did}/{collection}/{rkey}` | The record, its answer controls and action bar, the records that reference it grouped by type with their answers under them, and the raw record (folded). Activity claims and collections say who wrote about them (what and how much each funded) and each contributor's answer to being named. `?cid=` shows an earlier version that a strong reference is pinned to |
 | New record | `/new`, `/new/{nsid}` | Recently used types, then every record type in the documentation's sections; `?about=` lists only the types that can point at a record or account. The editor is generated from the lexicon, suggests the values already in use for a property, keeps drafts, checks the record as it is written, and before writing shows it exactly as stored, says it is public and names the accounts it will ask to answer |
@@ -129,15 +135,19 @@ records a clearinghouse, a quantification provider, a verification body, a
 soil laboratory, a conservation district, a grain cooperative and a crop
 advisor wrote about them. All are invented; [`demo/README.md`](demo/README.md)
 says what they model. `scripts/build-demo.mjs` builds them into `src/demo/`
-(`npm run demo:build`); the tests check that every record validates, that
-every strong reference carries its target's CID, and that every blob is
-bundled under the CID of its bytes. Profile pictures and the organizations'
+(`npm run demo:build`), with seven conversations held in spaces
+(`src/demo/spaces.json`), one of which the signed-in account is not a member
+of and cannot see; the tests check that every record and message validates,
+that every strong reference carries its target's CID, that every blob is
+bundled under the CID of its bytes, and that nothing in a space reaches the
+public repos. Profile pictures and the organizations'
 logos are drawn by `python3 demo/images.py`.
 
 ## Layout
 
 ```
 demo/            the demo data's subject matter, and nothing else
+lexicons/        the app's own lexicons (chat in spaces), with the Hypercerts lexicons bundled at build
 src/alf          tokens, themes, breakpoints, fonts, accessible tones
 src/components   Layout, Button, Text, Input, TabBar, Avatar, Logo, icons
 src/shell        left nav, right rail, bottom bar, drawer

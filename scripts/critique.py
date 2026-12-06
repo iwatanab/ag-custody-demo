@@ -26,7 +26,9 @@ Writes screenshots, one contact sheet per width and theme, and report.md to
 
 Routes are chosen from the demo data without naming anything in it: Home,
 Explore and its views, every account's profile (whose Work tab is the list
-that account's own Home shows), and the first record of every collection.
+that account's own Home shows), Notifications, Chat (the list, a direct and a
+group conversation, a new one and a draft), and the first record of every
+collection.
 """
 import argparse
 import asyncio
@@ -54,6 +56,13 @@ def default_routes():
               '/settings', f'/timeline?of={viewer}', '/new', '/new/org.hypercerts.claim.activity']
     # Every account's profile: its Work tab is the work list its own Home would show (docs/PRINCIPLES.md, 4).
     routes += [f'/at/{did}' for did in demo('identities.json')]
+    # Notifications, and chat: the list, a direct and a group conversation, a new one, and a draft to one account.
+    chats = [s for s in demo('spaces.json') if viewer in s['members']]
+    routes += ['/notifications', '/notifications?tab=answer', '/messages', '/messages/new']
+    routes += [f"/messages/{s['authority']}/{s['key']}" for s in [next(s for s in chats if len(s['members']) == 2), next(s for s in chats if len(s['members']) > 2)]]
+    others = [d for d in demo('identities.json') if d != viewer and not any(set(s['members']) == {viewer, d} for s in chats)]
+    if others:
+        routes.append(f'/messages/new?to={others[0]}')
     seen = set()
     for r in records:
         _, _, repo, collection, rkey = r['uri'].split('/', 4)

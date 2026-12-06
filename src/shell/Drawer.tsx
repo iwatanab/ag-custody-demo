@@ -13,7 +13,7 @@ import {Divider} from '#/components/Divider'
 import {Link} from '#/components/Link'
 import {Logo} from '#/components/Logo'
 import {Text} from '#/components/Typography'
-import {useWaitingCount, waitingLabel} from '#/hypercert/Responses'
+import {badgeLabel, useNavBadges} from '#/shell/badges'
 import {badgeText, navItems} from '#/shell/nav'
 import {useShell} from '#/shell/context'
 import {useStore} from '#/state/store'
@@ -25,7 +25,7 @@ export function Drawer() {
   const store = useStore()
   const path = usePathname()
   const insets = useSafeAreaInsets()
-  const waiting = useWaitingCount()
+  const badges = useNavBadges()
   if (!drawerOpen) return null
   const did = store.viewer
   return (
@@ -57,15 +57,15 @@ export function Drawer() {
               <Link
                 key={item.key}
                 to={item.href}
-                label={item.key === 'home' ? waitingLabel(item.label, waiting) : item.label}
+                label={badgeLabel(item.key, item.label, badges[item.key])}
                 selected={selected}
                 onNavigate={() => setDrawerOpen(false)}
                 style={[a.flex_row, a.align_center, a.gap_md, {paddingVertical: 10}]}>
                 <Icon size="lg" filled={selected} style={t.atoms.text} />
                 <Text style={[a.text_xl, selected ? a.font_bold : a.font_normal]}>{item.label}</Text>
-                {item.key === 'home' && waiting > 0 && (
+                {(badges[item.key] ?? 0) > 0 && (
                   <View style={[a.rounded_full, a.px_sm, {backgroundColor: tones(t).primarySolid, paddingVertical: 1}]}>
-                    <Text style={[a.text_xs, a.font_bold, {color: t.palette.white}]}>{badgeText(waiting)}</Text>
+                    <Text style={[a.text_xs, a.font_bold, {color: t.palette.white}]}>{badgeText(badges[item.key] ?? 0)}</Text>
                   </View>
                 )}
               </Link>

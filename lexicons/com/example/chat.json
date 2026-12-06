@@ -1,0 +1,14 @@
+{
+  "lexicon": 1,
+  "id": "com.example.chat",
+  "description": "A conversation among accounts, held in an atproto space.",
+  "defs": {
+    "main": {
+      "type": "space",
+      "key": "tid",
+      "title": "Chat",
+      "description": "A conversation among the space's members. Each member writes messages to its own repo in the space; only members can read them. Space data is not encrypted.",
+      "collections": ["com.example.chat.message"]
+    }
+  }
+}

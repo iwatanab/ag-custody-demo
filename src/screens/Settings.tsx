@@ -16,6 +16,7 @@ import {H2, Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {download} from '#/lib/download'
 import {useShell} from '#/shell/context'
+import {useChats} from '#/state/spaces'
 import {useSession, useStore} from '#/state/store'
 
 function Segmented<T extends string>({label, options, value, onChange}: {label: string; options: {value: T; label: string}[]; value: T; onChange: (v: T) => void}) {
@@ -48,6 +49,9 @@ export function SettingsScreen() {
   const gutters = useGutters([0, 'base'])
   const {colorMode, setColorMode, darkTheme, setDarkTheme} = useShell()
   const store = useStore()
+  const chats = useChats()
+  const chatWrites = Object.keys(chats.checkpoint().records).length
+  const deviceWrites = store.writeCount + chatWrites
   const {signOut} = useSession()
   const [discarding, setDiscarding] = useState(false)
   const did = store.viewer
@@ -101,7 +105,7 @@ export function SettingsScreen() {
                 <ButtonText>Download records</ButtonText>
               </Button>
             )}
-            {store.writeCount > 0 && !discarding && (
+            {deviceWrites > 0 && !discarding && (
               <Button label="Discard changes made on this device" size="small" variant="ghost" color="secondary" onPress={() => setDiscarding(true)}>
                 <ButtonIcon icon={Trash} />
                 <ButtonText>Discard device changes</ButtonText>
@@ -111,7 +115,7 @@ export function SettingsScreen() {
           {discarding && (
             <View style={[a.gap_sm, a.p_md, a.rounded_md, a.border, t.atoms.border_contrast_medium]}>
               <Text style={[a.text_sm, a.leading_snug]}>
-                Remove the {store.writeCount} records written or changed on this device, and restore the demo repo?
+                {`Remove the ${deviceWrites} records written, changed or deleted on this device (in your repo and in your conversations), and restore the demo data?`}
               </Text>
               <View style={[a.flex_row, a.gap_sm]}>
                 <Button
@@ -120,6 +124,7 @@ export function SettingsScreen() {
                   color="negative"
                   onPress={() => {
                     store.resetWrites()
+                    chats.reset()
                     setDiscarding(false)
                   }}>
                   <ButtonText>Discard changes</ButtonText>
@@ -130,6 +135,24 @@ export function SettingsScreen() {
               </View>
             </View>
           )}
+        </View>
+        <View style={[gutters, a.py_lg, a.gap_md, a.border_t, t.atoms.border_contrast_low]}>
+          <H2 style={[a.text_lg, a.font_semi_bold]}>Your messages</H2>
+          <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]}>
+            {`${chats.mine().length} messages in ${chats.conversations.length} conversations. They are records in spaces, not in your public repo: only each conversation’s members can read them.`}
+          </Text>
+          {IS_WEB && chats.mine().length > 0 ? (
+            <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+              <Button
+                label="Download your messages as JSON"
+                size="small"
+                color="secondary"
+                onPress={() => download(`${store.handle(did)}-messages.json`, JSON.stringify(chats.mine(), null, 2))}>
+                <ButtonIcon icon={Download} />
+                <ButtonText>Download messages</ButtonText>
+              </Button>
+            </View>
+          ) : null}
         </View>
         <View style={[gutters, a.py_lg, a.gap_lg, a.border_t, t.atoms.border_contrast_low]}>
           <H2 style={[a.text_lg, a.font_semi_bold]}>Appearance</H2>

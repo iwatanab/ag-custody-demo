@@ -36,6 +36,25 @@ export function formatRelative(iso: string, now = Date.now()) {
   return d.getUTCFullYear() === new Date(now).getUTCFullYear() ? date : `${date} ${d.getUTCFullYear()}`
 }
 
+/** A day, as a conversation heads it: "Today", "Yesterday", then the date. In UTC, as stored. */
+export function formatDay(iso: string, now = Date.now()) {
+  const d = parse(iso)
+  if (!d) return iso
+  const day = (ms: number) => Math.floor(ms / 86_400_000)
+  const ago = day(now) - day(d.getTime())
+  if (ago === 0) return 'Today'
+  if (ago === 1) return 'Yesterday'
+  return formatDate(iso)
+}
+
+/** The time of day, "14:05 UTC". */
+export function formatClock(iso: string) {
+  const d = parse(iso)
+  if (!d) return iso
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
+}
+
 /** A compact range: "1 Jan – 31 Dec 2026", "10 Jan 2025 – 2 Mar 2026". */
 export function formatPeriod(start?: string, end?: string) {
   const s = start ? parse(start) : undefined

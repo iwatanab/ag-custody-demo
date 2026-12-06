@@ -1,7 +1,8 @@
 /**
  * The phone tab bar, after Bluesky's `src/view/shell/bottom-bar/` (MIT, see
  * NOTICE.md): icon buttons on a hairline-topped bar, above the safe area. What
- * waits for the viewer's answer is counted on Home (docs/PRINCIPLES.md, 12).
+ * waits for the viewer's answer is counted on Home, unread conversations on
+ * Chat and what is new on Notifications (docs/PRINCIPLES.md, 12).
  */
 import {View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
@@ -11,7 +12,7 @@ import {atoms as a, tokens, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {Link} from '#/components/Link'
 import {BOTTOM_BAR_KEYS, navItems} from '#/shell/nav'
-import {useWaitingCount, waitingLabel} from '#/hypercert/Responses'
+import {badgeLabel, useNavBadges} from '#/shell/badges'
 import {NavBadge} from '#/shell/LeftNav'
 import {useShell} from '#/shell/context'
 import {useStore} from '#/state/store'
@@ -22,7 +23,7 @@ export function BottomBar() {
   const path = usePathname()
   const {bottom} = useSafeAreaInsets()
   const {setFooterHeight} = useShell()
-  const waiting = useWaitingCount()
+  const badges = useNavBadges()
   const all = navItems(store.viewer)
   const items = BOTTOM_BAR_KEYS.map(k => all.find(i => i.key === k)!)
   return (
@@ -47,7 +48,7 @@ export function BottomBar() {
           <Link
             key={item.key}
             to={item.href}
-            label={item.key === 'home' ? waitingLabel(item.label, waiting) : item.label}
+            label={badgeLabel(item.key, item.label, badges[item.key])}
             selected={selected}
             here={path === item.href}
             style={[a.flex_1, a.align_center, a.justify_center, {paddingTop: 13, paddingBottom: 4, height: 54}]}>
@@ -62,7 +63,7 @@ export function BottomBar() {
               ) : (
                 <View>
                   <Icon width={selected ? 29 : 28} filled={selected} style={selected ? t.atoms.text : t.atoms.text_contrast_medium} />
-                  {item.key === 'home' && <NavBadge count={waiting} />}
+                  <NavBadge count={badges[item.key] ?? 0} />
                 </View>
               )}
           </Link>
