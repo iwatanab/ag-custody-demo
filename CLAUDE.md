@@ -6,6 +6,12 @@ records, and every record other accounts write about them. It runs its own
 demo PDS and network from in-repo data valid against
 `@hypercerts-org/lexicon` 2.1.0, and is not connected to any other network.
 
+It is one Hypercerts app for everyone on the network: whoever did the work,
+contributed, measured, assessed, gathered, funded or only reads. Every
+account gets the same Home (what waits for its answer, the work it is tied
+to), Explore and profile, filled only by its records and the records about
+them (`docs/PRINCIPLES.md`, `docs/UX.md`).
+
 The previous app, Custody Lab, is archived unchanged in `archive/custody-lab/`.
 
 ## Vocabulary policy (check with every change)
@@ -49,6 +55,15 @@ subject; the app must never take it on.
   version (`tests/demo.test.ts`).
 - One signed-in account (`src/demo/pds.json`). No screen acts as, or switches
   to, another account.
+- Test as every account, not only the one that signs in.
+  `tests/everyone.test.ts` builds each demo account's Home, inbox and profile
+  and checks them against `demo/expected.mjs`, which must have an entry for
+  every demo account: adding an account means saying there what it finds.
+- What a reference means comes from the property it sits in
+  (`src/lib/relations.ts`): *about*, *names*, *answers*, *uses*, *points*.
+  Only the lexicons' own cases ask for an answer (`src/lib/answers.ts`); how
+  an account is tied to work comes from `src/lib/involvement.ts`. Never decide
+  either from the type of account.
 - The design system is Bluesky's (ported in `src/alf` and `src/components`).
   Do not copy Bluesky's icons, logos or images: see `NOTICE.md`. The app's
   mark is its own (`src/components/Logo.tsx`, `scripts/icons.py`).
@@ -90,7 +105,8 @@ subject; the app must never take it on.
 
 ## Where things go
 
-- `demo/`: the demo data's subject matter, and nothing else.
+- `demo/`: the demo data's subject matter, and nothing else: `data.mjs`,
+  `images.py`, and `expected.mjs` (what each demo account finds).
 - `src/alf`: tokens, themes, breakpoints, fonts (Bluesky's ALF), `tones`.
 - `src/components`: Bluesky-style primitives (Layout, Button, Text, Input…).
 - `src/shell`: left nav, right rail, bottom bar, drawer.
@@ -101,6 +117,7 @@ subject; the app must never take it on.
   `/edit` to update one.
 - `src/state`: the session, the store (demo records plus the account's writes)
   and device storage.
-- `src/lib`: pure functions with tests (repo index and undo, timeline and
-  notification grouping, editor helpers and memory, formatting, series,
-  treemap, search, navigation, scopes, maps, image thumbnails).
+- `src/lib`: pure functions with tests (repo index and undo, relations, what
+  asks for an answer and the inbox's groups, involvement in work, editor
+  helpers and memory, formatting, series, treemap, search, navigation,
+  scopes, maps, image thumbnails).

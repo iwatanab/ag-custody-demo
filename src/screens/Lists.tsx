@@ -1,6 +1,7 @@
 /**
  * The list screens: collections, accounts, and every record of one type.
  */
+import {type ReactNode} from 'react'
 import {View} from 'react-native'
 
 import {atoms as a, useGutters, useTheme} from '#/alf'
@@ -9,9 +10,10 @@ import {Collection as CollectionIcon} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
-import {Pill} from '#/hypercert/Pills'
+import {AuthorLine, TypeLine} from '#/hypercert/AuthorLine'
 import {propertyName, typeName} from '#/lexicon'
 import {accountHref, type AtRecord, parseAtUri, recordHref} from '#/lib/at'
+import {ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 function TopHeader({title, subtitle}: {title: string; subtitle?: string}) {
@@ -27,8 +29,13 @@ function TopHeader({title, subtitle}: {title: string; subtitle?: string}) {
   )
 }
 
-/** A collection in a list: its avatar, title, type, author, description and what it holds. */
-export function CollectionItem({record, first}: {record: AtRecord; first?: boolean}) {
+/**
+ * A collection in a list: who gathered it and when come first, as on every
+ * record (docs/PRINCIPLES.md, 6); then the collection's own avatar beside its
+ * title, which the lexicon makes the collection's avatar; its description and
+ * what it holds. `footer` adds the reader's ties to it, from a list of work.
+ */
+export function CollectionItem({record, first, footer}: {record: AtRecord; first?: boolean; footer?: ReactNode}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
@@ -43,20 +50,21 @@ export function CollectionItem({record, first}: {record: AtRecord; first?: boole
   return (
     <Link
       to={recordHref(record.uri)}
-      label={`${typeName(v.$type)}: ${v.title}`}
-      style={[gutters, a.py_lg, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
+      label={`${typeName(v.$type)} by ${store.displayName(repo)}: ${v.title}`}
+      style={[gutters, a.py_md, a.flex_row, a.gap_md, !first && [a.border_t, t.atoms.border_contrast_low]]}
       hoverStyle={t.atoms.bg_contrast_25}>
-      <Avatar image={v.avatar} size={56} shape="record" colorKey={record.uri} icon={CollectionIcon} />
-      <View style={[a.flex_1, a.gap_xs, {minWidth: 0}]}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
+      <Avatar image={store.profile(repo)?.value.avatar} size={42} colorKey={repo} name={store.displayName(repo)} />
+      <View style={[a.flex_1, a.gap_sm, {minWidth: 0}]}>
+        <View style={[a.gap_2xs]}>
+          <AuthorLine did={repo} date={v.createdAt} />
+          <TypeLine collection={v.$type} extra={v.type} />
+        </View>
+        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+          {v.avatar ? <Avatar image={v.avatar} size={32} shape="record" colorKey={record.uri} icon={CollectionIcon} /> : null}
           <Text style={[a.text_lg, a.font_semi_bold, a.leading_snug, a.flex_shrink]} numberOfLines={2}>
             {v.title}
           </Text>
-          {v.type ? <Pill label={v.type} tone="primary" /> : null}
         </View>
-        <Text style={[a.text_sm, t.atoms.text_contrast_medium]} numberOfLines={1}>
-          {store.displayName(repo)} · @{store.handle(repo)}
-        </Text>
         {v.shortDescription ? (
           <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_high]} numberOfLines={3}>
             {v.shortDescription}
@@ -65,6 +73,7 @@ export function CollectionItem({record, first}: {record: AtRecord; first?: boole
         <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
           {propertyName('items')}: {[...kinds.entries()].map(([c, n]) => `${n} ${typeName(c, n).toLowerCase()}`).join(', ') || 'none'}
         </Text>
+        {footer}
       </View>
     </Link>
   )
@@ -84,6 +93,7 @@ export function CollectionsScreen() {
     <Layout.Screen>
       <TopHeader title={typeName('org.hypercerts.collection', 2)} subtitle={`${list.length} records`} />
       <Layout.Content>
+        <ExploreViews />
         {list.map((r, i) => (
           <CollectionItem key={r.uri} record={r} first={i === 0} />
         ))}

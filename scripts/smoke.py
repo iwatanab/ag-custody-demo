@@ -36,6 +36,12 @@ cited = {u for r in records if not r['uri'].startswith(f'at://{viewer}/') for u 
 # A measurement of the viewer's that no other account cites, and one of its records that others do.
 loose = next(r for r in mine if r['value']['$type'] == 'org.hypercerts.context.measurement' and r['uri'] not in cited)
 claim = next(r for r in mine if r['value']['$type'] == 'org.hypercerts.claim.activity' and r['uri'] in cited)
+# Work of another account's, which the viewer can follow.
+theirs = next(r for t in ['org.hypercerts.collection', 'org.hypercerts.claim.activity'] for r in records
+              if r['value']['$type'] == t and not r['uri'].startswith(f'at://{viewer}/'))
+# A record of another account's that the viewer has answered.
+answered = next(r['value']['subject']['uri'] for r in mine if r['value']['$type'] == 'org.hypercerts.context.acknowledgement'
+                and not r['value']['subject']['uri'].startswith(f'at://{viewer}/'))
 href = lambda r: r['uri'].replace('at://', '/at/')
 
 
@@ -89,6 +95,7 @@ async def run(width):
         await step('Sign in: a wrong password is refused, the right one accepted', sign_in)
 
         async def like_and_repost():
+            await page.goto(BASE + href(claim), wait_until='networkidle')
             await press(page.get_by_role('button', name=re.compile('^Like')))
             await press(page.get_by_role('button', name=re.compile('^Unlike')))
             await press(page.get_by_role('button', name=re.compile('^Repost')))
@@ -97,6 +104,7 @@ async def run(width):
         await step('Like and repost, each undone by the same press', like_and_repost)
 
         async def follow_record():
+            await page.goto(BASE + href(theirs), wait_until='networkidle')
             await press(page.get_by_role('button', name=re.compile('^More for this')))
             await press(page.get_by_role('menuitem', name=re.compile('^Follow this')))
             await shows(toast('^You follow this'))
@@ -112,20 +120,27 @@ async def run(width):
         await step('Copy an AT-URI from the menu', copy)
 
         async def older():
+            await page.goto(BASE + '/timeline', wait_until='networkidle')
             for _ in range(8):
                 more = page.get_by_role('button', name='Show older records')
                 if not await more.count():
                     return
                 await press(more)
             raise Exception('"Show older records" never ran out')
-        await step('Read the whole timeline', older)
+        await step('Read everything by date', older)
 
         async def waiting():
-            label = await visible(page.get_by_role('tab', name=re.compile('^Unanswered'))).get_attribute('aria-label')
-            return int(label.split(', ')[1])
+            # The Home tab says in words how many records wait for an answer.
+            link = page.get_by_role('link', name=re.compile(r'^Home, \d+ waiting for your answer$'))
+            if not await link.count():
+                return 0
+            return int(re.search(r'\d+', await visible(link).get_attribute('aria-label')).group())
 
         async def answer_all():
-            await page.goto(BASE + '/notifications?show=unanswered', wait_until='networkidle')
+            await page.goto(BASE + '/', wait_until='networkidle')
+            more = page.get_by_role('button', name=re.compile('waiting for your answer$'))
+            if await more.count():
+                await press(more)
             before = await waiting()
             run = int((await visible(page.get_by_role('button', name=re.compile('^Acknowledge all'))).get_attribute('aria-label')).split()[-1])
             await press(page.get_by_role('button', name=re.compile('^Acknowledge all')))
@@ -146,7 +161,7 @@ async def run(width):
         await step('Acknowledge one record, then undo', answer_one)
 
         async def withdraw():
-            await page.goto(BASE + '/notifications', wait_until='networkidle')
+            await page.goto(BASE + href({'uri': answered}), wait_until='networkidle')
             await press(page.get_by_role('button', name='Withdraw your answer'))
             await shows(toast('^Answer withdrawn'))
             await press(undo())
@@ -155,13 +170,17 @@ async def run(width):
 
         async def profile():
             await page.goto(BASE + f'/at/{viewer}', wait_until='networkidle')
-            await press(page.get_by_role('tab', name=re.compile('^Collections')))
+            await press(page.get_by_role('tab', name=re.compile('^About')))
+            await shows(page.get_by_text(re.compile('^What other accounts wrote about you')))
+            await press(page.get_by_role('tab', name=re.compile('^Work')))
+            await press(page.get_by_role('radio', name=re.compile('^Following')))
+            await shows(page.get_by_role('radio', name=re.compile('^Following'), checked=True))
             await press(page.get_by_role('tab', name=re.compile('^All records')))
             await press(page.get_by_role('radio', name=re.compile('^Measurements')))
             await shows(page.get_by_role('radio', name=re.compile('^Measurements'), checked=True))
             await press(page.get_by_role('link', name=re.compile('Records, by date$')))
             await shows(page.get_by_role('radiogroup', name='Record type'))
-        await step('Profile tabs, type chips and records by date', profile)
+        await step('Profile tabs, tie and type chips, and records by date', profile)
 
         async def edit():
             await page.goto(BASE + href(loose), wait_until='networkidle')
@@ -247,12 +266,13 @@ async def run(width):
         await step('Search, remember the search, run it again, clear it', search)
 
         async def views():
-            for route, check in [('/locations', page.get_by_role('button', name='Zoom in')), ('/measurements', page.get_by_role('heading', name='Measurements')),
+            for route, check in [('/search', page.get_by_role('heading', name='Explore')), ('/locations', page.get_by_role('button', name='Zoom in')),
+                                 ('/measurements', page.get_by_role('heading', name='Measurements')), ('/notifications', page.get_by_role('heading', name='Needs your answer')),
                                  ('/collections', page.get_by_role('heading', name='Collections')), ('/lexicons', page.get_by_role('heading', name='Lexicons')),
                                  ('/settings', page.get_by_role('heading', name='Settings'))]:
                 await page.goto(BASE + route, wait_until='networkidle')
                 await shows(check)
-        await step('Locations, Measurements, Collections, Lexicons and Settings open', views)
+        await step('Explore and its views, the old notifications link, Lexicons and Settings open', views)
 
         if width >= 800:
             async def keys():

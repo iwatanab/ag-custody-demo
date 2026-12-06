@@ -55,9 +55,6 @@ export type Store = {
   backlinks: (target: string) => Backlink[]
   /** Records other accounts wrote that reference the viewer's records or account. */
   inbound: () => Inbound[]
-  /** Inbound records newer than the last time the viewer looked. */
-  unread: number
-  markSeen: () => void
   createRecord: (collection: string, value: Record<string, unknown>, rkey?: string) => AtRecord
   putRecord: (uri: string, value: Record<string, unknown>) => AtRecord
   deleteRecord: (uri: string) => void
@@ -78,7 +75,6 @@ const Ctx = createContext<Store | null>(null)
 
 const WRITES_KEY = 'repo.writes'
 const SESSION_KEY = 'session'
-const SEEN_KEY = 'notifications.seenAt'
 
 /**
  * The accounts this app's PDS hosts, with their handles and passwords. A real
@@ -211,15 +207,17 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
         seen.add(b.record.uri)
         out.push({...b, target})
       }
+    // Records that name the viewer through someone else's contributor information record.
+    for (const b of index.inbound.get(viewer) ?? []) {
+      if (b.record.value.$type !== 'org.hypercerts.claim.contributorInformation') continue
+      for (const c of index.inbound.get(b.record.uri) ?? []) {
+        if (parseAtUri(c.record.uri).repo === viewer || seen.has(c.record.uri)) continue
+        seen.add(c.record.uri)
+        out.push({...c, target: viewer})
+      }
+    }
     return out.sort((x, y) => newest(x.record, y.record))
   }, [index, viewer])
-  // Until the viewer first opens notifications, the five newest count as new.
-  const [seenAt, setSeenAt] = useState<string | undefined>(() => readNow<string>(SEEN_KEY))
-  useEffect(() => {
-    read<string>(SEEN_KEY).then(v => v && setSeenAt(v))
-  }, [])
-  const seenDefault = String(inboundList[5]?.record.value.createdAt ?? '')
-  const seenAtOrDefault = seenAt ?? seenDefault
 
   const store = useMemo<Store>(() => {
     const get = (uri: string) => index.byUri.get(uri)
@@ -253,14 +251,6 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       inbound: () => {
         return inboundList
       },
-      unread: inboundList.filter(b => String(b.record.value.createdAt ?? '') > seenAtOrDefault).length,
-      markSeen: () => {
-        const latest = String(inboundList[0]?.record.value.createdAt ?? '')
-        if (latest && latest !== seenAt) {
-          setSeenAt(latest)
-          write(SEEN_KEY, latest)
-        }
-      },
       createRecord,
       putRecord,
       deleteRecord,
@@ -271,7 +261,7 @@ export function StoreProvider({viewer, children}: {viewer: string; children: Rea
       revert: (cp, uris) => update(w => revertWrites(w, cp, uris)),
       resetWrites: () => update(() => EMPTY),
     }
-  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList, seenAt, seenAtOrDefault])
+  }, [records, viewer, index, accounts, history, createRecord, putRecord, deleteRecord, update, writes, inboundList])
 
   if (!hydrated) return null
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>

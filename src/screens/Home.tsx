@@ -1,10 +1,13 @@
 /**
- * Home: the timeline (src/lib/feed.ts). What the accounts you follow wrote,
- * what anyone wrote about your records, and your own records, newest first,
- * with runs of records shown as one. What waits for your answer is counted at
- * the top.
+ * Home: yours (docs/PRINCIPLES.md, 4, 9 and 12). What waits for your answer
+ * comes first. Then every piece of work you are tied to (you wrote it,
+ * contributed to it, wrote about it, gathered it, funded it or follow it), the
+ * most recently active first, each saying how you are tied to it and what
+ * was last written about it. Every account gets this same Home; only its
+ * ties differ. Everything about your records, in date order, is Explore's
+ * By date view of you.
  */
-import {useMemo, useState} from 'react'
+import {useMemo} from 'react'
 import {View} from 'react-native'
 import {useRouter} from 'expo-router'
 
@@ -16,38 +19,11 @@ import {ChevronRight, Plus, Search} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {Logo} from '#/components/Logo'
-import {Text} from '#/components/Typography'
-import {FeedItemView} from '#/hypercert/FeedCard'
-import {unanswered} from '#/hypercert/Responses'
-import {feedOf} from '#/lib/feed'
+import {H2, Text} from '#/components/Typography'
+import {NeedsYou} from '#/hypercert/Answers'
+import {WorkList} from '#/hypercert/WorkCard'
+import {workOf} from '#/lib/involvement'
 import {useStore} from '#/state/store'
-
-const PAGE = 20
-
-/** The count of records about yours that wait for an answer, one press from the answers. */
-export function UnansweredLink() {
-  const t = useTheme()
-  const store = useStore()
-  const gutters = useGutters([0, 'base'])
-  const waiting = unanswered(store).length
-  if (!waiting) return null
-  return (
-    <Link
-      to="/notifications?show=unanswered"
-      label={`${waiting} unanswered: records about yours that you can answer`}
-      style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_sm, a.border_b, t.atoms.border_contrast_low]}
-      hoverStyle={t.atoms.bg_contrast_25}>
-      <View style={[a.rounded_full, a.align_center, a.justify_center, {minWidth: 22, height: 22, paddingHorizontal: 6, backgroundColor: tones(t).primarySolid}]}>
-        <Text style={[a.text_xs, a.font_bold, {color: t.palette.white}]}>{waiting}</Text>
-      </View>
-      <Text style={[a.text_md, a.flex_1]} numberOfLines={1}>
-        <Text style={[a.text_md, a.font_semi_bold]}>Unanswered</Text>
-        <Text style={[a.text_md, t.atoms.text_contrast_medium]}> · records about yours</Text>
-      </Text>
-      <ChevronRight size="sm" style={t.atoms.text_contrast_medium} />
-    </Link>
-  )
-}
 
 /** Bluesky's "What's up?" box on wider screens: the way to write, where reading starts. */
 function ComposePrompt() {
@@ -73,8 +49,7 @@ export function HomeScreen() {
   const router = useRouter()
   const gutters = useGutters([0, 'base'])
   const {gtMobile} = useBreakpoints()
-  const items = useMemo(() => feedOf(store), [store])
-  const [limit, setLimit] = useState(PAGE)
+  const work = useMemo(() => workOf(store.viewer, store), [store])
 
   return (
     <Layout.Screen>
@@ -93,34 +68,45 @@ export function HomeScreen() {
       </Layout.Header.Outer>
       <Layout.Content>
         {gtMobile ? <ComposePrompt /> : null}
-        <UnansweredLink />
-        {items.slice(0, limit).map((item, i) => (
-          <FeedItemView key={item.key} item={item} first={i === 0} />
-        ))}
-        {items.length > limit ? (
-          <View style={[gutters, a.py_lg, a.border_t, t.atoms.border_contrast_low]}>
-            <Button label="Show older records" size="large" color="secondary" onPress={() => setLimit(n => n + PAGE)}>
-              <ButtonText>Show older records</ButtonText>
-            </Button>
+        <NeedsYou />
+        <View style={[gutters, a.pt_lg, a.pb_sm, a.gap_2xs]}>
+          <View style={[a.flex_row, a.align_baseline, a.gap_xs]}>
+            <H2 style={[a.text_lg, a.font_semi_bold, a.leading_tight]}>Your work</H2>
+            <Text style={[a.text_md, t.atoms.text_contrast_medium]}>{work.length}</Text>
           </View>
-        ) : null}
-        {items.length === 0 ? (
-          <View style={[gutters, a.py_2xl, a.gap_md]}>
-            <Text style={[a.text_xl, a.font_bold]}>Nothing here yet</Text>
-            <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>
-              Your timeline shows the records of the accounts you follow, the records anyone writes about yours, and your own.
-            </Text>
-            <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
-              <Button label="Find accounts to follow" size="small" color="secondary" onPress={() => router.push('/search' as never)}>
-                <ButtonIcon icon={Search} />
-                <ButtonText>Find accounts</ButtonText>
-              </Button>
-              <Button label="New record" size="small" color="primary" onPress={() => router.push('/new' as never)}>
-                <ButtonIcon icon={Plus} />
-                <ButtonText>New record</ButtonText>
-              </Button>
+          <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>The work you are tied to, the most recently active first, each saying how.</Text>
+        </View>
+        <WorkList
+          owner={store.viewer}
+          work={work}
+          empty={
+            <View style={[gutters, a.py_2xl, a.gap_md]}>
+              <Text style={[a.text_xl, a.font_bold]}>No work yet</Text>
+              <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>
+                Work comes here when you record it, contribute to it, write about it, gather it, fund it or follow it.
+              </Text>
+              <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+                <Button label="New record" size="small" color="primary" onPress={() => router.push('/new' as never)}>
+                  <ButtonIcon icon={Plus} />
+                  <ButtonText>New record</ButtonText>
+                </Button>
+                <Button label="Explore the network" size="small" color="secondary" onPress={() => router.push('/search' as never)}>
+                  <ButtonIcon icon={Search} />
+                  <ButtonText>Explore</ButtonText>
+                </Button>
+              </View>
             </View>
-          </View>
+          }
+        />
+        {work.length > 0 ? (
+          <Link
+            to={`/timeline?of=${encodeURIComponent(store.viewer)}`}
+            label="Everything about your records, by date"
+            style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_sm, a.border_t, t.atoms.border_contrast_low]}
+            hoverStyle={t.atoms.bg_contrast_25}>
+            <Text style={[a.flex_1, a.text_md, {color: tones(t).link}]}>Everything about your records, by date</Text>
+            <ChevronRight size="sm" style={t.atoms.text_contrast_medium} />
+          </Link>
         ) : null}
       </Layout.Content>
     </Layout.Screen>

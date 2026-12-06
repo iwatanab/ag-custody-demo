@@ -13,7 +13,7 @@ import {useLocalSearchParams, useRouter} from 'expo-router'
 import {atoms as a, useBreakpoints, useGutters, useTheme} from '#/alf'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {ArrowLeft, Check, ChevronRight, Close, typeIcon, Warning} from '#/components/icons'
+import {ArrowLeft, Check, ChevronRight, Clock, Close, Globe, typeIcon, Warning} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
@@ -23,6 +23,7 @@ import {RecordChip} from '#/hypercert/RecordChip'
 import {Json} from '#/hypercert/Value'
 import {propertyName, recordType, SECTIONS, typeName} from '#/lexicon'
 import {prune, validateRecord} from '#/lexicon/validate'
+import {standingOf} from '#/lib/answers'
 import {isDid, parseAtUri, recordHref, tid} from '#/lib/at'
 import {cidForRecord} from '#/lib/cid'
 import {errorPath, finishValue, startValue, typesAbout} from '#/lib/compose'
@@ -198,6 +199,9 @@ function useDraft(key: string | undefined, initial: Record<string, unknown>, val
   return () => key && write(key, null)
 }
 
+/** "A", "A and B", "A, B and C". */
+const inWords = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)
+
 function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initial: Record<string, unknown>; editing?: string; draftKey?: string}) {
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
@@ -227,6 +231,8 @@ function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initia
   const cid = problem ? undefined : cidForRecord(full)
   const uri = `at://${store.viewer}/${nsid}/${rkey}`
   const verb = editing ? 'Update' : 'Create'
+  // Who the record will wait on (docs/PRINCIPLES.md, 6): the accounts it is about or names, where the lexicons ask them.
+  const asks = useMemo(() => (reviewing && cid ? standingOf({uri, cid, value: {...full, $type: nsid}}, store).map(s => s.did) : []), [reviewing, cid, uri, full, store])
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'))
   const save = () => {
@@ -290,6 +296,24 @@ function ComposeScreen({nsid, initial, editing, draftKey}: {nsid: string; initia
                 ? 'The record will be replaced in your repo under the same AT-URI, with a new CID. Strong references pinned to the old CID will show it as an earlier version.'
                 : 'This record will be written to your repo. It is shown exactly as it will be stored.'}
             </Text>
+            <View style={[a.gap_sm]}>
+              <View style={[a.flex_row, a.gap_sm, a.align_start]}>
+                <Globe size="sm" style={[t.atoms.text_contrast_medium, {marginTop: 2}]} />
+                <Text style={[a.flex_1, a.text_sm, a.leading_snug, t.atoms.text_contrast_high]}>
+                  <Text style={[a.text_sm, a.font_semi_bold]}>Public. </Text>
+                  Anyone can read it, in any app on the network, as soon as it is written. You can update or delete it later, but others may keep copies.
+                </Text>
+              </View>
+              {asks.length ? (
+                <View style={[a.flex_row, a.gap_sm, a.align_start]}>
+                  <Clock size="sm" style={[t.atoms.text_contrast_medium, {marginTop: 2}]} />
+                  <Text style={[a.flex_1, a.text_sm, a.leading_snug, t.atoms.text_contrast_high]}>
+                    <Text style={[a.text_sm, a.font_semi_bold]}>Asks for an answer. </Text>
+                    {`${inWords(asks.map(d => store.displayName(d)))} will see it waiting for their answer, and the answer will show with it.`}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
             <View style={[a.gap_sm, a.p_md, a.rounded_md, a.border, t.atoms.border_contrast_low]}>
               <Detail label="Repo">
                 <View style={[a.flex_row, a.align_center, a.gap_sm]}>

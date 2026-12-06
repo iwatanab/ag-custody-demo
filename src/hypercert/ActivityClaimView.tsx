@@ -24,9 +24,10 @@ import {Pill} from '#/hypercert/Pills'
 import {RecordChip} from '#/hypercert/RecordChip'
 import {RecordPanel} from '#/hypercert/RecordPanel'
 import {Section} from '#/hypercert/Section'
+import {StoryAuthors} from '#/hypercert/StoryAuthors'
 import {WorkScopeView} from '#/hypercert/WorkScope'
 import {propertyName} from '#/lexicon'
-import {type AtRecord, isStrongRef, recordHref} from '#/lib/at'
+import {type AtRecord, isStrongRef, parseAtUri, recordHref} from '#/lib/at'
 import {formatDate, formatDuration} from '#/lib/format'
 import {useStore} from '#/state/store'
 
@@ -167,15 +168,17 @@ export function ActivityClaimView({record}: {record: AtRecord}) {
         <ContextCounts uri={record.uri} />
       </Hero>
 
+      <StoryAuthors record={record} />
+
       {v.description && (
         <Section title={propertyName('description')}>
           <Description value={v.description} />
         </Section>
       )}
 
-      {hasContributorDetail(contributors) && (
+      {(hasContributorDetail(contributors) || contributors.some(c => c.did !== parseAtUri(record.uri).repo)) && (
         <Section title={propertyName('contributors')} count={contributors.length} icon={Contribution}>
-          <ContributorList contributors={v.contributors} />
+          <ContributorList contributors={v.contributors} claim={record} />
         </Section>
       )}
 

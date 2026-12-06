@@ -27,6 +27,7 @@ import {RecordRow} from '#/hypercert/RecordRow'
 import {typeName} from '#/lexicon'
 import {formatNumber, formatPeriod} from '#/lib/format'
 import {locationsIn, measurementsIn, metricGroups, valueByLocation} from '#/lib/scope'
+import {ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 import {ScopeLine} from '#/screens/Locations'
 
@@ -127,6 +128,7 @@ export function MeasurementsScreen() {
         </Layout.Header.Slot>
       </Layout.Header.Outer>
       <Layout.Content>
+        <ExploreViews />
         {params.of ? <ScopeLine target={target} /> : null}
         <View style={[gutters, a.pt_md, a.pb_xs]}>
           <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>

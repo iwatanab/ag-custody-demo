@@ -1,8 +1,10 @@
 /**
- * Search, after Bluesky's: with a query, accounts first, then records grouped
- * by type in documentation order, three of each until asked for all. Without
- * one, a place to explore: recent searches, the accounts on the network (to
- * follow), the metrics measured, and the other ways in.
+ * Explore's search (docs/PRINCIPLES.md, 7, 8 and 11). With a query, accounts
+ * first, then records grouped by type in documentation order, three of each
+ * until asked for all. Without one, the network's work, the most recently
+ * active first (never by how much was written about it), then recent
+ * searches, the metrics measured and the accounts on the network. The map,
+ * records by date, measurements and collections are Explore's other views.
  */
 import {useEffect, useMemo, useState} from 'react'
 import {View} from 'react-native'
@@ -12,7 +14,7 @@ import {atoms as a, useBreakpoints, useGutters, useTheme} from '#/alf'
 import {tones} from '#/alf/tones'
 import {Avatar} from '#/components/Avatar'
 import {Button, ButtonText} from '#/components/Button'
-import {Calendar, ChevronRight, Clock, Close, type Icon as IconType, Lexicon, Search as SearchIcon, typeIcon} from '#/components/icons'
+import {ChevronRight, Clock, Close, Search as SearchIcon, typeIcon} from '#/components/icons'
 import * as Layout from '#/components/Layout'
 import {Input} from '#/components/Input'
 import {Link} from '#/components/Link'
@@ -29,6 +31,9 @@ import {metricGroups} from '#/lib/scope'
 import {matches} from '#/lib/search'
 import {readNow, read, write} from '#/state/storage'
 import {IS_WEB} from '#/env'
+import {claimSpan, WorkCard} from '#/hypercert/WorkCard'
+import {networkWork} from '#/lib/involvement'
+import {ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 const RECENT_KEY = 'search.recent'
@@ -110,21 +115,35 @@ function ResultGroup({collection, records}: {collection: string; records: AtReco
   )
 }
 
-/** Search without a query: where to start. */
-function Explore({recent, onPick, onClear}: {recent: string[]; onPick: (q: string) => void; onClear: () => void}) {
+/** Search without a query: the network's work, then where else to start. */
+function Landing({recent, onPick, onClear}: {recent: string[]; onPick: (q: string) => void; onClear: () => void}) {
   const t = useTheme()
   const store = useStore()
   const gutters = useGutters([0, 'base'])
   const accounts = store.accounts.filter(d => d !== store.viewer)
   const metrics = useMemo(() => metricGroups(store.list('org.hypercerts.context.measurement')).slice(0, 6), [store])
-  const browse: {label: string; to: string; icon: IconType}[] = [
-    {label: typeName('org.hypercerts.collection', 2), to: '/collections', icon: typeIcon('org.hypercerts.collection')},
-    {label: typeName('app.certified.location', 2), to: '/locations', icon: typeIcon('app.certified.location')},
-    {label: 'Records, by date', to: '/timeline', icon: Calendar},
-    {label: 'Lexicons', to: '/lexicons', icon: Lexicon},
-  ]
+  const work = useMemo(() => networkWork(store.viewer, store), [store])
+  const [allWork, setAllWork] = useState(false)
+  const span = useMemo(() => claimSpan(work.map(w => w.record)), [work])
+  const shownWork = allWork ? work : work.slice(0, 5)
   return (
     <View>
+      {work.length > 0 && (
+        <Section title="Work" count={work.length} caption="newest activity first" flush first>
+          <View>
+            {shownWork.map((w, i) => (
+              <WorkCard key={w.record.uri} work={w} owner={store.viewer} first={i === 0} span={span} />
+            ))}
+            {work.length > shownWork.length ? (
+              <View style={[gutters, a.py_sm, a.border_t, t.atoms.border_contrast_low]}>
+                <Button label={`See all ${work.length} pieces of work`} size="small" variant="ghost" color="primary" onPress={() => setAllWork(true)}>
+                  <ButtonText>{`See all ${work.length}`}</ButtonText>
+                </Button>
+              </View>
+            ) : null}
+          </View>
+        </Section>
+      )}
       {recent.length > 0 && (
         <Section title="Recent searches" flush>
           <View style={[gutters, a.flex_row, a.flex_wrap, a.gap_xs, a.pb_md]}>
@@ -181,25 +200,6 @@ function Explore({recent, onPick, onClear}: {recent: string[]; onPick: (q: strin
           ))}
         </View>
       </Section>
-      <Section title="Browse" flush>
-        <View>
-          {browse.map((b, i) => {
-            const Icon = b.icon
-            return (
-              <Link
-                key={b.to}
-                to={b.to}
-                label={b.label}
-                style={[gutters, a.py_md, a.flex_row, a.align_center, a.gap_md, i > 0 && [a.border_t, t.atoms.border_contrast_low]]}
-                hoverStyle={t.atoms.bg_contrast_25}>
-                <Icon size="md" style={t.atoms.text_contrast_medium} />
-                <Text style={[a.flex_1, a.text_md, a.font_medium]}>{b.label}</Text>
-                <ChevronRight size="sm" style={t.atoms.text_contrast_medium} />
-              </Link>
-            )
-          })}
-        </View>
-      </Section>
     </View>
   )
 }
@@ -247,11 +247,12 @@ export function SearchScreen() {
       <Layout.Header.Outer>
         <Layout.Header.MenuButton />
         <Layout.Header.Content>
-          <Layout.Header.TitleText>Search</Layout.Header.TitleText>
+          <Layout.Header.TitleText>Explore</Layout.Header.TitleText>
         </Layout.Header.Content>
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content>
+        <ExploreViews />
         <View style={[gutters, a.py_md, a.gap_sm]}>
           <Input
             label="Search accounts and records"
@@ -269,7 +270,7 @@ export function SearchScreen() {
           ) : null}
         </View>
         {query.length < 2 ? (
-          <Explore recent={recent} onPick={setQ} onClear={clearRecent} />
+          <Landing recent={recent} onPick={setQ} onClear={clearRecent} />
         ) : (
           <>
             {accounts.length > 0 && (

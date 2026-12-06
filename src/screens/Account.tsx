@@ -1,10 +1,12 @@
 /**
- * An account and its repo, after Bluesky's profile screen: banner, avatar,
- * name and handle from `app.certified.actor.profile`, Follow (or Edit profile
- * for the signed-in account), the organization record if there is one, what
- * the repo sums to, then three tabs: activity claims (its own and those
- * naming it), collections (its own and those including its records), and
- * every record, narrowed by type.
+ * An account as anyone finds it (docs/PRINCIPLES.md, 4, 6 and 7): who it is
+ * (banner, avatar, name and handle from `app.certified.actor.profile`, the
+ * organization record if there is one, its DID), Follow (or Edit profile
+ * for the signed-in account), what its repo sums to, then three tabs. Work:
+ * every piece of work it is tied to, as Home shows yours. About: what others
+ * wrote about it and its records, by who wrote it, with its answers; what
+ * only uses its records is counted apart. All records: its repo, narrowed by
+ * type. The same profile for every account.
  */
 import {useMemo, useState} from 'react'
 import {ScrollView, View} from 'react-native'
@@ -21,15 +23,17 @@ import {locationShapes} from '#/hypercert/Geometry'
 import {Stats, useScopeStats} from '#/hypercert/Stats'
 import {TabBar} from '#/components/TabBar'
 import {H1, Text} from '#/components/Typography'
-import {ActivityClaimList, claimsOf, FilterChip} from '#/hypercert/ActivityClaimList'
+import {FilterChip} from '#/components/FilterChip'
+import {AboutList} from '#/hypercert/AboutList'
+import {WorkList} from '#/hypercert/WorkCard'
 import {FollowButton} from '#/hypercert/FollowButton'
-import {CollectionItem, collectionsOf} from '#/screens/Lists'
 import {Pill} from '#/hypercert/Pills'
 import {RecordRow} from '#/hypercert/RecordRow'
 import {ExternalUri} from '#/hypercert/Value'
 import {propertyName, TYPE_ORDER, typeName} from '#/lexicon'
 import {type AtRecord, parseAtUri} from '#/lib/at'
 import {formatDate} from '#/lib/format'
+import {workOf, writtenAbout} from '#/lib/involvement'
 import {useStore} from '#/state/store'
 
 export function AccountRoute() {
@@ -58,19 +62,26 @@ export function AccountScreen({did}: {did: string}) {
     return [...by.entries()].sort((x, y) => order(x[0]) - order(y[0]))
   }, [records])
   const router = useRouter()
-  const claims = useMemo(() => claimsOf(did, store), [did, store])
-  const collections = useMemo(() => collectionsOf(did, store), [did, store])
-  const {collection: wanted} = useLocalSearchParams<{collection?: string}>()
-  const initial = wanted === 'org.hypercerts.claim.activity' ? 'claims' : wanted === 'org.hypercerts.collection' ? 'collections' : wanted ? 'records' : claims.length ? 'claims' : 'records'
+  const work = useMemo(() => workOf(did, store), [did, store])
+  const about = useMemo(() => writtenAbout(did, store), [did, store])
+  const aboutCount = about.about.reduce((n, g) => n + g.records.length, 0)
+  const {collection: wanted, tab: linked} = useLocalSearchParams<{collection?: string; tab?: string}>()
+  // A tab can be linked to (?tab=work|about|records); a type to narrow All records to (?collection=).
+  const initial = wanted ? 'records' : linked === 'work' || linked === 'about' || linked === 'records' ? linked : work.length ? 'work' : 'records'
   const [tab, setTab] = useState(initial)
-  const [type, setType] = useState<string | null>(wanted && initial === 'records' ? String(wanted) : null)
+  const select = (key: string) => {
+    setTab(key)
+    router.setParams({tab: key} as never)
+  }
+  const [type, setType] = useState<string | null>(wanted ? String(wanted) : null)
   const list = type ? (groups.find(g => g[0] === type)?.[1] ?? []) : records
   const banner = imageOf(profile?.banner)
   const scope = useScopeStats(did)
   const own = did === store.viewer
+  const name = own ? 'you' : store.displayName(did)
   const tabs = [
-    ...(claims.length ? [{key: 'claims', label: typeName('org.hypercerts.claim.activity', 2), count: claims.length}] : []),
-    ...(collections.length ? [{key: 'collections', label: typeName('org.hypercerts.collection', 2), count: collections.length}] : []),
+    ...(work.length ? [{key: 'work', label: 'Work', count: work.length}] : []),
+    ...(aboutCount || about.uses.length ? [{key: 'about', label: 'About', count: aboutCount}] : []),
     {key: 'records', label: 'All records', count: records.length},
   ]
 
@@ -162,11 +173,18 @@ export function AccountScreen({did}: {did: string}) {
             <MapPreview shapes={locationShapes(scope.locations)} height={220} to={`/locations?of=${encodeURIComponent(did)}`} />
           </View>
         )}
-        <TabBar tabs={tabs} selected={tabs.some(x => x.key === tab) ? tab : tabs[0].key} onSelect={setTab} />
-        {tab === 'claims' && claims.length ? <ActivityClaimList did={did} /> : null}
-        {tab === 'collections' && collections.length
-          ? collections.map((r, i) => <CollectionItem key={r.uri} record={r} first={i === 0} />)
-          : null}
+        <TabBar tabs={tabs} selected={tabs.some(x => x.key === tab) ? tab : tabs[0].key} onSelect={select} />
+        {tab === 'work' && work.length ? (
+          <>
+            <Text style={[gutters, a.pt_md, a.pb_sm, a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
+              {own
+                ? 'The work you are tied to, the most recently active first, each saying how.'
+                : `The work ${name} is tied to, the most recently active first, each saying how. Its Home shows the same list.`}
+            </Text>
+            <WorkList owner={did} work={work} />
+          </>
+        ) : null}
+        {tab === 'about' ? <AboutList did={did} about={about} /> : null}
         {tab === 'records' || !tabs.some(x => x.key === tab) ? (
           <>
             {groups.length > 1 ? (

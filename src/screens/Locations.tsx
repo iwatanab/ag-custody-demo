@@ -24,6 +24,7 @@ import {typeName} from '#/lexicon'
 import {type AtRecord, isDid, parseAtUri, recordHref} from '#/lib/at'
 import {formatNumber} from '#/lib/format'
 import {locationsIn, measurementsIn, metricGroups, type MetricGroup, valueByLocation} from '#/lib/scope'
+import {ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 const LOCATION = 'app.certified.location'
@@ -155,11 +156,13 @@ export function LocationsScreen() {
       <Layout.Header.Outer>
         {params.of ? <Layout.Header.BackButton /> : <Layout.Header.MenuButton />}
         <Layout.Header.Content>
-          <Layout.Header.TitleText>{typeName(LOCATION, 2)}</Layout.Header.TitleText>
+          <Layout.Header.TitleText>Map</Layout.Header.TitleText>
+          <Layout.Header.SubtitleText>{`${locations.length} ${typeName(LOCATION, locations.length).toLowerCase()}`}</Layout.Header.SubtitleText>
         </Layout.Header.Content>
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content>
+        <ExploreViews />
         {params.of ? <ScopeLine target={target} /> : null}
         {base.length > 0 ? (
           <InteractiveMap shapes={shapes} height={height} selected={selected} onSelect={setSelected} focus={params.focus ? [String(params.focus)] : undefined} />

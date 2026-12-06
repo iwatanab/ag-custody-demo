@@ -15,6 +15,7 @@ import {RecordRow} from '#/hypercert/RecordRow'
 import {TYPE_ORDER, typeName} from '#/lexicon'
 import {timelineIn} from '#/lib/scope'
 import {ScopeLine} from '#/screens/Locations'
+import {ExploreViews} from '#/shell/ExploreViews'
 import {useStore} from '#/state/store'
 
 const monthName = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en', {month: 'long', year: 'numeric', timeZone: 'UTC'})
@@ -53,14 +54,15 @@ export function TimelineScreen() {
   return (
     <Layout.Screen>
       <Layout.Header.Outer>
-        <Layout.Header.BackButton />
+        {params.of ? <Layout.Header.BackButton /> : <Layout.Header.MenuButton />}
         <Layout.Header.Content>
-          <Layout.Header.TitleText>Records, by date</Layout.Header.TitleText>
+          <Layout.Header.TitleText>By date</Layout.Header.TitleText>
           <Layout.Header.SubtitleText>{`${total} records`}</Layout.Header.SubtitleText>
         </Layout.Header.Content>
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content>
+        <ExploreViews />
         <ScopeLine target={target} />
         <View style={[a.border_b, t.atoms.border_contrast_low, a.py_sm]}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[gutters, a.gap_xs]} accessibilityRole="radiogroup" accessibilityLabel="Record type">

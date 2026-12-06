@@ -24,6 +24,7 @@ import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {typeName} from '#/lexicon'
 import {badgeText, DRAWER_ONLY, navItems, type NavItem as Item} from '#/shell/nav'
+import {useWaitingCount, waitingLabel} from '#/hypercert/Responses'
 import {useStore} from '#/state/store'
 
 /** A count on a nav icon, as Bluesky draws it: a number in a primary pill. */
@@ -52,7 +53,7 @@ function NavItem({item, minimal, count = 0}: {item: Item; minimal: boolean; coun
   return (
     <Link
       to={item.href}
-      label={count ? `${item.label}, ${count} new` : item.label}
+      label={item.key === 'home' ? waitingLabel(item.label, count) : item.label}
       selected={selected}
       here={path === item.href}
       style={[a.flex_row, a.align_center, a.p_md, a.rounded_full, a.gap_sm]}
@@ -114,6 +115,7 @@ export function LeftNav() {
   const store = useStore()
   const insets = useSafeAreaInsets()
   const {leftNavMinimal, centerColumnOffset} = useLayoutBreakpoints()
+  const waiting = useWaitingCount()
   const items = navItems(store.viewer).filter(i => !DRAWER_ONLY.includes(i.key))
   const content = (
     <>
@@ -122,7 +124,7 @@ export function LeftNav() {
       </Link>
       <ProfileCard minimal={leftNavMinimal} />
       {items.map(item => (
-        <NavItem key={item.key} item={item} minimal={leftNavMinimal} count={item.key === 'notifications' ? store.unread : 0} />
+        <NavItem key={item.key} item={item} minimal={leftNavMinimal} count={item.key === 'home' ? waiting : 0} />
       ))}
       <CreateButton minimal={leftNavMinimal} />
     </>

@@ -1,23 +1,22 @@
 /**
  * Which place in the app a path belongs to, so that exactly one navigation
- * item is current. Places follow what people come to do (docs/UX.md, section
- * 4): Home, Search, Notifications, Locations, Measurements, Collections and
- * their Profile. Records route by their AT-URI (`/at/{did}/{collection}/{rkey}`):
- * locations, measurements and collections have places of their own whoever
- * wrote them; the signed-in account's other records belong with its profile.
+ * item is current (docs/PRINCIPLES.md, 9 to 11). Home is the reader's own:
+ * what needs them and the work they are tied to. Explore holds the four ways
+ * in (search, map, records by date, measurements) and collections. The
+ * signed-in account's own records belong with its profile; others' locations,
+ * measurements and collections with Explore, where they are found.
  */
-export type Place = 'home' | 'search' | 'notifications' | 'locations' | 'measurements' | 'collections' | 'profile' | 'settings' | 'lexicons'
+export type Place = 'home' | 'explore' | 'profile' | 'settings' | 'lexicons'
+
+/** The paths Explore's views live at, in the order its switcher shows them. */
+export const EXPLORE_PATHS = ['/search', '/locations', '/timeline', '/measurements', '/collections']
 
 export function placeOf(path: string, viewer: string): Place | undefined {
-  if (path === '/') return 'home'
-  if (path.startsWith('/notifications')) return 'notifications'
-  if (path.startsWith('/locations') || path.includes('/app.certified.location/')) return 'locations'
-  if (path.startsWith('/measurements') || path.includes('/org.hypercerts.context.measurement/')) return 'measurements'
-  if (path.startsWith('/collections') || path.includes('/org.hypercerts.collection/')) return 'collections'
-  if (path.startsWith('/search')) return 'search'
+  if (path === '/' || path.startsWith('/notifications')) return 'home'
+  if (EXPLORE_PATHS.some(p => path === p || path.startsWith(`${p}?`) || path.startsWith(`${p}/`))) return 'explore'
   if (path.startsWith('/lexicons')) return 'lexicons'
   if (path.startsWith('/settings')) return 'settings'
-  if (path.startsWith('/timeline')) return 'profile'
   if (path === `/at/${viewer}` || path.startsWith(`/at/${viewer}/`)) return 'profile'
+  if (/\/(app\.certified\.location|org\.hypercerts\.context\.measurement|org\.hypercerts\.collection)\//.test(path)) return 'explore'
   return undefined
 }
