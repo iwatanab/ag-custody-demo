@@ -23,7 +23,6 @@ const CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84'
 const LEAF = ['#EDF6E4', '#A9D58B', '#4E8F2C', '#24461A']
 const STRAW = ['#FBF4DC', '#EBD28A', '#C79A2E', '#6E5212']
 const SLATE = ['#F1F3F6', '#C6CFDB', '#5D6C82', '#252F3D']
-const PLUM = ['#F4ECF7', '#CDA9DC', '#7E4A99', '#3D2049']
 
 export default function data({actor, put, sref, didObj, text, link, image, smallImage, smallFile, largeFile, earlier, space}) {
   // ------------------------------------------------------------- accounts
@@ -190,7 +189,8 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     description: 'Certified crop advisor. Nutrient management and cover crop plans.',
     pronouns: 'she/her',
     langs: ['en', 'es'],
-    avatar: smallImage('arcs', PLUM, 160, 160),
+    avatar: smallFile('images/mayaortiz-avatar.jpg'),
+    banner: largeFile('images/mayaortiz-banner.jpg'),
     createdAt: at('01-16'),
   })
 

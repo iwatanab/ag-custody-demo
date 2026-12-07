@@ -58,12 +58,14 @@ Lucide Contributors (and, for icons derived from Feather, Cole Bemis).
 
 ## Demo pictures
 
-`demo/images/source/`: three photographs supplied by the project's owner
-for the demo, a portrait, a cornfield and a strip-till rig at work, with
-their metadata removed. Ken Henderson's avatar and banner and the image of
-his strip-till claim (`demo/images/kenhenderson-*.jpg`) are crops of them.
-The crops leave out every brand: the print on the portrait's shirt, and the
-maker's name and marks on the rig's hitch, cart and tractor.
+`demo/images/source/`: five photographs supplied by the project's owner
+for the demo, two portraits, a cornfield, a soybean field and a strip-till
+rig at work, with their metadata removed. Ken Henderson's avatar and banner
+and the image of his strip-till claim (`demo/images/kenhenderson-*.jpg`),
+and Maya Ortiz's avatar and banner (`demo/images/mayaortiz-*.jpg`), are
+crops of them. The crops leave out every brand: the print and the logo on
+the portraits' shirts, and the maker's name and marks on the rig's hitch,
+cart and tractor.
 
 The organizations' marks, logos and banners (`demo/images/*.png`) are drawn
 for this repository by `demo/images.py`. Their wordmarks are set as outlines
