@@ -457,7 +457,7 @@
  },
  {
   "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/app.certified.actor.profile/self",
-  "cid": "bafyreih76gqg6sqcrk5y6yvglisnp5pbxmldthx57dj7djv7n6h64ozl7m",
+  "cid": "bafyreiaiwzhvv4bqq7qec35lvgdobzat3vn6pvlnzjjvy432ni65q3owvm",
   "value": {
    "$type": "app.certified.actor.profile",
    "displayName": "Maya Ortiz",
@@ -472,10 +472,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreiblkeryzskjngwk2tsytm2mngmmuc2lr2kvotd73yijhywihearpi"
+      "$link": "bafkreidfzdyp3zgltxsn6h5k74vcem7ja2gn6lh72glu6vsmzsyagwbj5e"
      },
      "mimeType": "image/jpeg",
-     "size": 8158
+     "size": 39294
     }
    },
    "banner": {

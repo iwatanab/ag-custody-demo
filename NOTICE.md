@@ -63,9 +63,10 @@ for the demo, two portraits, a cornfield, a soybean field and a strip-till
 rig at work, with their metadata removed. Ken Henderson's avatar and banner
 and the image of his strip-till claim (`demo/images/kenhenderson-*.jpg`),
 and Maya Ortiz's avatar and banner (`demo/images/mayaortiz-*.jpg`), are
-crops of them. The crops leave out every brand: the print and the logo on
-the portraits' shirts, and the maker's name and marks on the rig's hitch,
-cart and tractor.
+crops of them, and no brand is left in them. The crops leave out the print
+on Ken's shirt and the maker's name and marks on the rig's hitch, cart and
+tractor. The mark on the front of Maya's cap, which no crop of her face
+could leave out, is painted out by `demo/images.py` before her crop.
 
 The organizations' marks, logos and banners (`demo/images/*.png`) are drawn
 for this repository by `demo/images.py`. Their wordmarks are set as outlines
