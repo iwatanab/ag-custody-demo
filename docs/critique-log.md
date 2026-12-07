@@ -3,6 +3,27 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 10: a collection's pictures are optional (December 2026)
+
+A collection's `avatar` and `banner` are both optional, but its page always
+drew both: an empty banner, and a type tile where the avatar goes, when
+there was nothing to show. The two demo collections had generated pictures,
+which are gone; neither has an avatar or a banner now. The page shows only
+what a collection has. The four cases were checked in a temporary build at
+phone and desktop widths in light, dim and dark, then the real data was
+restored.
+
+Automated: 870 screens at five widths and three themes, 0 failures. Smoke:
+97 steps over four widths, no page or console errors. Tasks: 22 of 22
+within budget. Unit tests: 199.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| A collection with neither picture | An empty banner and a type tile stood over the title, showing nothing the collection holds. | 9 | should fix | Neither is drawn: the page starts with the title, as other records' pages do. |
+| A collection with a banner only | A type tile was drawn where the avatar goes. | 9 | should fix | The banner alone. |
+| A collection with an avatar only | The banner was the theme's own colour behind the avatar. | 6 | note | Kept: it is Bluesky's default banner, `t.atoms.bg_contrast_25` (light #F9FAFB, dim #1C2736, dark #111822), as for a profile with no banner. |
+| A collection with both | The banner, and the avatar over its edge. | 5 | note | Unchanged. |
+
 ## Round 9: a claim's image is optional (December 2026)
 
 An activity claim's `image` is optional, and most work goes unphotographed,

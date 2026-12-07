@@ -16,16 +16,16 @@ import {createHash} from 'node:crypto'
 
 const CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84'
 
-// Four-tone palettes for the images the build generates (record images and
-// icons). Profile pictures and logos are drawn by demo/images.py.
-const SOIL = ['#F4EEE6', '#D9C3A5', '#8C6A43', '#4A3520']
+// Four-tone palettes for the images the build generates (a few record images
+// and icons). Profile pictures and logos are drawn by demo/images.py. Activity
+// claims and collections have no generated pictures: their images are
+// optional, and only what was supplied is used.
 const LEAF = ['#EDF6E4', '#A9D58B', '#4E8F2C', '#24461A']
 const STRAW = ['#FBF4DC', '#EBD28A', '#C79A2E', '#6E5212']
-const RUST = ['#FBEAE2', '#EFA889', '#C0532A', '#5E2512']
 const SLATE = ['#F1F3F6', '#C6CFDB', '#5D6C82', '#252F3D']
 const PLUM = ['#F4ECF7', '#CDA9DC', '#7E4A99', '#3D2049']
 
-export default function data({actor, put, sref, didObj, text, link, image, smallImage, largeImage, smallFile, largeFile, earlier, space}) {
+export default function data({actor, put, sref, didObj, text, link, image, smallImage, smallFile, largeFile, earlier, space}) {
   // ------------------------------------------------------------- accounts
   const ken = actor('ken', 'kenhenderson.test')
   const clearing = actor('clearing', 'parcelmark.test')
@@ -583,8 +583,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     shortDescription: `Everything done on the farm’s ${allAcres} acres this year, and what it produced.`,
     description: text('One collection for the season: the claims of work, weighted by the acres each covered. Programs and verifiers referenced this collection when they reported on the year.'),
     langs: ['en'],
-    avatar: smallImage('horizon', STRAW, 400, 400),
-    banner: largeImage('stripes', STRAW, 900, 300),
     items: [
       [aSampling, allAcres],
       [aCorn, cornAcres],
@@ -1042,7 +1040,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     title: 'Lower-carbon corn premium, 2026',
     shortDescription: 'Members whose corn scores below the regional carbon intensity default are paid a premium per bushel.',
     langs: ['en'],
-    avatar: smallImage('bands', RUST, 400, 400),
     items: [{itemIdentifier: aHarvest, itemWeight: String(bushels)}],
     createdAt: at('11-12', '15:00'),
   })

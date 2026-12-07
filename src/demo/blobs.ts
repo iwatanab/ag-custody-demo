@@ -23,11 +23,9 @@ export const blobs: Record<string, {source: number; width: number; height: numbe
   'bafkreieq5ngik2dbbojtzvmergyertk7i2pyy4rtfnjrltdq2y4ysm6fzu': {source: require('../../assets/demo/bafkreieq5ngik2dbbojtzvmergyertk7i2pyy4rtfnjrltdq2y4ysm6fzu.png'), width: 160, height: 160},
   'bafkreigav4fykgshz4hme5yy7oadl2srvatsr76v5qapchpxoj3zwyz5bm': {source: require('../../assets/demo/bafkreigav4fykgshz4hme5yy7oadl2srvatsr76v5qapchpxoj3zwyz5bm.png'), width: 160, height: 160},
   'bafkreihrl66vli4qwismeocomndhdhlpqagas6xrty7uknjlslpmiqslmy': {source: require('../../assets/demo/bafkreihrl66vli4qwismeocomndhdhlpqagas6xrty7uknjlslpmiqslmy.jpg'), width: 687, height: 360},
-  'bafkreiennbf5dmf2ww3latcfxnbyptccjmirsffs6wdsfzi7vx6b54sb6e': {source: require('../../assets/demo/bafkreiennbf5dmf2ww3latcfxnbyptccjmirsffs6wdsfzi7vx6b54sb6e.png'), width: 400, height: 400},
-  'bafkreia75urjixjh4pp4zxvg7jbeyczaqnsc4w6jflojcefh6ec3uepiea': {source: require('../../assets/demo/bafkreia75urjixjh4pp4zxvg7jbeyczaqnsc4w6jflojcefh6ec3uepiea.png'), width: 900, height: 300},
   'bafkreif4cnhecad3oeho3crk7hd6stm4iy4a2dx4ihsiulgpgmhnzyilmu': {source: require('../../assets/demo/bafkreif4cnhecad3oeho3crk7hd6stm4iy4a2dx4ihsiulgpgmhnzyilmu.png'), width: 640, height: 360},
   'bafkreibdnzkqmziqn7rckqmula2y6xmf7vurhpvooo3oigveqnmlb3m2ym': {source: require('../../assets/demo/bafkreibdnzkqmziqn7rckqmula2y6xmf7vurhpvooo3oigveqnmlb3m2ym.png'), width: 128, height: 128},
   'bafkreic23biofomcherkfrrkxtjnglmn7xhdbx54ixhrw5ekxjfvmaqn2m': {source: require('../../assets/demo/bafkreic23biofomcherkfrrkxtjnglmn7xhdbx54ixhrw5ekxjfvmaqn2m.png'), width: 128, height: 128},
-  'bafkreieong2i3r54fynhwisjitctozw2r7b22qnxya7cd545rc77aosl3m': {source: require('../../assets/demo/bafkreieong2i3r54fynhwisjitctozw2r7b22qnxya7cd545rc77aosl3m.png'), width: 400, height: 400},
+  'bafkreia75urjixjh4pp4zxvg7jbeyczaqnsc4w6jflojcefh6ec3uepiea': {source: require('../../assets/demo/bafkreia75urjixjh4pp4zxvg7jbeyczaqnsc4w6jflojcefh6ec3uepiea.png'), width: 900, height: 300},
   'bafkreiciqqzrcqfuclxllqxakwmwbvv7m5sfzh5fdwtwxhrmxqphvkxtwi': {source: require('../../assets/demo/bafkreiciqqzrcqfuclxllqxakwmwbvv7m5sfzh5fdwtwxhrmxqphvkxtwi.png'), width: 160, height: 160},
 }
