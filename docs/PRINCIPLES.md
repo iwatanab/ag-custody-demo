@@ -21,8 +21,11 @@ have done.
 
 1. **The record is the unit of truth.** Everything on screen is a record, a
    property of one, or a count, chart or map derived from records the reader
-   can open. The app adds no facts of its own.
-   *Test: every number and shape on a screen links to the records behind it.*
+   can open. The app adds no facts of its own, and what a record leaves out
+   stays out: most records have no image, and one with none shows no picture
+   made up for it.
+   *Test: every number and shape on a screen links to the records behind it;
+   a record with no image shows its type on a plain tile, or nothing.*
 
 2. **The lexicons are the language, and their structure is the grammar.**
    Record types and properties are named as the lexicons name them. What a

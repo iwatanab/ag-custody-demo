@@ -364,6 +364,8 @@ export default function data({actor, put, sref, didObj, text, link, image, small
   })
 
   // -------------------------------------------------------- activity claims
+  // A claim's image is optional, and most work goes unphotographed: only the
+  // strip-till claim has one, a photograph of the rig at work.
   const claim = (v, createdAt) =>
     put(ken, 'org.hypercerts.claim.activity', {langs: ['en'], rights, createdAt, ...v})
 
@@ -374,7 +376,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       description: text(
         'Cores were pulled before any spring field work, at points the lab chose from soil zones. Each field’s cores were bagged by depth and shipped the same week. This sets the baseline the year’s practice outcomes are measured against.',
       ),
-      image: smallImage('dots', SOIL, 800, 420),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '40', contributionDetails: role('Sampling')},
         {contributorIdentity: identity(lab), contributionWeight: '60', contributionDetails: role('Sampling design and analysis')},
@@ -391,7 +392,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       title: 'Terminate cereal rye ahead of soybeans',
       shortDescription: 'Roll-crimp last fall’s rye at heading on the three soybean fields.',
       description: text('The rye was left to head out for more residue, then rolled the same day the soybeans went in, so the mat holds moisture and keeps weeds down.'),
-      image: smallImage('stripes', LEAF, 800, 420),
       contributors: [{contributorIdentity: identity(ken), contributionDetails: role('Operator')}],
       workScope: scope([T.cover], at('05-03')),
       startDate: day('04-28'),
@@ -405,7 +405,7 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       title: 'Strip-till and plant corn',
       shortDescription: `Fall strips refreshed in spring, then corn planted into them on ${cornAcres} acres.`,
       description: text('Strips were built last November with a band of phosphorus and potassium, freshened in April, and planted at variable rates by soil zone.'),
-      image: smallImage('stripes', STRAW, 800, 420),
+      image: smallFile('images/kenhenderson-strip-till.jpg'),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '70', contributionDetails: role('Operator')},
         {contributorIdentity: sref(dale), contributionWeight: '30', contributionDetails: sref(daleOperator)},
@@ -421,7 +421,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     {
       title: 'No-till soybeans into rolled rye',
       shortDescription: `Soybeans drilled into standing and rolled rye on ${soyAcres} acres, no tillage.`,
-      image: smallImage('stripes', LEAF, 800, 420),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '80', contributionDetails: role('Operator')},
         {contributorIdentity: sref(dale), contributionWeight: '20', contributionDetails: role('Roller-crimper')},
@@ -438,7 +437,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
       title: 'Split nitrogen: banded at planting, sidedressed at V6',
       shortDescription: 'A third of the nitrogen banded with the planter, the rest sidedressed by the co-op’s applicator.',
       description: text('Rates follow the written nutrient management plan. Late-spring nitrate tests set the sidedress rate field by field.'),
-      image: smallImage('bands', STRAW, 800, 420),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '50', contributionDetails: role('Operator')},
         {contributorIdentity: identity(coop), contributionWeight: '30', contributionDetails: role('Custom application')},
@@ -455,7 +453,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     {
       title: 'Seed prairie strips on Hill ground',
       shortDescription: 'Native grasses and flowers seeded in four contour strips, about a tenth of the field.',
-      image: smallImage('waves', LEAF, 800, 420),
       contributors: [{contributorIdentity: identity(ken), contributionDetails: role('Operator')}],
       workScope: scope([T.buffer], at('06-30')),
       startDate: day('06-08'),
@@ -468,7 +465,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     {
       title: 'Harvest 2026 corn and soybeans',
       shortDescription: `Soybeans from late September, corn through early November, on all ${allAcres} acres.`,
-      image: smallImage('horizon', STRAW, 800, 420),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '65', contributionDetails: role('Combine')},
         {contributorIdentity: sref(dale), contributionWeight: '35', contributionDetails: role('Grain cart')},
@@ -484,7 +480,6 @@ export default function data({actor, put, sref, didObj, text, link, image, small
     {
       title: 'Seed cereal rye after harvest',
       shortDescription: `Rye drilled behind the combine on all ${allAcres} acres, for next spring’s soybeans and corn.`,
-      image: smallImage('stripes', LEAF, 800, 420),
       contributors: [
         {contributorIdentity: identity(ken), contributionWeight: '60', contributionDetails: role('Operator')},
         {contributorIdentity: sref(dale), contributionWeight: '40', contributionDetails: role('Drill')},

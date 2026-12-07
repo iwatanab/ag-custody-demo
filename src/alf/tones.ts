@@ -72,9 +72,11 @@ export function scrims(t: Theme) {
 }
 
 /**
- * The colours of an avatar with no image: a hue drawn from its key (a DID or
- * an AT-URI), pale with a dark letter in the light theme and the reverse in
- * the dark ones, so every account and record keeps one recognisable colour.
+ * The colours of a named avatar with no image (an account, a contributor, a
+ * badge): a hue drawn from its key (a DID or an AT-URI), pale with a dark
+ * letter in the light theme and the reverse in the dark ones, so each keeps
+ * one recognisable colour. A record shown by its type icon gets no hue
+ * (src/components/Avatar.tsx).
  */
 export function keyColors(hue: number, dark: boolean) {
   return {

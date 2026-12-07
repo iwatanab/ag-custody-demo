@@ -86,6 +86,14 @@ Ken's avatar and banner are crops of two photographs supplied for the demo
 brand print on his shirt, and a cornfield at 3:1. Maya Ortiz keeps a
 generated avatar.
 
+An activity claim's `image` is optional, and most of a year's work goes
+unphotographed, so only one of Ken's eight claims has one: strip-till and
+plant corn, with a third supplied photograph of the rig working through
+corn residue. It is cropped left of the cart and below the tractor at
+1.91:1, so the maker's name on the hitch and the marks on the cart and the
+tractor stay out of it. The other seven claims have no image, and every view
+of a claim must read as well without one.
+
 Each organization has three pictures, as the lexicons ask: its brandmark
 (the symbol alone) as its profile avatar, its full logo (the symbol with its
 name) in its organization record's `logo`, and a banner. Each mark comes from

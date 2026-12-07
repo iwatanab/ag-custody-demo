@@ -2,6 +2,13 @@
  * Avatars follow Bluesky's shapes (`src/view/com/util/UserAvatar.tsx`):
  * accounts are circles, and anything else (here a record) is a rounded
  * square, 8px corners above 32px and 3px below.
+ *
+ * With no image, an avatar says only what is known. Someone or something
+ * shown by name gets its initial in its own colour (`keyColors`), so it is
+ * recognisable from list to list. A record shown by its type gets the type's
+ * icon on a plain tile, the same for every record of every type: an image is
+ * optional, most records have none, and a colour made up from an AT-URI
+ * would look like a picture the record does not have.
  */
 import {Image, View} from 'react-native'
 
@@ -36,10 +43,11 @@ export function Avatar({
   image?: unknown
   size: number
   shape?: AvatarShape
-  /** Picks the placeholder colour when there is no image. */
+  /** Picks the colour of a named placeholder (a DID or an AT-URI). */
   colorKey: string
-  /** The first letter is shown when there is no image and no icon. */
+  /** With no image and no icon, the name's first letter is shown, in its colour. */
   name?: string
+  /** With no image, a record's type icon is shown on a plain tile. */
   icon?: Icon
 }) {
   const t = useTheme()
@@ -52,21 +60,23 @@ export function Avatar({
       </View>
     )
   }
-  const h = hue(colorKey)
-  const dark = t.scheme === 'dark'
-  const {background: bg, ink: fg} = keyColors(h, dark)
+  if (FallbackIcon) {
+    return (
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[a.align_center, a.justify_center, a.border, t.atoms.bg_contrast_25, t.atoms.border_contrast_low, {width: size, height: size, borderRadius: radius}]}>
+        <FallbackIcon width={Math.round(size * 0.5)} style={t.atoms.text_contrast_medium} />
+      </View>
+    )
+  }
+  const {background: bg, ink: fg} = keyColors(hue(colorKey), t.scheme === 'dark')
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[a.align_center, a.justify_center, {width: size, height: size, borderRadius: radius, backgroundColor: bg}]}>
-      {FallbackIcon ? (
-        <FallbackIcon width={Math.round(size * 0.5)} style={{color: fg}} />
-      ) : (
-        <Text style={[a.font_semi_bold, {color: fg, fontSize: Math.round(size * 0.42)}]}>
-          {(name ?? '?').trim().charAt(0).toUpperCase()}
-        </Text>
-      )}
+      <Text style={[a.font_semi_bold, {color: fg, fontSize: Math.round(size * 0.42)}]}>{(name ?? '?').trim().charAt(0).toUpperCase()}</Text>
     </View>
   )
 }

@@ -181,6 +181,10 @@ Rate each finding **must fix**, **should fix** or **note**.
 
 ### 9. Empty, error and first-run states
 - Every list says what it would hold and how to add to it when it is empty.
+- An optional property a record leaves out is left out. A record with no
+  image reads as a post without media: no gap where the image would be, and
+  where a list needs a tile, its type's icon on a plain tile, never a colour
+  or pattern made up for it.
 - Errors say what is wrong and how to fix it, in the interface's voice, and
   wait until the person has had a chance to act.
 
