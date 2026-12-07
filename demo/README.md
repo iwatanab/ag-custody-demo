@@ -84,8 +84,9 @@ matplotlib, numpy and Pillow, and the fonts named in its docstring.
 Ken's avatar and banner are crops of two photographs supplied for the demo
 (`images/source/`, with their metadata removed): his face, cropped above a
 brand print on his shirt, and a cornfield at 3:1. Maya Ortiz's are crops of
-two more: her face, in a square that ends above a logo on her shirt, and a
-soybean field from the tree line down, at 3:1.
+two more: her head and shoulders among coffee plants, square and not close
+in, with the mark on her cap painted out, since no crop of her face could
+leave it out; and a soybean field from the tree line down, at 3:1.
 
 An activity claim's `image` is optional, and most of a year's work goes
 unphotographed, so only one of Ken's eight claims has one: strip-till and

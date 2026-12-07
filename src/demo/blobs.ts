@@ -20,7 +20,7 @@ export const blobs: Record<string, {source: number; width: number; height: numbe
   'bafkreifefq3h4226vxuy7u3bampfndn4idaxzdixzjhgmwyj6youytssxu': {source: require('../../assets/demo/bafkreifefq3h4226vxuy7u3bampfndn4idaxzdixzjhgmwyj6youytssxu.png'), width: 512, height: 512},
   'bafkreiee44ikwvolygsm6ztz43ztrvfqtnl25bijkauaj5s7jjgeteemd4': {source: require('../../assets/demo/bafkreiee44ikwvolygsm6ztz43ztrvfqtnl25bijkauaj5s7jjgeteemd4.png'), width: 1500, height: 500},
   'bafkreibendwpz64cebtlepgdrnnwy6z2tsl6qx2dqamqd4ici6nhbfaaiy': {source: require('../../assets/demo/bafkreibendwpz64cebtlepgdrnnwy6z2tsl6qx2dqamqd4ici6nhbfaaiy.png'), width: 1500, height: 500},
-  'bafkreiblkeryzskjngwk2tsytm2mngmmuc2lr2kvotd73yijhywihearpi': {source: require('../../assets/demo/bafkreiblkeryzskjngwk2tsytm2mngmmuc2lr2kvotd73yijhywihearpi.jpg'), width: 136, height: 136},
+  'bafkreidfzdyp3zgltxsn6h5k74vcem7ja2gn6lh72glu6vsmzsyagwbj5e': {source: require('../../assets/demo/bafkreidfzdyp3zgltxsn6h5k74vcem7ja2gn6lh72glu6vsmzsyagwbj5e.jpg'), width: 380, height: 380},
   'bafkreieju6m2ngjimpbmyda4nwsvucsf5ao4fxyjv3gxzsqvtwqs2e7au4': {source: require('../../assets/demo/bafkreieju6m2ngjimpbmyda4nwsvucsf5ao4fxyjv3gxzsqvtwqs2e7au4.jpg'), width: 1200, height: 400},
   'bafkreigav4fykgshz4hme5yy7oadl2srvatsr76v5qapchpxoj3zwyz5bm': {source: require('../../assets/demo/bafkreigav4fykgshz4hme5yy7oadl2srvatsr76v5qapchpxoj3zwyz5bm.png'), width: 160, height: 160},
   'bafkreihrl66vli4qwismeocomndhdhlpqagas6xrty7uknjlslpmiqslmy': {source: require('../../assets/demo/bafkreihrl66vli4qwismeocomndhdhlpqagas6xrty7uknjlslpmiqslmy.jpg'), width: 687, height: 360},

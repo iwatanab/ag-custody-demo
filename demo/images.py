@@ -7,8 +7,10 @@ Writes demo/images/, which scripts/build-demo.mjs turns into blobs:
 - Ken Henderson's avatar and banner and the image of his strip-till claim,
   and Maya Ortiz's avatar and banner, cropped from the five photographs in
   demo/images/source/ (supplied for the demo; their metadata is stripped).
-  No maker's name or mark is left in a crop: the data names no real
-  organization.
+  No maker's name or mark is left in them: the data names no real
+  organization. A crop leaves a mark out where it can; where it cannot (the
+  mark on the front of Maya's cap, just above the face the crop is for), the
+  mark is painted out first.
 - For each organization: its brandmark (the profile avatar; clients crop it
   to a circle, so it is the symbol alone), its full logo (the symbol with the
   name, for the organization record's `logo`), and its profile banner.
@@ -458,12 +460,42 @@ def dithered(img):
 # ------------------------------------------------------------------ photos
 
 
+def paint_out(photo, left, top, right, bottom, below=14, pad=4, rounds=2000):
+    """A photograph with a mark painted out: inside columns left..right and rows top..bottom(x), every pixel
+    darker than the surface's median by `below` (grown by a pixel for its soft edge) is filled from the
+    surface around it, as the steady state of averaging each with its four neighbours. Bounding the bottom
+    row by a function of the column keeps an edge just below the mark, such as a cap's brim, out of the fill."""
+    a = np.asarray(photo).astype(float)
+    luma = np.array([0.299, 0.587, 0.114])
+    x0, y0, x1 = left - pad, top - pad, right + pad
+    y1 = int(np.ceil(max(bottom(x) for x in range(left, right)))) + pad
+    region = a[y0:y1, x0:x1].copy()
+    lum = region @ luma
+    ys, xs = np.mgrid[y0:y1, x0:x1]
+    inside = (xs >= left) & (xs < right) & (ys >= top) & (ys <= np.vectorize(bottom)(xs))
+    surface = np.median(lum[inside & (lum > 150)])
+    core = inside & (lum < surface - below)
+    grown = core.copy()
+    grown[1:, :] |= core[:-1, :]
+    grown[:-1, :] |= core[1:, :]
+    grown[:, 1:] |= core[:, :-1]
+    grown[:, :-1] |= core[:, 1:]
+    mask = grown & inside
+    region[mask] = region[inside & ~mask].mean(axis=0)
+    for _ in range(rounds):
+        around = (np.roll(region, 1, 0) + np.roll(region, -1, 0) + np.roll(region, 1, 1) + np.roll(region, -1, 1)) / 4
+        region[mask] = around[mask]
+    a[y0:y1, x0:x1] = region
+    return Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
+
+
 def photos():
     """Ken Henderson's avatar (his face, above the shirt), his banner (the field, at 3:1), and the image of his
     strip-till claim: the rig at work, left of the cart and below the tractor, so the maker's name on the
     hitch and the marks on the cart and tractor are out of the picture, at 1.91:1 as a link card is.
-    Maya Ortiz's avatar (her face, square, ending above the logo on her shirt) and banner (the soybean
-    field from the tree line down, at 3:1, as Ken's is)."""
+    Maya Ortiz's avatar (her head and shoulders among the coffee plants, square and not close in, with the
+    mark on the front of her cap painted out) and banner (the soybean field from the tree line down, at 3:1,
+    as Ken's is)."""
     face = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'farmer.jpg'))).convert('RGB')
     face.crop((41, 0, 271, 230)).save(os.path.join(OUT, 'kenhenderson-avatar.jpg'), quality=92, optimize=True)
     field = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'field.jpg'))).convert('RGB')
@@ -471,7 +503,8 @@ def photos():
     rig = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'strip-till.png'))).convert('RGB')
     rig.crop((3, 140, 690, 500)).save(os.path.join(OUT, 'kenhenderson-strip-till.jpg'), quality=90, optimize=True)
     advisor = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'advisor.jpg'))).convert('RGB')
-    advisor.crop((302, 82, 438, 218)).save(os.path.join(OUT, 'mayaortiz-avatar.jpg'), quality=92, optimize=True)
+    advisor = paint_out(advisor, 537, 53, 595, lambda x: 90 + (x - 538) * 0.1)
+    advisor.crop((342, 6, 722, 386)).save(os.path.join(OUT, 'mayaortiz-avatar.jpg'), quality=92, optimize=True)
     soybeans = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'soybeans.jpg'))).convert('RGB')
     soybeans.crop((0, 40, 1200, 440)).save(os.path.join(OUT, 'mayaortiz-banner.jpg'), quality=88, optimize=True)
 
