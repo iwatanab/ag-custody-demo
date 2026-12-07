@@ -4,8 +4,10 @@
 
 Writes demo/images/, which scripts/build-demo.mjs turns into blobs:
 
-- Ken Henderson's avatar and banner, cropped from the two photographs in
-  demo/images/source/ (supplied for the demo; their metadata is stripped).
+- Ken Henderson's avatar and banner, and the image of his strip-till claim,
+  cropped from the three photographs in demo/images/source/ (supplied for the
+  demo; their metadata is stripped). No maker's name or mark is left in a
+  crop: the data names no real organization.
 - For each organization: its brandmark (the profile avatar; clients crop it
   to a circle, so it is the symbol alone), its full logo (the symbol with the
   name, for the organization record's `logo`), and its profile banner.
@@ -456,11 +458,15 @@ def dithered(img):
 
 
 def photos():
-    """Ken Henderson's avatar (his face, above the shirt) and banner (the field, at 3:1)."""
+    """Ken Henderson's avatar (his face, above the shirt), his banner (the field, at 3:1), and the image of his
+    strip-till claim: the rig at work, left of the cart and below the tractor, so the maker's name on the
+    hitch and the marks on the cart and tractor are out of the picture, at 1.91:1 as a link card is."""
     face = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'farmer.jpg'))).convert('RGB')
     face.crop((41, 0, 271, 230)).save(os.path.join(OUT, 'kenhenderson-avatar.jpg'), quality=92, optimize=True)
     field = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'field.jpg'))).convert('RGB')
     field.crop((0, 340, 1280, 767)).save(os.path.join(OUT, 'kenhenderson-banner.jpg'), quality=88, optimize=True)
+    rig = ImageOps.exif_transpose(Image.open(os.path.join(SOURCE, 'strip-till.png'))).convert('RGB')
+    rig.crop((3, 140, 690, 500)).save(os.path.join(OUT, 'kenhenderson-strip-till.jpg'), quality=90, optimize=True)
 
 
 if __name__ == '__main__':

@@ -3,6 +3,24 @@
 Findings from each round of docs/CRITIQUE.md, newest first. Severity: must
 fix, should fix, note.
 
+## Round 9: a claim's image is optional (December 2026)
+
+An activity claim's `image` is optional, and most work goes unphotographed,
+yet every demo claim had a generated pattern for an image. Now only the
+strip-till claim has one: a supplied photograph of the rig at work, cropped
+left of the cart and below the tractor so the maker's name and marks stay
+out of it. The seven other claims have none. Every screen that shows a claim
+was then looked at with an image and without.
+
+Automated: 870 screens at five widths and three themes, 0 failures. Smoke:
+97 steps over four widths, no page or console errors. Tasks: 22 of 22
+within budget. Unit tests: 199. iOS and Android bundles compile.
+
+| Screen | Finding | Rubric | Severity | Fix |
+| --- | --- | --- | --- | --- |
+| A claim's page, Home, Explore, a profile's work | Without an image, a claim reads as a post without media: no gap where the image would be, and no placeholder. | 9 | note | None needed. |
+| Collection items, record pages of other types | A record with no image was drawn as its type's icon on a colour made up from its AT-URI, so seven claims in one collection showed seven colours, which read as pictures the claims do not have. | 1 | should fix | A record shown by its type gets the type's icon on one plain tile, the same for every record. Accounts, contributors and badges, which are shown by name, keep their own colours. Principle 1 and rubric 9 now say it. |
+
 ## Round 8: every device, and a structure that explains itself (December 2026)
 
 A tab bar drawn beside Notifications' column on wide screens and a clipped

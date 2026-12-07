@@ -1036,7 +1036,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-  "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky",
+  "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1052,17 +1052,6 @@
    "description": {
     "$type": "org.hypercerts.defs#descriptionString",
     "value": "Cores were pulled before any spring field work, at points the lab chose from soil zones. Each field’s cores were bagged by depth and shipped the same week. This sets the baseline the year’s practice outcomes are measured against."
-   },
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreieh74c662ecadw7rbckjvnxw7p355v7wihda72syya2f2k2aiorkm"
-     },
-     "mimeType": "image/png",
-     "size": 13911
-    }
    },
    "contributors": [
     {
@@ -1132,7 +1121,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-  "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4",
+  "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1148,17 +1137,6 @@
    "description": {
     "$type": "org.hypercerts.defs#descriptionString",
     "value": "The rye was left to head out for more residue, then rolled the same day the soybeans went in, so the mat holds moisture and keeps weeds down."
-   },
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreidvak55whzxllmml4meocck4avhw4hhuyf3he3tuyagqnqulnpfuu"
-     },
-     "mimeType": "image/png",
-     "size": 6382
-    }
    },
    "contributors": [
     {
@@ -1204,7 +1182,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mlifhhkt2233",
-  "cid": "bafyreie5h2whlk72ghrjwjsb3v6zvupajgw4jit7lvbgyrsr4m22fdpwhu",
+  "cid": "bafyreigqi6gy6jilcaarttiul7nbdvdy3jvwes5khisnfers5rgam3w5wq",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1226,10 +1204,10 @@
     "image": {
      "$type": "blob",
      "ref": {
-      "$link": "bafkreigvahq2csuffkj5aj3ot4izmavuzvt5w62flejxytsoucrb5dy6ze"
+      "$link": "bafkreihrl66vli4qwismeocomndhdhlpqagas6xrty7uknjlslpmiqslmy"
      },
-     "mimeType": "image/png",
-     "size": 6384
+     "mimeType": "image/jpeg",
+     "size": 111279
     }
    },
    "contributors": [
@@ -1294,7 +1272,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmt5f4fl2234",
-  "cid": "bafyreigy6ibsnbqgbfhib2uuzd7pzo2fpzounvqyr5djh7tdwsxrbrw65m",
+  "cid": "bafyreiffr5jciihlp4j5mlp66jqaa7nixsdpbqd4soxp6th43rmbzq5k7y",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1307,17 +1285,6 @@
    "createdAt": "2026-05-27T09:00:00.000Z",
    "title": "No-till soybeans into rolled rye",
    "shortDescription": "Soybeans drilled into standing and rolled rye on 240 acres, no tillage.",
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreidvak55whzxllmml4meocck4avhw4hhuyf3he3tuyagqnqulnpfuu"
-     },
-     "mimeType": "image/png",
-     "size": 6382
-    }
-   },
    "contributors": [
     {
      "contributorIdentity": {
@@ -1383,7 +1350,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-  "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm",
+  "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1399,17 +1366,6 @@
    "description": {
     "$type": "org.hypercerts.defs#descriptionString",
     "value": "Rates follow the written nutrient management plan. Late-spring nitrate tests set the sidedress rate field by field."
-   },
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreiaorwnkjyi6e6ktpoh7vbkqmxegao4lzutndbjfq5turvrtv3gogu"
-     },
-     "mimeType": "image/png",
-     "size": 3629
-    }
    },
    "contributors": [
     {
@@ -1478,7 +1434,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mpinag332236",
-  "cid": "bafyreihoeoqhl2ak6opcagxdwgsigwl3yfemps64w423vcnns524rq6hpa",
+  "cid": "bafyreieucmvypuwolg7mboqsikwc6o3wj7xksmgszy6xzzbj745a3lvhtq",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1491,17 +1447,6 @@
    "createdAt": "2026-06-30T09:00:00.000Z",
    "title": "Seed prairie strips on Hill ground",
    "shortDescription": "Native grasses and flowers seeded in four contour strips, about a tenth of the field.",
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreifpecktqf5gxi7k4chvlmhzl3m6zqswviqjbz52ae6cebuwlhc6wu"
-     },
-     "mimeType": "image/png",
-     "size": 4052
-    }
-   },
    "contributors": [
     {
      "contributorIdentity": {
@@ -1538,7 +1483,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-  "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u",
+  "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1551,17 +1496,6 @@
    "createdAt": "2026-11-08T09:00:00.000Z",
    "title": "Harvest 2026 corn and soybeans",
    "shortDescription": "Soybeans from late September, corn through early November, on all 552 acres.",
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreieujzf2bxkxofgghss46en6evcq3l67x3zlrut52qr6wukn7o7su4"
-     },
-     "mimeType": "image/png",
-     "size": 2460
-    }
-   },
    "contributors": [
     {
      "contributorIdentity": {
@@ -1631,7 +1565,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-  "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q",
+  "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii",
   "value": {
    "$type": "org.hypercerts.claim.activity",
    "langs": [
@@ -1644,17 +1578,6 @@
    "createdAt": "2026-11-12T09:00:00.000Z",
    "title": "Seed cereal rye after harvest",
    "shortDescription": "Rye drilled behind the combine on all 552 acres, for next spring’s soybeans and corn.",
-   "image": {
-    "$type": "org.hypercerts.defs#smallImage",
-    "image": {
-     "$type": "blob",
-     "ref": {
-      "$link": "bafkreidvak55whzxllmml4meocck4avhw4hhuyf3he3tuyagqnqulnpfuu"
-     },
-     "mimeType": "image/png",
-     "size": 6382
-    }
-   },
    "contributors": [
     {
      "contributorIdentity": {
@@ -1724,14 +1647,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzs5ocom223b",
-  "cid": "bafyreidiowxfluudocmcug6t4ilxclcutiaz6xthc33hlk5kli7exxxfxa",
+  "cid": "bafyreiectml5thc6fds5ltebxwzamqmphchqj67qp35svv2pdeilppbecy",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T10:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo22mjy222q",
@@ -1764,14 +1687,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzsazlvv223c",
-  "cid": "bafyreieoxzhaqfkssz2pxrhzbyfcwlxqiw5swe35tiutyjisv2hxw4dxo4",
+  "cid": "bafyreifjz4jm2c2ozy4ixowoykvzc5ngx75xgneqpujue5twptnmnhdnoi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo266y3k22s",
@@ -1804,14 +1727,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzseev56223d",
-  "cid": "bafyreie7ij3oiyaldw7pr6sxaxnbl7d7yol4a7wzmnephqpk2qmdvewreu",
+  "cid": "bafyreigeqgrphug5z4oregh3jzngtcm26soario4c57rw52ymywepwdpre",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T12:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo27y75c22t",
@@ -1844,14 +1767,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzshq6eh223e",
-  "cid": "bafyreidero77pfij3kfjrnfsls3tqojnnmrf2xyxaierjlho3isdf3y6pq",
+  "cid": "bafyreifuaoxanit6m2ylg5zg2stoz6xxwoym6xxwxk2ixpmx5fmdhs36qe",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T13:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo24fqzs22r",
@@ -1884,14 +1807,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzsl3hlq223f",
-  "cid": "bafyreianvevglwcynpt3cuqc6dnhnldh7hlaodba7pjepdo2zxrazte2ku",
+  "cid": "bafyreibot5452qahngb325snzdquovojbnamjatwiq2e5wd4yaumf7xmh4",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T14:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2brg7222u",
@@ -1924,14 +1847,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mzsogqsz223g",
-  "cid": "bafyreih3scov6i72v5p2ui3mo4ofny4npdv2rxpujy3277muu3oykot46u",
+  "cid": "bafyreidev5xhjkpucuw7jg4g73gu6bzti52xegmqvgtlmqxmn3marwdjti",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-08T15:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2dknas22v",
@@ -1964,14 +1887,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3moumudme223h",
-  "cid": "bafyreia2pw3ss7spfwpbiw5oqlhc2t4i7ld7bvpdxdietjgxarfsrzirsu",
+  "cid": "bafyreifzkaoohncisxd2iczy77qsghlnxjmgf7ibkh4wiugqdczyahbiey",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-06-22T10:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-     "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+     "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo22mjy222q",
@@ -2007,14 +1930,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mouq7mtn223i",
-  "cid": "bafyreianbvwhuaoxix5brugrquw6lyuihz5lk3q2vaeomj62oma6t5yjrq",
+  "cid": "bafyreigtbucopjdozdcjgvsna5ynuicfb4yaipgzy4aikyngcvqtazv72m",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-06-22T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-     "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+     "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo266y3k22s",
@@ -2050,14 +1973,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3moutkw2w223j",
-  "cid": "bafyreigcj7z4k5hxnbwkbne6zp5glxyqgqypjvvim374q3urpj7lvjz2pe",
+  "cid": "bafyreiesgnfnxjqobbyfmjj7bfivke2y6q767ajtpw3frxrtw77zqp2vum",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-06-22T12:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-     "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+     "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo27y75c22t",
@@ -2093,14 +2016,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n24cvbqv223k",
-  "cid": "bafyreifbw2l6y5t6tnfxrg3lbadlqppm4feecsjv6fux3wofblbpujevn4",
+  "cid": "bafyreic5kytvohhmdmxx6h3sfgjc2nhvfyyifsewladmgq7hra2f2d5fxq",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-12T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-     "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q"
+     "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii"
     }
    ],
    "metric": "Cereal rye seeding rate",
@@ -2122,14 +2045,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3mlkvwezl223l",
-  "cid": "bafyreidw5v3fnkmk5xc6lldys7cnnmorsb5x56iap3pbnkickwcmawswb4",
+  "cid": "bafyreicd5iwf63m2t2e3lvrb2hpflbbraqqauflsoc5s66jjour26bxzmi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-11T09:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mlifhhkt2233",
-     "cid": "bafyreie5h2whlk72ghrjwjsb3v6zvupajgw4jit7lvbgyrsr4m22fdpwhu"
+     "cid": "bafyreigqi6gy6jilcaarttiul7nbdvdy3jvwes5khisnfers5rgam3w5wq"
     }
    ],
    "metric": "Diesel used",
@@ -2149,7 +2072,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-  "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze",
+  "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74",
   "value": {
    "$type": "org.hypercerts.collection",
    "type": "project",
@@ -2188,56 +2111,56 @@
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-      "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+      "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
      },
      "itemWeight": "552"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mlifhhkt2233",
-      "cid": "bafyreie5h2whlk72ghrjwjsb3v6zvupajgw4jit7lvbgyrsr4m22fdpwhu"
+      "cid": "bafyreigqi6gy6jilcaarttiul7nbdvdy3jvwes5khisnfers5rgam3w5wq"
      },
      "itemWeight": "312"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-      "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+      "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
      },
      "itemWeight": "312"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-      "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4"
+      "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a"
      },
      "itemWeight": "240"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmt5f4fl2234",
-      "cid": "bafyreigy6ibsnbqgbfhib2uuzd7pzo2fpzounvqyr5djh7tdwsxrbrw65m"
+      "cid": "bafyreiffr5jciihlp4j5mlp66jqaa7nixsdpbqd4soxp6th43rmbzq5k7y"
      },
      "itemWeight": "240"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mpinag332236",
-      "cid": "bafyreihoeoqhl2ak6opcagxdwgsigwl3yfemps64w423vcnns524rq6hpa"
+      "cid": "bafyreieucmvypuwolg7mboqsikwc6o3wj7xksmgszy6xzzbj745a3lvhtq"
      },
      "itemWeight": "12"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-      "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+      "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
      },
      "itemWeight": "552"
     },
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-      "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q"
+      "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii"
      },
      "itemWeight": "552"
     }
@@ -2251,14 +2174,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qewytak23n",
-  "cid": "bafyreib4wplqjv2gn7tgl5gkzd6wbe24wygvzoifm2beasxzttjxydg2be",
+  "cid": "bafyreiffolpjf4l5aqop2grtodtpdkjt6t6f7wt524e54li3bejmse35h4",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T10:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2283,14 +2206,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qicc2jk23o",
-  "cid": "bafyreifsfrrqwyfbjumv6ed63okh4epte67tgoz2teczmiqxbyderveu44",
+  "cid": "bafyreieyzgaxuzqcmtxiplsdtcnj3vcwj57nkxzbj72tdxvpa7u72xjfgy",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T11:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2315,14 +2238,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qlnlbsk23p",
-  "cid": "bafyreie34zt3vccvhtoxzofbdhc5d4nzriy6iaomhqxgsnvy6yao2yunsm",
+  "cid": "bafyreihdvdusvofvhfl7moxzbk7ko5azkr5yif3o2d5saihw3t3sa2o7wm",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T12:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2347,14 +2270,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qoyuj3k23q",
-  "cid": "bafyreiekw4dxfdqyssb52hdjzeqdyeihpfbyq5enc4hped24sqlkgpsxoq",
+  "cid": "bafyreido2mlfxd7rq2sfkqfgjskkpmif3cxb6ud4v5ley6sfpxtvnfstcy",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T13:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2379,14 +2302,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qse5qek23r",
-  "cid": "bafyreie5gwd2xsjyfw2ltgqmlp4iyaabeazqkwpc5eam54enpvwl6ktwoa",
+  "cid": "bafyreihshhs4qdb7ap3yapxfxz5akqkuohlcjsaddtydf3ogdbss5wukem",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T14:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2411,14 +2334,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qvpgxnk23s",
-  "cid": "bafyreiehfivzsf2lgkj2r4ovxzuune2qxoit23jzqwxcikjxfjissyhnre",
+  "cid": "bafyreihhwrb3inata3itlua6k3s5xy7daqpivejnsugsapmkvjp6kzuchu",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T15:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2443,14 +2366,14 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.measurement/3n2qz2q6wk23t",
-  "cid": "bafyreib7agq6behoftealckpfzubbnhw2rfuu7zzr7dtkfm223ybehzpzq",
+  "cid": "bafyreiegysg5vpoa7ekvadlwcvaghn4cgxkzjkxuvyco56etrmzx7qx764",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-20T16:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "metric": "Rainfall",
@@ -2475,7 +2398,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mlipjdao223u",
-  "cid": "bafyreigvwowmmb7greaqwzavyqxrfwa2uh5mbjjaqiacesfbhrgscnbg5u",
+  "cid": "bafyreiebwlbwqkanvm7uscfuejl72lywh2qv4dmwxilqpv6bqjhsbhcnxe",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2485,7 +2408,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mlifhhkt2233",
-     "cid": "bafyreie5h2whlk72ghrjwjsb3v6zvupajgw4jit7lvbgyrsr4m22fdpwhu"
+     "cid": "bafyreigqi6gy6jilcaarttiul7nbdvdy3jvwes5khisnfers5rgam3w5wq"
     }
    ],
    "contentType": "evidence",
@@ -2508,7 +2431,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mn2orurt223v",
-  "cid": "bafyreia6gmvwfybj53audrz42gksy453knljtmgvrhsy72v5bzrsomtdee",
+  "cid": "bafyreiejxnhrzey3wvtybnx2ngdu4ksjdhac5u4i7tgnoedlx6e5wh6aca",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2518,11 +2441,11 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmt5f4fl2234",
-     "cid": "bafyreigy6ibsnbqgbfhib2uuzd7pzo2fpzounvqyr5djh7tdwsxrbrw65m"
+     "cid": "bafyreiffr5jciihlp4j5mlp66jqaa7nixsdpbqd4soxp6th43rmbzq5k7y"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-     "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4"
+     "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a"
     }
    ],
    "contentType": "evidence",
@@ -2556,7 +2479,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mov5mrqr223w",
-  "cid": "bafyreihqhw5w7kv5rzqa53mitec2cgkisgqgmzvwi74fhhowzyb2a3fu7q",
+  "cid": "bafyreihp2xq53wtpx4eu6djsnmrwztht4f7iu6g2f2jpbq45idvui34uiu",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2566,7 +2489,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-     "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+     "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
     }
    ],
    "contentType": "evidence",
@@ -2588,7 +2511,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3mzsyimiu223x",
-  "cid": "bafyreihotzlyymyzck6lfe5wngucn3ardr7fp3wrpafvodxz4csrs5ff5q",
+  "cid": "bafyreid4mzq6s34fshnxer2hw3vbcbebb34st2p5wkjmtdmn7gxpp2qdxy",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2598,7 +2521,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     }
    ],
    "contentType": "evidence",
@@ -2620,7 +2543,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3n247jyjm223y",
-  "cid": "bafyreiaulgq3eavi633vbf4vqmk4cfsek5ajvj3j2cttixus2utzgpgqda",
+  "cid": "bafyreicipmr5a2soxki6oxcfnmvew6752z2vivdei465onrg4ll75rvbfy",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2630,7 +2553,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-     "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q"
+     "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii"
     }
    ],
    "contentType": "evidence",
@@ -2653,7 +2576,7 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.attachment/3n2sqeyh3223z",
-  "cid": "bafyreiajnezophn2mocjiqsqei3fknvpg5wxh2r4e3phhdjk4t2hp6mjau",
+  "cid": "bafyreiga7rslcm4bwioecnwvwjuedm5eef44uxl6tkio4dndmyhgbj6ddi",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -2663,7 +2586,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "contentType": "update",
@@ -2904,7 +2827,7 @@
  },
  {
   "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/app.certified.badge.award/3n32brqtd224c",
-  "cid": "bafyreihdday7brhtreiofyistiylo6idshwo6qxj3gnl4yjogw2uegquiu",
+  "cid": "bafyreig23ruh6yrzxkrdarpkc7yo2jf5cqppumhmfdmnpk5jdjmquox4j4",
   "value": {
    "$type": "app.certified.badge.award",
    "badge": {
@@ -2914,7 +2837,7 @@
    "subject": {
     "$type": "com.atproto.repo.strongRef",
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-    "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+    "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
    },
    "note": "Six fields, one boundary corrected in April. Monitored for overlap through the 2026 claim period.",
    "url": "https://parcelmark.example/sources/kh-2026",
@@ -2925,13 +2848,13 @@
  },
  {
   "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/org.hypercerts.context.evaluation/3n3lv272l224d",
-  "cid": "bafyreiguttpx66otj5c6a5xpyb7ext3k4yvle3rssa5z4wzrjcrbrqrl2m",
+  "cid": "bafyreidc2fkc3wqvmbrnw3t2qbjtyy2b7ndioyc6qtb4unqfjzijotx4we",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-12-01T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-    "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+    "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
    },
    "evaluators": [
     {
@@ -2949,14 +2872,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjn5qbe224e",
-  "cid": "bafyreibm4kcribpccdkl2apfqmyxd5wnmuzo3zbm7nhc7oszyjgiafpety",
+  "cid": "bafyreie7qwpl7pk6kbgoeqf5jchkptqc5t2bedb5jsag7gtw5fmpv7utda",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T10:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo22mjy222q",
@@ -2986,14 +2909,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjoteuyk24f",
-  "cid": "bafyreidrn6raem7v25enhimxcp3cmnn3ajp3amzec2enukpwbbhzphevqe",
+  "cid": "bafyreifv2g6iuiuvt6wyulymdxicxkhbrwlcymslmc6uqhactoveea74oi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T10:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo22mjy222q",
@@ -3022,14 +2945,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjqizin224g",
-  "cid": "bafyreig6pi5tbrc5lglw3ku3wmjlat6bnneamhj3jcbgauef4o2k2ylz74",
+  "cid": "bafyreiewuywgco2jpnkhzmijvcfsbp3km2f3lq5lst4prbpvf57vxcyk3e",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo24fqzs22r",
@@ -3059,14 +2982,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjs6o4bk24h",
-  "cid": "bafyreidnlo7ftifv5spekhjjqquvbzryvbtarpz3lqf2xkt2ezmzjpkvcu",
+  "cid": "bafyreibd32kzvwfc6dop4khgswvxmhajz2efq5j64ekev4hegsourj5pqu",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T11:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo24fqzs22r",
@@ -3095,14 +3018,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjtucpw224i",
-  "cid": "bafyreidhhdlyvatauncjdxppkq7lzrtkdrsjnx56fo3l5bkce53s3uhohy",
+  "cid": "bafyreia3zmzwobvqociowge3uejuxnuhvdvzxecg6vosmuiyccfpnpcmle",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T12:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo266y3k22s",
@@ -3132,14 +3055,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjvjxdkk24j",
-  "cid": "bafyreibz6bbzdteo54cofsntttaribsnfyc4fjag2rd3nxr2smglinhb6e",
+  "cid": "bafyreida5oly3oeszoxc5otseptzke52wmsdzui46zsxyhylczft3s774y",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T12:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo266y3k22s",
@@ -3168,14 +3091,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjx7lx7224k",
-  "cid": "bafyreicdqjugnehzvmsjqsge3ncvmyrueatcpnjlloyasuqzdvf2uupjey",
+  "cid": "bafyreib4ha4agm2r73yugxyplmo5opuz4f3btt4nn3rpy7kkp4sxfnq2oi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T13:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo27y75c22t",
@@ -3205,14 +3128,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjjyvaktk24l",
-  "cid": "bafyreih66ogehq4udqavhyg7qb7ei64bjfnnmapf4cnfjletomcscyilqe",
+  "cid": "bafyreictiaayrxpoya45fscj3sbncboesu5xhjox52szcklxttkr2zgyfm",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T13:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo27y75c22t",
@@ -3241,14 +3164,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjk2kv6i224m",
-  "cid": "bafyreigb23lpb5yw63gylhxnkqt3kz45v5nnmq6nnnahtrmie7jkpafq7u",
+  "cid": "bafyreihdvc4gerjiqhceqjhqehn5dd6ythaolezrzcb5qv5afmw4vbgmdi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T14:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2brg7222u",
@@ -3278,14 +3201,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjk4ajs4k24n",
-  "cid": "bafyreiea4kguz2vuqryzno4xci6a7bzhb2pfq4wf2yjlyv2dgoxfnbcife",
+  "cid": "bafyreiawwzb3nbq3cjja77c7j4dats43qhb66ilmheftbyt3t4a65jw2fu",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T14:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2brg7222u",
@@ -3314,14 +3237,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjk5w6fr224o",
-  "cid": "bafyreifmstyi4oowjlaxew6ao4zkromo3d5nshbqfcyxll2rnnssyrlvr4",
+  "cid": "bafyreidg66aa6oaw564vrzkhng26sqrywbh5f2hs6pew4ihxfj65s37kgy",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T15:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2dknas22v",
@@ -3351,14 +3274,14 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.measurement/3mjk7lszfk24p",
-  "cid": "bafyreibbf62acevp2zjxsv5ucamdeludlagm2p3obxkrw3vy4ip7gv7xru",
+  "cid": "bafyreih7ovet7pyaklmj72vpe6j6nond5qha5kmaz5qbhnu6a5tfmz2fke",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-04-15T15:30:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2dknas22v",
@@ -3387,7 +3310,7 @@
  },
  {
   "uri": "at://did:plc:67loenp5xdxq477lll4i6hcx/org.hypercerts.context.attachment/3mjkemqud224q",
-  "cid": "bafyreie2ja5c55rjrkddn7fbq5of233op2ixirvc4o2quddyxfgx6drf6a",
+  "cid": "bafyreih4doshqhvqlnum6mezzfprl4262iyft7yfzobdqydinyxlkky5wm",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -3397,7 +3320,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mi4bfuql222z",
-     "cid": "bafyreievcjtebc4egl5z6xhukmzgfw5qnfpdkxwniu22wwmsgtqy42ouky"
+     "cid": "bafyreiaxa5wjfdxllysyezzuuh2m5youzlca3xf2ovfxmatrmcg3s3ksvm"
     }
    ],
    "contentType": "report",
@@ -3451,13 +3374,13 @@
  },
  {
   "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/org.hypercerts.context.evaluation/3mp42vsrd224s",
-  "cid": "bafyreiah26qncl2xto36n5f7hvvlvjghmyjhghhfssou6j6w5m5oou5fwq",
+  "cid": "bafyreih6rcx3v22bqt62lvicr3b5jcckqtg22clgewnlnkjbnt6cnb7ina",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-06-25T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-    "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+    "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
    },
    "evaluators": [
     {
@@ -3475,12 +3398,12 @@
  },
  {
   "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/app.certified.feed.like/3mpno6ayl224t",
-  "cid": "bafyreihijc5aj7iz7lb62rliajnjcaytc4ljwtbwmlihjkebsr44qkutcm",
+  "cid": "bafyreidxru2ot37smlduocmr2jlyooxhbkm6gfdvb7cnpimvub5y5txrfq",
   "value": {
    "$type": "app.certified.feed.like",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mpinag332236",
-    "cid": "bafyreihoeoqhl2ak6opcagxdwgsigwl3yfemps64w423vcnns524rq6hpa"
+    "cid": "bafyreieucmvypuwolg7mboqsikwc6o3wj7xksmgszy6xzzbj745a3lvhtq"
    },
    "createdAt": "2026-07-02T09:00:00.000Z"
   }
@@ -3496,14 +3419,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmtaqfmu224v",
-  "cid": "bafyreibpwi5khzzuzvkv7dpwrvahhkmvfuf2v7vyu6hfhtmwif7zsudhgm",
+  "cid": "bafyreife6nhyrfzbwdyjsqeric7s4uigivtc4q67fsfufe2b5vn76qc5yu",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T10:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-     "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4"
+     "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo24fqzs22r",
@@ -3533,14 +3456,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmte3ou5224w",
-  "cid": "bafyreibwzetcdz2bjviac77j4rg4tfo33kte2nhftra3hsd7eteqic7mpe",
+  "cid": "bafyreihkcgovir2u6cnas6vc5hjd2dciumc2efi7klaopindbfau4p4vcu",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-     "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4"
+     "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2brg7222u",
@@ -3570,14 +3493,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3mmthgy3g224x",
-  "cid": "bafyreigjtuefgevi6aezsu7ui4i67enxfsakagsgbhevidvj7pbzdf4jxq",
+  "cid": "bafyreidyofuvqu4yklaczzcgha36vpchtgy7nytndrtvtwnfaium6nu37e",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-05-27T12:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmqmw6wt2232",
-     "cid": "bafyreiftvz5b7wrxeukuffgb6lqs7rt2huip7a6s2kozwbgnz7vi3mekh4"
+     "cid": "bafyreidgqbjvmopv3ewg4wx6cy7szdznorfrhcita2j4b65hcqcsg7iw3a"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2dknas22v",
@@ -3607,13 +3530,13 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.evaluation/3mmvntzud224y",
-  "cid": "bafyreifqdldwvufnsifnqh7wgb3j3oq4hqudkee7ju7ehs7wkkmy663d6y",
+  "cid": "bafyreieyyrzisleq42yy3ng3dq6xh42shdua74latgepogkz5mzzukzn3u",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-05-28T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmt5f4fl2234",
-    "cid": "bafyreigy6ibsnbqgbfhib2uuzd7pzo2fpzounvqyr5djh7tdwsxrbrw65m"
+    "cid": "bafyreiffr5jciihlp4j5mlp66jqaa7nixsdpbqd4soxp6th43rmbzq5k7y"
    },
    "evaluators": [
     {
@@ -3635,13 +3558,13 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.evaluation/3mo3ettrl224z",
-  "cid": "bafyreihuooifhvedsiwzdo7rlqtru3w4quh2tf5biixvpayewhzibc6cri",
+  "cid": "bafyreie6vpwb7aiamtoxkbgpwsb6j5yvzwj3xteiitcqcui3gtcnlredr4",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-06-12T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mmt5f4fl2234",
-    "cid": "bafyreigy6ibsnbqgbfhib2uuzd7pzo2fpzounvqyr5djh7tdwsxrbrw65m"
+    "cid": "bafyreiffr5jciihlp4j5mlp66jqaa7nixsdpbqd4soxp6th43rmbzq5k7y"
    },
    "evaluators": [
     {
@@ -3665,14 +3588,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n34vlxje2252",
-  "cid": "bafyreidq4nbgbliph2sy44263fw33nqzdqv4lzdqehlbyainv7axdlram4",
+  "cid": "bafyreibmfatjjaj6ma2lkvhpwwm6o7zjs4zag6v2fantcqhugwcje67s7q",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T10:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo22mjy222q",
@@ -3706,14 +3629,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n34yxaqn2253",
-  "cid": "bafyreia7r336gvv65wwhiyeh5h3dma46cujhvgusdwzsbanfeh6sw7l6wu",
+  "cid": "bafyreiex6s3akgja5wxhlp5xtgvmlsaz4vsdj2n5zdrbzvoz4aumh4dnoq",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T11:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo24fqzs22r",
@@ -3747,14 +3670,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n354cjxw2254",
-  "cid": "bafyreigzruxj57ueyt6ba5yg2etcoderk5hkyvecd4yxdrllla6yhdn7zu",
+  "cid": "bafyreic4t7c3sys5q4vjn47xckg67jd54lug7ipyikxnlrviox3vz5rc5i",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T12:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo266y3k22s",
@@ -3788,14 +3711,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n357nt772255",
-  "cid": "bafyreiguwwyywbkhp7f4l7egdiwvpftisxgvnj6gbb6kjn4w5i4r6vijru",
+  "cid": "bafyreibrkrtrvn7xggkhilwnfmhqvnu6d3kkk7s2wnvdqm7uzb7w6rmdui",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T13:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo27y75c22t",
@@ -3829,14 +3752,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n35cz4gi2256",
-  "cid": "bafyreia7icybnyfolv2evvstotc3nfuygbmtw2sbwezq4ryne46j2hygt4",
+  "cid": "bafyreibytkbrswsingir7w2aa6i6gmnjmsggi6kho25zl7ppnjafhi2xsi",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T14:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2brg7222u",
@@ -3870,14 +3793,14 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n35gefnr2257",
-  "cid": "bafyreibdjjkgzwx3zbfqcc46kfgdcujae5oqvmyjpa4nhsdenlh54xqqku",
+  "cid": "bafyreibj2dosmhs72g3f2i7baz7ieiv3af5fftolklbiqvhbakydklpgza",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-25T15:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.entity.feature/3mbo2dknas22v",
@@ -3911,22 +3834,22 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n37cplqt225a",
-  "cid": "bafyreig7xbgcuw4fw33resnho54oj6qka5bpjayqmosz7w7tcahh5rb3yy",
+  "cid": "bafyreic7vsvklcgxbymbd45jcx3koqezv5dmfldn6bye5d476xomuo4unm",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-26T09:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3moujj2f32235",
-     "cid": "bafyreiavwfeshpzrkgbqlsgos2mb2yldjgiukznshnuprb2dctwjrzwgsm"
+     "cid": "bafyreigoifsb67rr6oidsddeuksickss2hvgcchkzg5an6mmg5kuawh6ga"
     },
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mlifhhkt2233",
-     "cid": "bafyreie5h2whlk72ghrjwjsb3v6zvupajgw4jit7lvbgyrsr4m22fdpwhu"
+     "cid": "bafyreigqi6gy6jilcaarttiul7nbdvdy3jvwes5khisnfers5rgam3w5wq"
     }
    ],
    "metric": "Corn carbon intensity",
@@ -3960,7 +3883,7 @@
  },
  {
   "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.attachment/3n37mrhgo225b",
-  "cid": "bafyreia2zahweehw657y4parmtdyrqx5223jwdgksbhvmfh32f6yu2qv2q",
+  "cid": "bafyreifo5uhh6qmegvxb66j4zoer5s3th3u5nncjrqecokwhntchojhhpm",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -3970,7 +3893,7 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     }
    ],
    "contentType": "report",
@@ -4020,13 +3943,13 @@
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/org.hypercerts.context.evaluation/3n3qvxzy3225e",
-  "cid": "bafyreig7zpafm3z7n2avkyw5cakoxwbtpwr3ptmugdbfrqryekgx6gei6e",
+  "cid": "bafyreidmyjkg4egmhljavvoqbonyj47ujccjuef3lzqmeyqpgpf2cybzyq",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-12-03T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-    "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+    "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
    },
    "evaluators": [
     {
@@ -4037,15 +3960,15 @@
    "measurements": [
     {
      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n34vlxje2252",
-     "cid": "bafyreidq4nbgbliph2sy44263fw33nqzdqv4lzdqehlbyainv7axdlram4"
+     "cid": "bafyreibmfatjjaj6ma2lkvhpwwm6o7zjs4zag6v2fantcqhugwcje67s7q"
     },
     {
      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n34yxaqn2253",
-     "cid": "bafyreia7r336gvv65wwhiyeh5h3dma46cujhvgusdwzsbanfeh6sw7l6wu"
+     "cid": "bafyreiex6s3akgja5wxhlp5xtgvmlsaz4vsdj2n5zdrbzvoz4aumh4dnoq"
     },
     {
      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n354cjxw2254",
-     "cid": "bafyreigzruxj57ueyt6ba5yg2etcoderk5hkyvecd4yxdrllla6yhdn7zu"
+     "cid": "bafyreic4t7c3sys5q4vjn47xckg67jd54lug7ipyikxnlrviox3vz5rc5i"
     }
    ],
    "summary": "Reasonable assurance. Practices on all six fields match the machine data and imagery. Three fields’ soil carbon figures were re-run from the source data and agree within 4%.",
@@ -4064,7 +3987,7 @@
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/app.certified.badge.award/3n3qzdd7e225f",
-  "cid": "bafyreiabfqrlgdc6b3wwtywpgt3xiitmvk5jzouyazgyceo5ck7ijvqbua",
+  "cid": "bafyreib53mwfdvvtrwfom5tjrbezwa6fjnh5wjttpgk7iqbzagiu3qr5au",
   "value": {
    "$type": "app.certified.badge.award",
    "badge": {
@@ -4074,7 +3997,7 @@
    "subject": {
     "$type": "com.atproto.repo.strongRef",
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-    "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+    "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
    },
    "note": "2026 season, six fields.",
    "validFrom": "2026-01-01T00:00:00.000Z",
@@ -4084,7 +4007,7 @@
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/org.hypercerts.context.attachment/3n3r4omgn225g",
-  "cid": "bafyreiehx5mwsejcs7hrmlr7nvyudw7cepm4g2o2zyrudliptrhnf6765i",
+  "cid": "bafyreicne7tfq64ilip5lpe3hrznlmrjvsj3wna7w2jw2d6tsx4w6k6lsy",
   "value": {
    "$type": "org.hypercerts.context.attachment",
    "langs": [
@@ -4094,11 +4017,11 @@
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-     "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+     "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
     },
     {
      "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.measurement/3n37cplqt225a",
-     "cid": "bafyreig7xbgcuw4fw33resnho54oj6qka5bpjayqmosz7w7tcahh5rb3yy"
+     "cid": "bafyreic7vsvklcgxbymbd45jcx3koqezv5dmfldn6bye5d476xomuo4unm"
     }
    ],
    "contentType": "audit",
@@ -4113,13 +4036,13 @@
  },
  {
   "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/org.hypercerts.context.evaluation/3n2l6ya2t225h",
-  "cid": "bafyreidoizohhgrxy6d2j6jx3ba7uglphxpwajbnkbidis6i4u2vyeoena",
+  "cid": "bafyreiamtc2e77zqaghtncpwthzantjs7zd47zzbhmymqepwiyap7qrxgu",
   "value": {
    "$type": "org.hypercerts.context.evaluation",
    "createdAt": "2026-11-18T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-    "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q"
+    "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii"
    },
    "evaluators": [
     {
@@ -4137,7 +4060,7 @@
  },
  {
   "uri": "at://did:plc:xeop745gp63kwzgez5iq47cu/org.hypercerts.funding.receipt/3n32st52ys25i",
-  "cid": "bafyreibkom67cvtkqd4c63rt3nc3mhozlt3dzf47nxxoibk75n4bycnskm",
+  "cid": "bafyreics26hwnyvtakwqqdwo3zidi33tsgaiucr7tjrsqzrfpyynua6cq4",
   "value": {
    "$type": "org.hypercerts.funding.receipt",
    "from": {
@@ -4155,7 +4078,7 @@
    "transactionId": "WCD-2026-0317",
    "for": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3n2446pcd223a",
-    "cid": "bafyreigxrp7hbpxymassixuwdfrn6f5rjvje3s7q7ywmnc2jrqta2sic6q"
+    "cid": "bafyreihbcnlacuduf75w7o6ry256awcqdtt2bldxiho6hq772urojgkhii"
    },
    "notes": "Cover crop cost-share, $25 an acre on 552 acres.",
    "occurredAt": "2026-11-24T14:00:00.000Z",
@@ -4164,14 +4087,14 @@
  },
  {
   "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.context.measurement/3mzx3auet225j",
-  "cid": "bafyreidt3kxgegmylvooetlzlccpkyvt7nvsdoa72p37e5vnmkx63ybioa",
+  "cid": "bafyreihr3777jdazlzemcf5bai2yqiq2sm6ckxci63hmr3iihyq7b5wbni",
   "value": {
    "$type": "org.hypercerts.context.measurement",
    "createdAt": "2026-11-10T09:00:00.000Z",
    "subjects": [
     {
      "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-     "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+     "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
     }
    ],
    "metric": "Corn delivered",
@@ -4190,7 +4113,7 @@
  },
  {
   "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.collection/3n24qcgnz225k",
-  "cid": "bafyreibekuea2zomch7v7qyxcmwxa6daddil4ikia3q7vedjkalqp5bkte",
+  "cid": "bafyreiff5qp76owmn6pqga643zmgtsmigyzfyph6geftsujobzcllzhb2i",
   "value": {
    "$type": "org.hypercerts.collection",
    "type": "program",
@@ -4214,7 +4137,7 @@
     {
      "itemIdentifier": {
       "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-      "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+      "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
      },
      "itemWeight": "61840"
     }
@@ -4224,7 +4147,7 @@
  },
  {
   "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.funding.receipt/3n3p5jzctk25l",
-  "cid": "bafyreif4njyg7gdtqwupskbbrxj4s5nspbl5yoz5oerkpdylzmqkfwsirq",
+  "cid": "bafyreicqosnpyyb52ppm7wcmgagrlsgdj5gx6ywdhoklm7jqrslojf2zny",
   "value": {
    "$type": "org.hypercerts.funding.receipt",
    "from": {
@@ -4242,7 +4165,7 @@
    "transactionId": "CVGC-26-11-4471",
    "for": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-    "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+    "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
    },
    "notes": "$0.14 a bushel on 61,840 bushels at a carbon intensity of 27.8.",
    "occurredAt": "2026-12-02T16:00:00.000Z",
@@ -4274,13 +4197,13 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.acknowledgement/3mn2pdqyek25o",
-  "cid": "bafyreiahuoqxv6e4xeoyjd2utq3ougfvmsmfapmezecepl3u3wiijny6ii",
+  "cid": "bafyreie7nnwhntqmopkw4rhc5gbibncuahgb5kkncgwaot57zlkmppw6r4",
   "value": {
    "$type": "org.hypercerts.context.acknowledgement",
    "createdAt": "2026-05-30T09:10:00.000Z",
    "subject": {
     "uri": "at://did:plc:rjtacfjrke7exdxudjg7didp/org.hypercerts.context.evaluation/3mmvntzud224y",
-    "cid": "bafyreifqdldwvufnsifnqh7wgb3j3oq4hqudkee7ju7ehs7wkkmy663d6y"
+    "cid": "bafyreieyyrzisleq42yy3ng3dq6xh42shdua74latgepogkz5mzzukzn3u"
    },
    "acknowledged": false,
    "comment": "Hill ground was rolled, not tilled. See the as-planted data and the photo from May 19."
@@ -4288,18 +4211,18 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.context.acknowledgement/3n26mnmr3225p",
-  "cid": "bafyreihyeyparv3izvnqpf5gsffvuxx364ka23a3xs3ttljakd6yqqi3cy",
+  "cid": "bafyreifmksmkvyrf6aiveamvjofk56eaze2c4astdi3bvfdo2r6lmlvy5m",
   "value": {
    "$type": "org.hypercerts.context.acknowledgement",
    "createdAt": "2026-11-13T09:00:00.000Z",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mzs2czhd2237",
-    "cid": "bafyreibsocsqp5jzl7gryh57kgqlihwxwvo3pxnrt3kgoorgeyju4ikz5u"
+    "cid": "bafyreidpkqzwfowrvjb242inudz27jlo4t7bsrmtmrfmghlkbqe56okxoy"
    },
    "context": {
     "$type": "com.atproto.repo.strongRef",
     "uri": "at://did:plc:2oezfpznyjdrr2cuzywzq6fi/org.hypercerts.collection/3n24qcgnz225k",
-    "cid": "bafyreibekuea2zomch7v7qyxcmwxa6daddil4ikia3q7vedjkalqp5bkte"
+    "cid": "bafyreiff5qp76owmn6pqga643zmgtsmigyzfyph6geftsujobzcllzhb2i"
    },
    "acknowledged": true,
    "comment": "Glad to be in the program."
@@ -4307,12 +4230,12 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/app.certified.badge.response/3n3td3o7k225q",
-  "cid": "bafyreidrfbhhzzm3hyn4bmukuw6ogbci5yhy576ngeiz6tvkoydq7bohmi",
+  "cid": "bafyreiaupowcw24wpxguu2pv23wtwvp4bgal7t7fgaac7pgo46zcttfk24",
   "value": {
    "$type": "app.certified.badge.response",
    "badgeAward": {
     "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/app.certified.badge.award/3n3qzdd7e225f",
-    "cid": "bafyreiabfqrlgdc6b3wwtywpgt3xiitmvk5jzouyazgyceo5ck7ijvqbua"
+    "cid": "bafyreib53mwfdvvtrwfom5tjrbezwa6fjnh5wjttpgk7iqbzagiu3qr5au"
    },
    "response": "accepted",
    "createdAt": "2026-12-04T08:00:00.000Z"
@@ -4320,12 +4243,12 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/app.certified.badge.response/3n34n7qh5k25r",
-  "cid": "bafyreic7femc4lpnggv6usz23ydqhbhtv5v2noadk6dmg364vhpfwycpjm",
+  "cid": "bafyreicwy4glhq56qodk4bb2zwdh75ge7ae7oeafp4ajj6yuo2lcbum4w4",
   "value": {
    "$type": "app.certified.badge.response",
    "badgeAward": {
     "uri": "at://did:plc:rasmyfpdymrul7p7zgff7gfn/app.certified.badge.award/3n32brqtd224c",
-    "cid": "bafyreihdday7brhtreiofyistiylo6idshwo6qxj3gnl4yjogw2uegquiu"
+    "cid": "bafyreig23ruh6yrzxkrdarpkc7yo2jf5cqppumhmfdmnpk5jdjmquox4j4"
    },
    "response": "accepted",
    "createdAt": "2026-11-25T07:30:00.000Z"
@@ -4396,12 +4319,12 @@
  },
  {
   "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hyperboards.board/3n3mzweko225z",
-  "cid": "bafyreiblfsxrnao44yvsgfuc2wy34hz2yr56hgmcmcg6nq67g7jgzumoqm",
+  "cid": "bafyreih3jzsgiw2d6vjz244425yq6uasxtt6nenvltayci7mgqsl2s4crm",
   "value": {
    "$type": "org.hyperboards.board",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.collection/3n2q7w2yd223m",
-    "cid": "bafyreiettyaantysfwon7r57roqczwuozjrjt3iwave44cejpxctekhyze"
+    "cid": "bafyreiaoqschkx3dyqjj2vwq2n6grdkkh5fnjwa652wwzizr5copskmu74"
    },
    "config": {
     "backgroundType": "image",
@@ -4444,12 +4367,12 @@
  },
  {
   "uri": "at://did:plc:4w5gliriwd4ua65qg6lbs4lu/app.certified.feed.repost/3mpnoh73ts262",
-  "cid": "bafyreihmac4j4byy6hhyrvugigbfktrdmqimz2rfekdh6yhc75y7gbepbi",
+  "cid": "bafyreig2xt2y3jdfjyitdqwiib6yi4eedsjjrt3lfxkxxdjjcmjcqc4bca",
   "value": {
    "$type": "app.certified.feed.repost",
    "subject": {
     "uri": "at://did:plc:zpht7fegerxhn6gqajkpc2ve/org.hypercerts.claim.activity/3mpinag332236",
-    "cid": "bafyreihoeoqhl2ak6opcagxdwgsigwl3yfemps64w423vcnns524rq6hpa"
+    "cid": "bafyreieucmvypuwolg7mboqsikwc6o3wj7xksmgszy6xzzbj745a3lvhtq"
    },
    "createdAt": "2026-07-02T09:05:00.000Z"
   }
@@ -4508,10 +4431,10 @@
  },
  {
   "uri": "at://did:plc:5n2gvx2z3y372abfp4zfloj4/app.certified.signature.proof/3n3r6eb2bk264",
-  "cid": "bafyreiarwom6zrvr36covvtyvysxb7nvhc3tdym64gs4fa5c34t6hg4o2m",
+  "cid": "bafyreieywkrkrikxiwitoidhmmq73jtj3z7l25sobokxufcnzhpjbdb55i",
   "value": {
    "$type": "app.certified.signature.proof",
-   "cid": "bafyreig7zpafm3z7n2avkyw5cakoxwbtpwr3ptmugdbfrqryekgx6gei6e",
+   "cid": "bafyreidmyjkg4egmhljavvoqbonyj47ujccjuef3lzqmeyqpgpf2cybzyq",
    "note": "Signed by the lead verifier.",
    "createdAt": "2026-12-03T11:30:00.000Z"
   }
