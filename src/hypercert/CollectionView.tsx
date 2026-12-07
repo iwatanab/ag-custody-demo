@@ -2,6 +2,12 @@
  * A collection: its banner and avatar, then its `items` with their weights as
  * shares, the activity claims among them placed on one time scale, and the
  * collections nested inside it.
+ *
+ * Both pictures are optional, and the header shows only what the collection
+ * has: both, as a profile header shows them, the avatar over the banner's
+ * edge; a banner alone, with no avatar drawn for it; an avatar alone, over a
+ * banner of the theme's own colour, as Bluesky draws a profile with no banner
+ * (`t.atoms.bg_contrast_25`); neither, and the header starts with the title.
  */
 import {View} from 'react-native'
 
@@ -53,19 +59,24 @@ export function CollectionView({record}: {record: AtRecord}) {
   })()
   const tags = ((v.tags ?? []) as {uri: string}[]).map(r => store.get(r.uri)).filter(Boolean) as AtRecord[]
   const banner = imageOf(v.banner)
+  const avatar = imageOf(v.avatar)
   const scope = useScopeStats(record.uri)
 
   return (
     <View>
-      <View style={[a.w_full, {aspectRatio: 3}, t.atoms.bg_contrast_25]}>
-        {banner ? <BlobImage image={banner} style={{width: '100%', height: '100%'}} /> : null}
-      </View>
-      <View style={[gutters, a.pb_lg, a.gap_md]}>
-        <View style={[a.flex_row, a.justify_between, a.align_end, {marginTop: -36}]}>
-          <View style={[a.rounded_md, {padding: 3, backgroundColor: t.atoms.bg.backgroundColor}]}>
-            <Avatar image={v.avatar} size={72} shape="record" colorKey={record.uri} icon={CollectionIcon} />
-          </View>
+      {banner || avatar ? (
+        <View style={[a.w_full, {aspectRatio: 3}, t.atoms.bg_contrast_25]}>
+          {banner ? <BlobImage image={banner} style={{width: '100%', height: '100%'}} /> : null}
         </View>
+      ) : null}
+      <View style={[gutters, a.pb_lg, a.gap_md, !avatar && a.pt_lg]}>
+        {avatar ? (
+          <View style={[a.flex_row, a.justify_between, a.align_end, {marginTop: -36}]}>
+            <View style={[a.rounded_md, {padding: 3, backgroundColor: t.atoms.bg.backgroundColor}]}>
+              <Avatar image={v.avatar} size={72} shape="record" colorKey={record.uri} />
+            </View>
+          </View>
+        ) : null}
         <View style={[a.flex_row, a.gap_xs, a.flex_wrap]}>
           <TypePill nsid="org.hypercerts.collection" />
           {v.type ? <Pill label={v.type} tone="primary" /> : null}

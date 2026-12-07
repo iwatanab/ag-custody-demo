@@ -94,6 +94,12 @@ corn residue. It is cropped left of the cart and below the tractor at
 tractor stay out of it. The other seven claims have no image, and every view
 of a claim must read as well without one.
 
+Neither collection has an avatar or a banner (both are optional), so each
+collection's page starts with its title. A collection's page shows only the
+pictures it has: both, the avatar over the banner's edge; a banner alone,
+with no avatar; an avatar alone, over a banner of the theme's own colour, as
+Bluesky draws a profile with no banner.
+
 Each organization has three pictures, as the lexicons ask: its brandmark
 (the symbol alone) as its profile avatar, its full logo (the symbol with its
 name) in its organization record's `logo`, and a banner. Each mark comes from
